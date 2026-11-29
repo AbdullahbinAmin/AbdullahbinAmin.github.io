@@ -1,2076 +1,291 @@
-<!DOCTYPE html>
-<html lang="en" data-theme="dark">
-
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abdullah bin Amin — DevOps Engineer & Cloud Infrastructure Specialist</title>
-    
-    <!-- Primary Meta Tags -->
-    <meta name="title" content="Abdullah bin Amin — DevOps Engineer & Cloud Infrastructure Specialist">
-    <meta name="description" content="Senior DevOps Engineer & AWS Infrastructure Specialist with 99.9%+ production uptime track record. Expertise in Kubernetes (EKS/AKS), Terraform, CI/CD automation, and Corporate DevOps Training.">
-    <meta name="keywords" content="DevOps Engineer, Cloud Architect, AWS Specialist, Kubernetes, Docker, Terraform, CI/CD, SRE, Corporate DevOps Trainer, Abdullah bin Amin">
-    <meta name="author" content="Abdullah bin Amin">
-    <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://abdullahbinamin.github.io/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Abdullah bin Amin – Freelance DevOps Engineer (AWS, Linux, CI/CD)</title>
+  <meta name="description" content="Freelance DevOps engineer helping startups and small businesses deploy, monitor and maintain their apps on AWS and Linux servers: CI/CD, Docker, Nginx, Prometheus and Grafana.">
+  <link rel="canonical" href="https://abdullahbinamin.github.io/">
+  <meta name="theme-color" content="#110d0a">
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://abdullahbinamin.github.io/">
-    <meta property="og:title" content="Abdullah bin Amin — DevOps Engineer & Cloud Specialist">
-    <meta property="og:description" content="AWS Cloud Specialist & DevOps Trainer maintaining 99.9%+ uptime. Available for contract consulting, full-time SRE roles, part-time retainers, and corporate team training.">
-    <meta property="og:image" content="https://abdullahbinamin.github.io/images/profile.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://abdullahbinamin.github.io/">
+  <meta property="og:title" content="Abdullah bin Amin – Freelance DevOps Engineer">
+  <meta property="og:description" content="I help startups and small businesses deploy, monitor and maintain their apps on AWS and Linux servers.">
+  <meta property="og:site_name" content="Abdullah bin Amin">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:image" content="https://abdullahbinamin.github.io/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Abdullah bin Amin, freelance DevOps engineer: deploy, monitor and maintain your apps on AWS and Linux.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abdullah bin Amin – Freelance DevOps Engineer">
+  <meta name="twitter:description" content="I help startups and small businesses deploy, monitor and maintain their apps on AWS and Linux servers.">
+  <meta name="twitter:image" content="https://abdullahbinamin.github.io/images/og-image.jpg">
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="https://abdullahbinamin.github.io/">
-    <meta property="twitter:title" content="Abdullah bin Amin — DevOps Engineer & Cloud Specialist">
-    <meta property="twitter:description" content="AWS Cloud Specialist & DevOps Trainer maintaining 99.9%+ uptime. Available for contract consulting, full-time SRE roles, part-time retainers, and corporate team training.">
-    <meta property="twitter:image" content="https://abdullahbinamin.github.io/images/profile.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script src="script.js" defer></script>
 
-    <!-- Preloads & Styles -->
-    <link rel="preload" href="images/profile.png" as="image">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="mobile-fix.css">
-    <link rel="stylesheet" href="exec-impact.css">
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js" defer></script>
-
-    <!-- Structured Data (JSON-LD) for Search Engines -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Abdullah bin Amin",
-      "jobTitle": "DevOps Engineer & Cloud Infrastructure Specialist",
-      "url": "https://abdullahbinamin.github.io/",
-      "image": "https://abdullahbinamin.github.io/images/profile.png",
-      "email": "mailto:abdullahbinaminmeo@gmail.com",
-      "telephone": "+92-322-4247673",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Lahore",
-        "addressCountry": "Pakistan"
-      },
-      "alumniOf": [
-        {
-          "@type": "EducationalOrganization",
-          "name": "University of Engineering & Technology Lahore"
-        },
-        {
-          "@type": "EducationalOrganization",
-          "name": "Al-Nafi International College (EduQual UK)"
-        }
-      ],
-      "sameAs": [
-        "https://github.com/AbdullahbinAmin",
-        "https://linkedin.com/in/abdullahbinamin"
-      ],
-      "knowsAbout": [
-        "AWS Cloud Infrastructure",
-        "Kubernetes & Amazon EKS",
-        "Docker Containerization",
-        "Terraform & Ansible Infrastructure as Code",
-        "CI/CD Pipeline Architecture",
-        "Prometheus & Grafana Observability",
-        "Linux Server Security & Patching",
-        "Corporate DevOps Training"
-      ]
-    }
-    </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Abdullah bin Amin",
+    "jobTitle": "DevOps Engineer",
+    "url": "https://abdullahbinamin.github.io/",
+    "image": "https://abdullahbinamin.github.io/images/abdullah.jpg",
+    "email": "mailto:abdullahbinaminmeo@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of Engineering and Technology, Lahore" },
+    "knowsAbout": ["AWS", "Docker", "GitHub Actions", "Jenkins", "Linux administration", "Nginx", "Prometheus", "Grafana", "Bash"],
+    "sameAs": ["https://github.com/AbdullahbinAmin", "https://www.linkedin.com/in/abdullahbinamin/", "https://www.youtube.com/@AAA-Tech-1"]
+  }
+  </script>
 </head>
-
 <body>
-    <!-- Full Screen Cinematic Movie Intro Overlay -->
-    <div id="cinematicMovieIntro" class="cinematic-movie-intro">
-        <div class="curtain-left"></div>
-        <div class="curtain-right"></div>
-        <div class="intro-content">
-            <div class="studio-badge"><i class="fas fa-film"></i> ABDULLAH BIN AMIN PRESENTS</div>
-            <h1 class="intro-title">THE CLOUD &amp; DEVOPS ARCHITECT</h1>
-            <p class="intro-subtitle">AN INTERACTIVE CINEMATIC VOYAGE FROM LINUX KERNEL TO KUBERNETES MULTI-CLOUD</p>
-            
-            <div class="diagnostic-box">
-                <div class="diag-line"><span class="diag-prompt">[SYSTEM_INIT]</span> <span id="introDiagText">Booting Linux Kernel 6.5 SRE Nodes...</span></div>
-                <div class="intro-progress-bar">
-                    <div class="intro-progress-fill" id="introProgressFill"></div>
-                </div>
-            </div>
+  <!-- Icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-branch" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></symbol>
+      <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="16 9 10.5 15 8 12.5"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.4 18.4A5 5 0 0 0 18 9h-1.3A8 8 0 1 0 3 16.3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+    </defs>
+  </svg>
 
-            <button class="skip-intro-btn" onclick="skipMovieIntro()">
-                <span>ENTER PORTFOLIO</span> <i class="fas fa-chevron-right"></i>
-            </button>
-        </div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Abdullah bin Amin, home">
+        <span class="logo" aria-hidden="true">A</span>
+        <span class="brand-text"><strong>Abdullah bin Amin</strong><small>DevOps Engineer</small></span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+      </nav>
+      <a class="btn btn-sm" href="#contact">Contact</a>
     </div>
+  </header>
 
-    <!-- Particle Background -->
-    <div class="particles-container" id="particles"></div>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-bg" aria-hidden="true"><div class="grid-lines"></div><div class="blob b1"></div><div class="blob b2"></div></div>
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="badge"><span class="dot" aria-hidden="true"></span>Available for freelance projects</p>
+          <h1>I help startups and small businesses <span class="grad">deploy, monitor and maintain</span> their apps on AWS and Linux servers.</h1>
+          <p class="lead">DevOps engineer running production AWS infrastructure for a US-based software company, and a part-time DevOps trainer.</p>
+          <div class="actions">
+            <a class="btn" href="mailto:abdullahbinaminmeo@gmail.com?subject=15-minute%20call%20request&amp;body=Hi%20Abdullah%2C%0A%0AI%E2%80%99d%20like%20to%20book%20a%2015-minute%20call.%0A%0AWhat%20we%20run%3A%0AWhat%20we%20need%20help%20with%3A%0AA%20few%20times%20that%20suit%20me%20(with%20time%20zone)%3A%0A"><svg class="ic"><use href="#i-cal"/></svg>Book a 15-minute call</a>
+            <a class="btn btn-ghost" href="#work">See my work<svg class="ic"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="meta">
+            <li><svg class="ic"><use href="#i-pin"/></svg>Lahore, Pakistan (UTC+5)</li>
+            <li><svg class="ic"><use href="#i-clock"/></svg>Replies within one business day</li>
+          </ul>
+        </div>
+        <div class="portrait">
+          <div class="halo" aria-hidden="true"></div>
+          <div class="ring" aria-hidden="true"></div>
+          <picture>
+            <source srcset="images/abdullah.webp" type="image/webp">
+            <img src="images/abdullah.jpg" width="600" height="600" alt="Abdullah bin Amin" fetchpriority="high">
+          </picture>
+          <span class="chip c1" aria-hidden="true"><svg class="ic"><use href="#i-cloud"/></svg>AWS</span>
+          <span class="chip c2" aria-hidden="true"><svg class="ic"><use href="#i-box"/></svg>Docker</span>
+          <span class="chip c3" aria-hidden="true"><svg class="ic"><use href="#i-branch"/></svg>GitHub Actions</span>
+          <span class="chip c4" aria-hidden="true"><svg class="ic"><use href="#i-activity"/></svg>Grafana</span>
+        </div>
+      </div>
+    </section>
 
-    <!-- Theme Toggle -->
-    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <i class="fas fa-sun"></i>
-        <i class="fas fa-moon"></i>
-    </button>
+    <section class="pipeline-band" aria-label="What a delivery pipeline looks like">
+      <div class="wrap">
+        <div class="pipe-wrap">
+          <p class="pipe-caption">From <code>git push</code> to production: automated, repeatable and monitored</p>
+          <ol class="pipe">
+            <li><span class="node"><svg class="ic"><use href="#i-branch"/></svg></span>Commit</li>
+            <li><span class="node"><svg class="ic"><use href="#i-layers"/></svg></span>Build</li>
+            <li><span class="node"><svg class="ic"><use href="#i-check"/></svg></span>Test</li>
+            <li><span class="node"><svg class="ic"><use href="#i-box"/></svg></span>Package</li>
+            <li><span class="node"><svg class="ic"><use href="#i-cloud"/></svg></span>Deploy</li>
+            <li><span class="node"><svg class="ic"><use href="#i-activity"/></svg></span>Monitor</li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
-            <div class="nav-left">
-                <a href="#home" class="nav-logo" aria-label="Abdullah Portfolio Home">
-                    <div class="logo-icon-wrapper">
-                        <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="logoGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                    <stop offset="0%" stop-color="#E5A93C" />
-                                    <stop offset="50%" stop-color="#D97706" />
-                                    <stop offset="100%" stop-color="#4A2E2B" />
-                                </linearGradient>
-                                <linearGradient id="logoGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stop-color="#FCD34D" />
-                                    <stop offset="100%" stop-color="#D97706" />
-                                </linearGradient>
-                                <filter id="logoGlow" x="-20%" y="-20%" width="140%" height="140%">
-                                    <feGaussianBlur stdDeviation="1.5" result="blur" />
-                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                                </filter>
-                            </defs>
-                            <path d="M20 3L35 11.66V28.34L20 37L5 28.34V11.66L20 3Z" stroke="url(#logoGrad1)" stroke-width="2.5" stroke-linejoin="round" fill="rgba(74, 46, 43, 0.35)"/>
-                            <path d="M20 9L29 26H23.5L20 18.5L16.5 26H11L20 9Z" fill="url(#logoGrad2)" filter="url(#logoGlow)"/>
-                            <line x1="14" y1="22" x2="26" y2="22" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                            <circle cx="20" cy="14" r="1.8" fill="#FFFFFF"/>
-                        </svg>
-                    </div>
-                    <div class="logo-text-group">
-                        <span class="logo-main-text">Abdullah<span class="logo-accent-slash">/&gt;</span></span>
-                        <span class="logo-sub-text">SRE &amp; CLOUD ARCHITECT</span>
-                    </div>
-                </a>
-                <!-- Desktop Hire CTA -->
-                <button onclick="openHireModal()" class="nav-link contact-btn nav-cta" style="cursor:pointer; border:none;">
-                    <i class="fas fa-briefcase"></i> Hire Me
-                </button>
-            </div>
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="#home" class="nav-link active">Home</a></li>
-                <li><a href="#impact" class="nav-link">Impact</a></li>
-                <li><a href="#services" class="nav-link">Services & Hire</a></li>
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#experience" class="nav-link">Experience</a></li>
-                <!-- Mobile CTA (shown on mobile only) -->
-                <li><a href="javascript:void(0)" onclick="openHireModal()" class="nav-link contact-btn mobile-only">Hire Me</a></li>
+    <section id="services" aria-labelledby="services-h">
+      <div class="wrap">
+        <p class="kicker">Services</p>
+        <h2 id="services-h">What I can do for you</h2>
+        <p class="sub">Freelance projects and small monthly retainers.</p>
+        <ul class="grid grid-4">
+          <li class="card">
+            <span class="icon"><svg class="ic"><use href="#i-branch"/></svg></span>
+            <h3>CI/CD pipelines &amp; Docker</h3>
+            <p>Build, test and deploy pipelines with GitHub Actions or Jenkins, with your apps in Docker so every release goes out the same way.</p>
+          </li>
+          <li class="card">
+            <span class="icon"><svg class="ic"><use href="#i-server"/></svg></span>
+            <h3>Linux, VPS &amp; Nginx</h3>
+            <p>Server setup, migration, hardening and troubleshooting, including Nginx and SSL certificates that renew automatically.</p>
+          </li>
+          <li class="card">
+            <span class="icon"><svg class="ic"><use href="#i-activity"/></svg></span>
+            <h3>Monitoring &amp; alerting</h3>
+            <p>Prometheus and Grafana dashboards with alerts, so you know when something breaks.</p>
+          </li>
+          <li class="card">
+            <span class="icon"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <h3>Monthly maintenance</h3>
+            <p>Patching, monitoring, backups and small fixes. Business hours, Pakistan time (UTC+5); no 24/7 cover.</p>
+          </li>
+        </ul>
+        <p class="note">I also run DevOps training workshops for teams.</p>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="work-h">
+      <div class="wrap">
+        <p class="kicker">Selected work</p>
+        <h2 id="work-h">Real systems I have built</h2>
+        <ol class="grid grid-2 work">
+          <li class="card">
+            <span class="tag">Full-time role</span>
+            <h3>Production AWS setup for a US-based software company</h3>
+            <p>As the only DevOps engineer, I designed, built and maintain production: separate EC2 servers for frontend, backend, database, bastion host and monitoring; Nginx with auto-renewing Let’s Encrypt SSL; CI/CD with GitHub Actions and AWS CodePipeline; Prometheus and Grafana alerts; automated backups to S3.</p>
+            <ul class="pills"><li>EC2</li><li>S3</li><li>ECR</li><li>CodePipeline</li><li>GitHub Actions</li><li>Nginx</li><li>Prometheus</li><li>Grafana</li></ul>
+          </li>
+          <li class="card">
+            <span class="tag">Freelance client</span>
+            <h3>Production deployment for a client’s web app</h3>
+            <p>Each part of the app runs in Docker on its own server, with a separate Prometheus and Grafana monitoring server, Nginx with auto-renewing SSL, CI/CD, backups and Cloudflare in front.</p>
+            <ul class="pills"><li>AWS</li><li>Docker</li><li>Nginx</li><li>Prometheus</li><li>Grafana</li><li>Cloudflare</li></ul>
+          </li>
+          <li class="card">
+            <span class="tag">Internal tool</span>
+            <h3>Mail log dashboard for four ISPConfig servers</h3>
+            <p>There was no quick way to see sent, bounced and deferred email. I built a dashboard that reads each server’s mail log and shows those counts and the domains causing the most errors, deployed to all four servers from one repository.</p>
+            <ul class="pills"><li>Node.js</li><li>React</li><li>PM2</li><li>Nginx</li></ul>
+            <a class="link" href="https://github.com/AbdullahbinAmin/mail_server_dashboard">View on GitHub<svg class="ic"><use href="#i-ext"/></svg></a>
+          </li>
+          <li class="card">
+            <span class="tag">Technical assessment</span>
+            <h3>Open edX on AWS EKS</h3>
+            <p>Deployed Open edX with Tutor on EKS: private subnets with NAT, IRSA for the EBS CSI driver, external RDS MySQL 8.0, gp3 storage and autoscaling (HPA). Fixed a missing default StorageClass, MySQL 8 authentication and an Ingress 502 to Caddy. Torn down after the assessment.</p>
+            <ul class="pills"><li>EKS</li><li>Kubernetes</li><li>Tutor</li><li>RDS</li></ul>
+            <a class="link" href="https://github.com/AbdullahbinAmin/OpenEdX-on-EKS">View on GitHub<svg class="ic"><use href="#i-ext"/></svg></a>
+          </li>
+        </ol>
+        <p class="note"><a href="https://github.com/AbdullahbinAmin?tab=repositories">More learning projects on GitHub</a></p>
+      </div>
+    </section>
+
+    <section id="process" aria-labelledby="process-h">
+      <div class="wrap">
+        <p class="kicker">How we’d work</p>
+        <h2 id="process-h">Simple, clear and no surprises</h2>
+        <ol class="grid grid-3 steps">
+          <li class="card">
+            <span class="num" aria-hidden="true">1</span>
+            <h3>15-minute call</h3>
+            <p>You tell me what you run and what needs fixing or building.</p>
+          </li>
+          <li class="card">
+            <span class="num" aria-hidden="true">2</span>
+            <h3>Written plan and quote</h3>
+            <p>A clear scope, timeline and price, agreed before any work starts.</p>
+          </li>
+          <li class="card">
+            <span class="num" aria-hidden="true">3</span>
+            <h3>Build and hand over</h3>
+            <p>I do the work, then hand over access and notes so your team stays in control.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="about" aria-labelledby="about-h">
+      <div class="wrap about">
+        <div>
+          <p class="kicker">About me</p>
+          <h2 id="about-h">Who you’ll be working with</h2>
+          <p>I’m the only DevOps engineer at a US-based software company, where I run its production systems on AWS. I also teach DevOps part-time: Linux, AWS, Docker, Kubernetes, CI/CD, Terraform and Ansible. Before that, I taught over 200 students as a Lab Engineer at Riphah International University.</p>
+        </div>
+        <ul class="timeline">
+          <li><span>Nov 2025 – now</span><strong>DevOps Engineer</strong>US-based software company</li>
+          <li><span>Jul 2026 – now</span><strong>DevOps Trainer (part-time)</strong>NexSkill (OZI Group)</li>
+          <li><span>Mar 2024 – Nov 2025</span><strong>Lab Engineer</strong>Riphah International University</li>
+          <li><span>Education</span><strong>BSc Electrical Engineering</strong>UET Lahore · RQF Level 6 Diploma in AI Operations, EduQual UK (Grade A)</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <div class="wrap">
+        <p class="kicker">Skills</p>
+        <h2 id="skills-h">Tools I use</h2>
+        <div class="grid grid-2">
+          <div class="card">
+            <h3>Core</h3>
+            <ul class="pills pills-lg">
+              <li>AWS (EC2, S3, IAM, VPC, ECR)</li><li>Docker</li><li>GitHub Actions</li><li>Jenkins</li><li>Linux administration</li><li>Nginx</li><li>Prometheus + Grafana</li><li>Bash</li><li>VPS management</li>
             </ul>
-            <div class="nav-toggle" id="navToggle">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
+          </div>
+          <div class="card">
+            <h3>Also work with</h3>
+            <ul class="pills pills-lg pills-muted">
+              <li>Kubernetes</li><li>AWS EKS</li><li>AWS CodePipeline</li><li>AWS RDS</li><li>Terraform</li><li>Ansible</li><li>GitLab CI</li><li>Azure / Azure DevOps</li><li>Apache</li><li>Python</li>
+            </ul>
+          </div>
         </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-container">
-            <div class="hero-content">
-                <!-- Professional Mode Toggle -->
-                <div class="mode-toggle">
-                    <button id="professionalToggle" class="toggle-btn">
-                        <i class="fas fa-briefcase"></i>
-                        <span>Professional Mode</span>
-                    </button>
-                </div>
-
-                <div class="expertise-badges">
-                    <div class="expertise-badge" data-expertise="AWS">
-                        <i class="fab fa-aws"></i>
-                        <span>AWS Cloud</span>
-                    </div>
-                    <div class="expertise-badge" data-expertise="Kubernetes">
-                        <i class="fas fa-dharmachakra"></i>
-                        <span>Kubernetes & EKS</span>
-                    </div>
-                    <div class="expertise-badge" data-expertise="DevOps">
-                        <i class="fas fa-code-branch"></i>
-                        <span>CI/CD & IaC</span>
-                    </div>
-                    <div class="expertise-badge" data-expertise="Trainer">
-                        <i class="fas fa-chalkboard-teacher"></i>
-                        <span>DevOps Trainer</span>
-                    </div>
-                </div>
-                <h1 class="hero-title">
-                    <span class="title-line">Abdullah bin Amin</span>
-                    <span class="title-line highlight">DevOps Engineer & Cloud Specialist</span>
-                </h1>
-                <p class="hero-description">
-                    DevOps Specialist & Active Corporate Trainer with hands-on expertise designing, automating, and scaling AWS cloud infrastructure, Kubernetes microservices, and CI/CD pipelines. Maintaining 99.9%+ uptime across production environments and training engineering teams.
-                </p>
-
-                <div class="hero-buttons">
-                    <button onclick="openHireModal()" class="btn btn-primary" style="cursor:pointer; border:none;">
-                        <span>Hire Me / Project Quote</span>
-                        <i class="fas fa-paper-plane"></i>
-                    </button>
-                    <button onclick="openCinematicTrailer()" class="btn btn-hero-trailer">
-                        <i class="fas fa-play"></i>
-                        <span>Watch Cinematic Trailer</span>
-                        <span class="trailer-badge-pill">4K REEL</span>
-                    </button>
-                    <a href="#services" class="btn btn-secondary">
-                        <span>Services &amp; Pricing</span>
-                        <i class="fas fa-tags"></i>
-                    </a>
-                    <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20reviewed%20your%20DevOps%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20%2F%20hiring%20opportunity." target="_blank" class="btn btn-whatsapp-theme">
-                        <i class="fab fa-whatsapp"></i>
-                        <span>WhatsApp Chat</span>
-                    </a>
-                </div>
-            </div>
-            <div class="hero-visual">
-                <div class="profile-image-container">
-                    <img src="images/abdullah_profile.jpg" onerror="this.src='images/profile.png'" alt="Abdullah bin Amin - DevOps Engineer & Cloud Infrastructure Specialist" class="profile-image" width="300" height="300" loading="eager" fetchpriority="high">
-                    <div class="profile-glow"></div>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- Executive Impact Landing -->
-    <section class="ei-section" id="impact">
-        <div class="ei-container">
-            <div class="ei-hero">
-                <div>
-                    <h2 class="ei-title">Enterprise-grade DevOps with <span class="accent">measurable impact</span></h2>
-                    <p class="ei-subtitle">Accelerating delivery, improving reliability, and optimizing cost at scale
-                        across cloud-native platforms.</p>
-
-                    <div class="ei-badges">
-                        <div class="ei-badge">
-                            <div class="badge-icon"><i class="fas fa-gauge"></i></div>
-                            <div class="badge-content">
-                                <span class="num">-63%</span>
-                                <span class="lbl">Lead Time <br>(Projects)</span>
-                            </div>
-                        </div>
-                        <div class="ei-badge">
-                            <div class="badge-icon"><i class="fas fa-heartbeat"></i></div>
-                            <div class="badge-content">
-                                <span class="num">99.9%</span>
-                                <span class="lbl">Uptime <br>(Lab)</span>
-                            </div>
-                        </div>
-                        <div class="ei-badge">
-                            <div class="badge-icon"><i class="fas fa-folder-tree"></i></div>
-                            <div class="badge-content">
-                                <span class="num">5</span>
-                                <span class="lbl">Projects</span>
-                            </div>
-                        </div>
-                        <div class="ei-badge">
-                            <div class="badge-icon"><i class="fas fa-hourglass-half"></i></div>
-                            <div class="badge-content">
-                                <span class="num">12m</span>
-                                <span class="lbl">Deploy Time</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="ei-cta">
-                        <a href="#projects" class="ei-btn"><i class="fas fa-briefcase"></i>View Enterprise Work</a>
-                    </div>
-                </div>
-                <div class="ei-visual" aria-hidden="true">
-                    <div class="diagram">
-                        <div class="ei-row">
-                            <div class="ei-node"><i class="fas fa-users"></i> Dev Teams</div>
-                            <div class="ei-node"><i class="fas fa-code-branch"></i> CI</div>
-                            <div class="ei-node"><i class="fas fa-shield-alt"></i> Security</div>
-                        </div>
-                        <div class="ei-row">
-                            <div class="ei-node"><i class="fas fa-cubes"></i> Container Build</div>
-                            <div class="ei-node"><i class="fas fa-route"></i> Progressive Delivery</div>
-                            <div class="ei-node"><i class="fas fa-undo-alt"></i> Auto-Rollback</div>
-                        </div>
-                        <div class="ei-row">
-                            <div class="ei-node"><i class="fas fa-server"></i> K8s</div>
-                            <div class="ei-node"><i class="fas fa-cloud"></i> Multi-Cloud</div>
-                            <div class="ei-node"><i class="fas fa-eye"></i> Observability</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="ei-trust">
-                <span class="tag"><i class="fas fa-sitemap"></i> K8s (managed/lab clusters)</span>
-                <span class="tag"><i class="fas fa-project-diagram"></i> 5 microservices</span>
-                <span class="tag"><i class="fas fa-clipboard-check"></i> CI/CD policy gates</span>
-                <span class="tag"><i class="fas fa-cloud"></i> AWS · Azure (learning) · GCP (learning)</span>
-            </div>
-
-            <div class="ei-impact-grid">
-                <div class="ei-card">
-                    <h4><i class="fas fa-rocket"></i> Delivery Velocity</h4>
-                    <p>Implemented trunk-based development with automated gates and canary releases, cutting release
-                        cycles from weekly to daily.</p>
-                </div>
-                <div class="ei-card">
-                    <h4><i class="fas fa-heartbeat"></i> Reliability & SLOs</h4>
-                    <p>Introduced error budgets and SLO-driven alerting. Reduced paging noise by 72% while improving p95
-                        latency by 28%.</p>
-                </div>
-                <div class="ei-card">
-                    <h4><i class="fas fa-dollar-sign"></i> Cost & Efficiency</h4>
-                    <p>Right-sized clusters with autoscaling policies and spot strategy, saving $500K+/yr without
-                        sacrificing availability.</p>
-                </div>
-            </div>
-
-            <div class="ei-case">
-                <div class="ei-timeline">
-                    <div class="ei-step">
-                        <div class="when">Q1</div>
-                        <div class="what">Audit & baseline (DORA, SLOs, cost)</div>
-                    </div>
-                    <div class="ei-step">
-                        <div class="when">Q2</div>
-                        <div class="what">CI hardening, image provenance, policy as code</div>
-                    </div>
-                    <div class="ei-step">
-                        <div class="when">Q3</div>
-                        <div class="what">Progressive delivery + blue/green & canary</div>
-                    </div>
-                    <div class="ei-step">
-                        <div class="when">Q4</div>
-                        <div class="what">Autoscaling + FinOps dashboard rollout</div>
-                    </div>
-                </div>
-                <div class="ei-metrics-grid">
-                    <div class="ei-metrics">
-                        <div class="ei-metric">
-                            <div class="ei-metric-icon"><i class="fas fa-hourglass-half"></i></div>
-                            <div class="ei-metric-content">
-                                <div class="num">12 min</div>
-                                <div class="lbl">Avg Deploy Time</div>
-                            </div>
-                        </div>
-                        <div class="ei-metric">
-                            <div class="ei-metric-icon"><i class="fas fa-check-circle"></i></div>
-                            <div class="ei-metric-content">
-                                <div class="num">0</div>
-                                <div class="lbl">Failed Rollouts (Q4)</div>
-                            </div>
-                        </div>
-                        <div class="ei-metric">
-                            <div class="ei-metric-icon"><i class="fas fa-percent"></i></div>
-                            <div class="ei-metric-content">
-                                <div class="num">-48%</div>
-                                <div class="lbl">MTTR</div>
-                            </div>
-                        </div>
-                        <div class="ei-metric">
-                            <div class="ei-metric-icon"><i class="fas fa-dollar-sign"></i></div>
-                            <div class="ei-metric-content">
-                                <div class="num">-32%</div>
-                                <div class="lbl">Infra Spend</div>
-                            </div>
-                        </div>
-                    </div>
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="wrap">
+        <div class="contact-card">
+          <h2 id="contact-h">Let’s talk about your infrastructure</h2>
+          <p>Tell me what you run and what you need help with. I reply within one business day.</p>
+          <div class="actions center">
+            <a class="btn" href="mailto:abdullahbinaminmeo@gmail.com?subject=15-minute%20call%20request&amp;body=Hi%20Abdullah%2C%0A%0AI%E2%80%99d%20like%20to%20book%20a%2015-minute%20call.%0A%0AWhat%20we%20run%3A%0AWhat%20we%20need%20help%20with%3A%0AA%20few%20times%20that%20suit%20me%20(with%20time%20zone)%3A%0A"><svg class="ic"><use href="#i-cal"/></svg>Book a 15-minute call</a>
+            <a class="btn btn-ghost" href="mailto:abdullahbinaminmeo@gmail.com?subject=DevOps%20project%20enquiry"><svg class="ic"><use href="#i-mail"/></svg>Email me</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/abdullahbinamin/">LinkedIn</a>
+          </div>
+          <p class="small"><a href="mailto:abdullahbinaminmeo@gmail.com">abdullahbinaminmeo@gmail.com</a> · or message me on <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20a%20DevOps%20project.">WhatsApp</a></p>
+        </div>
+      </div>
     </section>
+  </main>
 
-    <!-- Services & Client Engagement Models Section -->
-    <section id="services" class="engagement-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">How We Can Work Together</span>
-                <h2 class="section-title">Client Solutions & Services</h2>
-                <p class="section-description">
-                    Available for contract projects, full-time engineering roles, part-time retainers, and corporate team training. Delivering enterprise cloud reliability and high-speed delivery.
-                </p>
-            </div>
-
-            <div class="engagement-grid">
-                <!-- Contract / Freelance Projects -->
-                <div class="engagement-card popular">
-                    <span class="engagement-badge">High Demand</span>
-                    <div>
-                        <div class="engagement-icon-wrapper">
-                            <i class="fas fa-file-signature"></i>
-                        </div>
-                        <h3>Contract & Freelance Projects</h3>
-                        <div class="subtitle">Project-Based Execution</div>
-                        <p>Complete cloud infrastructure design, CI/CD pipeline automation, and Kubernetes migration for startups & enterprises.</p>
-                        <ul class="engagement-features">
-                            <li><i class="fas fa-check-circle"></i> AWS / Azure 3-Tier Infrastructure (IaC)</li>
-                            <li><i class="fas fa-check-circle"></i> EKS & Docker Microservice Deployment</li>
-                            <li><i class="fas fa-check-circle"></i> Custom CI/CD (GitHub Actions / Jenkins)</li>
-                            <li><i class="fas fa-check-circle"></i> Security Hardening & Linux Tuning</li>
-                        </ul>
-                    </div>
-                    <button onclick="openHireModal('Contract / Project Freelance')" class="engagement-action-btn accent">
-                        <i class="fas fa-paper-plane"></i> Request Project Quote
-                    </button>
-                    <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20am%20interested%20in%20discussing%20a%20Contract%20%2F%20Freelance%20DevOps%20project." target="_blank" class="engagement-wa-direct-btn">
-                        <i class="fab fa-whatsapp"></i> Quick WhatsApp Quote
-                    </a>
-                </div>
-
-                <!-- Full-Time Role -->
-                <div class="engagement-card">
-                    <div>
-                        <div class="engagement-icon-wrapper">
-                            <i class="fas fa-briefcase"></i>
-                        </div>
-                        <h3>Full-Time DevOps & SRE Engineer</h3>
-                        <div class="subtitle">Permanent / Long-Term Hire</div>
-                        <p>Dedicated cloud infrastructure management, maintaining 99.9%+ uptime, zero-downtime rollouts, and cost optimization.</p>
-                        <ul class="engagement-features">
-                            <li><i class="fas fa-check-circle"></i> Multi-AZ High Availability Architecture</li>
-                            <li><i class="fas fa-check-circle"></i> 24/7 Observability (Prometheus + Grafana)</li>
-                            <li><i class="fas fa-check-circle"></i> Infrastructure Cost & Performance Audits</li>
-                            <li><i class="fas fa-check-circle"></i> Full DevOps Pipeline Ownership</li>
-                        </ul>
-                    </div>
-                    <button onclick="openHireModal('Full-Time SRE / DevOps Role')" class="engagement-action-btn">
-                        <i class="fas fa-user-check"></i> Hire Full-Time
-                    </button>
-                    <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20we%20have%20an%20opening%20for%20a%20Full-Time%20DevOps%20%2F%20SRE%20Engineer%20and%20would%20like%20to%20connect." target="_blank" class="engagement-wa-direct-btn">
-                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-                    </a>
-                </div>
-
-                <!-- Part-Time Retainer -->
-                <div class="engagement-card">
-                    <div>
-                        <div class="engagement-icon-wrapper">
-                            <i class="fas fa-clock"></i>
-                        </div>
-                        <h3>Part-Time DevOps Retainer</h3>
-                        <div class="subtitle">Flexible Support & Maintenance</div>
-                        <p>Ongoing server maintenance, domain & SSL management, monitoring, and quick issue resolution on a monthly retainer.</p>
-                        <ul class="engagement-features">
-                            <li><i class="fas fa-check-circle"></i> CyberPanel, ISPConfig & Nginx Management</li>
-                            <li><i class="fas fa-check-circle"></i> SSL Automation & Mail Server Deliverability</li>
-                            <li><i class="fas fa-check-circle"></i> Automated Backups & System Patching</li>
-                            <li><i class="fas fa-check-circle"></i> On-call troubleshooting & performance tuning</li>
-                        </ul>
-                    </div>
-                    <button onclick="openHireModal('Part-Time Retainer')" class="engagement-action-btn">
-                        <i class="fas fa-handshake"></i> Book Part-Time Retainer
-                    </button>
-                    <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20am%20interested%20in%20your%20Part-Time%20DevOps%20Retainer%20for%20our%20infrastructure." target="_blank" class="engagement-wa-direct-btn">
-                        <i class="fab fa-whatsapp"></i> Discuss Retainer
-                    </a>
-                </div>
-
-                <!-- Corporate Training & Mentorship -->
-                <div class="engagement-card">
-                    <div>
-                        <div class="engagement-icon-wrapper">
-                            <i class="fas fa-chalkboard-teacher"></i>
-                        </div>
-                        <h3>Corporate Training & Workshops</h3>
-                        <div class="subtitle">Team Upskilling & Bootcamps</div>
-                        <p>Practical hands-on DevOps training workshops for engineering teams, developers, and students based on real industry labs.</p>
-                        <ul class="engagement-features">
-                            <li><i class="fas fa-check-circle"></i> Docker, Kubernetes & GitOps Bootcamps</li>
-                            <li><i class="fas fa-check-circle"></i> Infrastructure as Code (Terraform) Labs</li>
-                            <li><i class="fas fa-check-circle"></i> CI/CD Best Practices & Pipeline Design</li>
-                            <li><i class="fas fa-check-circle"></i> Customized Corporate Curriculum</li>
-                        </ul>
-                    </div>
-                    <button onclick="openHireModal('Corporate DevOps Training')" class="engagement-action-btn">
-                        <i class="fas fa-graduation-cap"></i> Book Corporate Training
-                    </button>
-                    <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20would%20like%20to%20inquire%20about%20Corporate%20DevOps%20Training%20for%20our%20team." target="_blank" class="engagement-wa-direct-btn">
-                        <i class="fab fa-whatsapp"></i> Inquire via WhatsApp
-                    </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">About Me</span>
-                <h2 class="section-title">Building the Future of Infrastructure</h2>
-                <p class="section-description">
-                    Passionate about creating reliable, scalable, and efficient systems that drive business success.
-                </p>
-            </div>
-            <div class="about-content">
-                <div class="about-text">
-                    <div class="text-block">
-                        <h3>My Journey</h3>
-                        <p>
-                            DevOps Engineer & Industry Trainer with extensive hands-on experience designing, automating, and scaling AWS cloud infrastructure. Skilled in CI/CD pipeline architecture, Docker containerization, Kubernetes orchestration (EKS/AKS), and Infrastructure as Code (Terraform, Ansible, CloudFormation). Holder of a Level 6 Diploma in AI Operations (UK) and B.Sc. in Electrical Engineering (UET Lahore).
-                        </p>
-                    </div>
-                    <div class="text-block">
-                        <h3>What I Do</h3>
-                        <p>
-                            I architect end-to-end multi-AZ high-availability infrastructure on AWS, automate release pipelines with GitHub Actions, GitLab CI, and Jenkins, enforce 99.9%+ production uptime, and build observability stacks with Prometheus & Grafana. Simultaneously, I deliver part-time DevOps corporate training programs covering Docker, Kubernetes, Terraform, and GitOps for aspiring engineers and client teams.
-                        </p>
-                    </div>
-                    <!-- Early Career Highlights -->
-                    <div class="enterprise-experience">
-                        <h3>Recent Highlights</h3>
-                        <div class="achievement-list">
-                            <div class="achievement-item">
-                                <i class="fas fa-briefcase"></i>
-                                <span>DevOps Engineer at Fusion Cortex — 99.9%+ Production Uptime</span>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-chalkboard-teacher"></i>
-                                <span>DevOps Trainer at NexSkill (OZI Group) — 3-Month Industry Training</span>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-rocket"></i>
-                                <span>Reduced Provisioning Time by ~60% using Terraform & Ansible</span>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-dharmachakra"></i>
-                                <span>Production 3-Tier Amazon EKS Microservices Deployment</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-                <div class="about-visual">
-                    <div class="tech-stack-grid">
-                        <div class="tech-category-card">
-                            <div class="tech-card-header">
-                                <i class="fas fa-cloud"></i>
-                                <span>Cloud</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item">
-                                    <i class="fab fa-aws"></i>
-                                    <span>AWS</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fab fa-microsoft"></i>
-                                    <span>Azure</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fab fa-google"></i>
-                                    <span>GCP</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-category-card">
-                            <div class="tech-card-header">
-                                <i class="fas fa-terminal"></i>
-                                <span>Scripting</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item">
-                                    <i class="fab fa-python"></i>
-                                    <span>Python</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fas fa-code"></i>
-                                    <span>Bash</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fab fa-linux"></i>
-                                    <span>Linux</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-category-card">
-                            <div class="tech-card-header">
-                                <i class="fas fa-cube"></i>
-                                <span>DevOps</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item">
-                                    <i class="fab fa-docker"></i>
-                                    <span>Docker</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fas fa-dharmachakra"></i>
-                                    <span>Kubernetes</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fas fa-tools"></i>
-                                    <span>Jenkins</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-category-card">
-                            <div class="tech-card-header">
-                                <i class="fas fa-chart-line"></i>
-                                <span>Monitoring</span>
-                            </div>
-                            <div class="tech-items">
-                                <div class="tech-item">
-                                    <i class="fas fa-fire"></i>
-                                    <span>Prometheus</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fas fa-tachometer-alt"></i>
-                                    <span>Grafana</span>
-                                </div>
-                                <div class="tech-item">
-                                    <i class="fas fa-search"></i>
-                                    <span>ELK Stack</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Percentage Skill Bars Section -->
-    <section id="skills" class="skills skills-percentage-section">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="section-badge">Technical Competencies</span>
-                <h2 class="section-title">Core Skills & Production Proficiency</h2>
-                <p class="section-description">
-                    Demonstrated production expertise with automated Infrastructure as Code, Kubernetes clusters, high-availability AWS architectures, and CI/CD automation.
-                </p>
-            </div>
-
-            <div class="skills-percentage-grid">
-                <!-- Category 1: Cloud Platforms & Linux Administration -->
-                <div class="skill-category-card">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">
-                            <i class="fab fa-aws"></i>
-                        </div>
-                        <div>
-                            <h3>Cloud & Systems Engineering</h3>
-                            <span class="category-subtitle">Multi-AZ Architecture & Hardening</span>
-                        </div>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fab fa-aws"></i> AWS Cloud (EC2, ECS, EKS, S3, IAM, VPC)</span>
-                                <span class="skill-bar-percentage">95%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="95"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fab fa-linux"></i> Linux Administration (Ubuntu, CentOS, RHEL)</span>
-                                <span class="skill-bar-percentage">94%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="94"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-network-wired"></i> Networking & Security (DNS, SSL/TLS, ALB, CIS)</span>
-                                <span class="skill-bar-percentage">91%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="91"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fab fa-microsoft"></i> Microsoft Azure (AKS, Pipelines, DevOps)</span>
-                                <span class="skill-bar-percentage">88%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="88"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category 2: Containerization & Infrastructure as Code -->
-                <div class="skill-category-card">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">
-                            <i class="fas fa-dharmachakra"></i>
-                        </div>
-                        <div>
-                            <h3>Containers & Infrastructure as Code</h3>
-                            <span class="category-subtitle">Kubernetes Fleet & Terraform</span>
-                        </div>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fab fa-docker"></i> Docker & Multi-Stage Optimization</span>
-                                <span class="skill-bar-percentage">96%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="96"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-cubes"></i> Terraform IaC (Modules, CloudFormation)</span>
-                                <span class="skill-bar-percentage">93%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="93"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-dharmachakra"></i> Kubernetes Orchestration (EKS/AKS, HPA)</span>
-                                <span class="skill-bar-percentage">92%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="92"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-cogs"></i> Ansible (Playbooks, Server Hardening)</span>
-                                <span class="skill-bar-percentage">88%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="88"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category 3: CI/CD Automation & Scripting -->
-                <div class="skill-category-card">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">
-                            <i class="fas fa-code-branch"></i>
-                        </div>
-                        <div>
-                            <h3>CI/CD Pipelines & Scripting</h3>
-                            <span class="category-subtitle">Zero-Touch Automated Delivery</span>
-                        </div>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fab fa-python"></i> Python Automation & Boto3 SDK</span>
-                                <span class="skill-bar-percentage">95%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="95"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-terminal"></i> Bash & Linux Shell Automation</span>
-                                <span class="skill-bar-percentage">94%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="94"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fab fa-github"></i> GitHub Actions CI/CD (Workflows, Runners)</span>
-                                <span class="skill-bar-percentage">93%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="93"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fab fa-gitlab"></i> GitLab CI/CD & Jenkins Pipelines</span>
-                                <span class="skill-bar-percentage">90%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="90"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Category 4: Observability & Web Operations -->
-                <div class="skill-category-card">
-                    <div class="skill-category-header">
-                        <div class="skill-category-icon">
-                            <i class="fas fa-chart-line"></i>
-                        </div>
-                        <div>
-                            <h3>Observability & Operations</h3>
-                            <span class="category-subtitle">24/7 Monitoring, Alerts & Hosting</span>
-                        </div>
-                    </div>
-                    <div class="skills-list">
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-server"></i> Web & Hosting (Nginx, CyberPanel, ISPConfig)</span>
-                                <span class="skill-bar-percentage">92%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="92"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-tachometer-alt"></i> Prometheus & Grafana Monitoring</span>
-                                <span class="skill-bar-percentage">91%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="91"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-database"></i> Databases (PostgreSQL, MySQL 8.0 Backups)</span>
-                                <span class="skill-bar-percentage">88%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="88"></div>
-                            </div>
-                        </div>
-
-                        <div class="skill-bar-item">
-                            <div class="skill-bar-meta">
-                                <span class="skill-bar-name"><i class="fas fa-search"></i> ELK Stack (Elasticsearch, Kibana)</span>
-                                <span class="skill-bar-percentage">85%</span>
-                            </div>
-                            <div class="skill-track">
-                                <div class="skill-fill" data-percentage="85"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    <section id="projects" class="projects">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Enterprise Solutions</span>
-                <h2 class="section-title">Professional Project Portfolio</h2>
-                <p class="section-description">
-                    Production-ready enterprise solutions with measurable business impact and scalable architecture.
-                </p>
-            </div>
-
-            <!-- Project Categories Filter -->
-            <div class="project-categories">
-                <button class="category-btn active" data-category="all">All Projects</button>
-                <button class="category-btn" data-category="infrastructure">Infrastructure</button>
-                <button class="category-btn" data-category="automation">Automation</button>
-                <button class="category-btn" data-category="monitoring">Monitoring</button>
-                <button class="category-btn" data-category="collaboration">Future Builds</button>
-            </div>
-            <div class="projects-grid">
-                <!-- AWS Three-Tier Web Architecture Workshop -->
-                <div class="project-card enterprise" data-category="infrastructure">
-                    <div class="project-header">
-                        <div class="project-status-badge production">
-                            <i class="fas fa-check-circle"></i>
-                            <span>AWS Production Architecture</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fab fa-aws"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">AWS Three-Tier Scalable Web Architecture</h3>
-                        <p class="project-description">
-                            Architected and deployed a highly available, production-ready 3-tier web architecture on Amazon Web Services (AWS). Engineered isolated multi-AZ public web subnets (ALB & React frontend), private application subnets (Node.js EC2 Auto Scaling), and multi-AZ private database subnets (Amazon Aurora MySQL) with strict IAM roles and security group isolation.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">AWS VPC & EC2</span>
-                            <span class="tech-badge primary">Auto Scaling & ALB</span>
-                            <span class="tech-badge primary">Amazon Aurora MySQL</span>
-                            <span class="tech-badge secondary">React.js & Node.js</span>
-                            <span class="tech-badge secondary">IAM & Route 53</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin/aws-three-tier-web-architecture-workshop" target="_blank" class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View Workshop Repository
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cloud Directory — 3-Tier EKS Architecture -->
-                <div class="project-card enterprise" data-category="infrastructure">
-                    <div class="project-header">
-                        <div class="project-status-badge production">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Amazon EKS Production</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fas fa-dharmachakra"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Cloud Directory — 3-Tier EKS Architecture</h3>
-                        <p class="project-description">
-                            Deployed a production-grade, highly available 3-tier microservice application on Amazon EKS. Implemented containerization, IAM role-based access control, ALB custom domain routing, SSL/TLS termination, and managed stateful MySQL 8.0 database deployments using Kubernetes StatefulSets with raw SSD hostPath persistent volumes.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">AWS EKS & VPC</span>
-                            <span class="tech-badge primary">Kubernetes StatefulSets</span>
-                            <span class="tech-badge primary">ALB & ACM SSL</span>
-                            <span class="tech-badge secondary">React.js & Node.js</span>
-                            <span class="tech-badge secondary">MySQL 8.0</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin/aws-eks3tier-architecture" target="_blank" class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View EKS Repository
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ISPConfig Mail Dashboard -->
-                <div class="project-card enterprise" data-category="monitoring">
-                    <div class="project-header">
-                        <div class="project-status-badge production">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Multi-VPS Live Monitoring</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fas fa-envelope-open-text"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">ISPConfig Multi-Server Mail Dashboard</h3>
-                        <p class="project-description">
-                            Built and deployed a full-stack real-time mail log dashboard across 4 VPS servers to monitor ISPConfig mail logs (/var/log/mail.log). Real-time tracking of sent emails, bounces, and deferred emails with a single shared Git deployment model, PM2 process management, and Nginx proxying.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">Node.js & React</span>
-                            <span class="tech-badge primary">PM2 High-Availability</span>
-                            <span class="tech-badge primary">ISPConfig & Nginx</span>
-                            <span class="tech-badge secondary">Log Parsing</span>
-                            <span class="tech-badge secondary">Linux VPS</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin/mail_server_dashboard" target="_blank" class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View Mail Dashboard Repo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- End to End CI/CD Implementation -->
-                <div class="project-card enterprise" data-category="automation">
-                    <div class="project-header">
-                        <div class="project-status-badge production">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Production Ready</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fas fa-network-wired"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Enterprise Edge CI/CD Implementation</h3>
-                        <p class="project-description">
-                            Implemented an End to End CI/CD Pipeline for an N-Tier Architecture Microservice
-                            Application. Automated pipelines for Python, DotNet, and Java microservices using Azure CI
-                            Pipelines and orchestrated deployments onto Azure Kubernetes Service (AKS) using GitOps and
-                            Argo CD.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">Azure DevOps</span>
-                            <span class="tech-badge primary">Kubernetes (AKS)</span>
-                            <span class="tech-badge primary">Argo CD</span>
-                            <span class="tech-badge secondary">GitOps</span>
-                            <span class="tech-badge secondary">Microservices</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin" target="_blank" class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Secure Multi-Container Stack -->
-                <div class="project-card enterprise" data-category="infrastructure">
-                    <div class="project-header">
-                        <div class="project-status-badge production">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Production Ready</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fas fa-shield-alt"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Secure Multi-Container Web Architecture</h3>
-                        <p class="project-description">
-                            Architected and deployed a secure, production-grade multi-container web infrastructure
-                            orchestrating Nginx, Django REST API, and MySQL. Implemented an Nginx reverse proxy with
-                            local SSL/TLS termination, routed custom domain traffic, integrated isolated virtual
-                            networks, configured database migrations inside container lifecycles, and mapped persistent
-                            MySQL volumes.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">Docker Compose</span>
-                            <span class="tech-badge primary">Nginx Reverse Proxy</span>
-                            <span class="tech-badge primary">SSL / HTTPS</span>
-                            <span class="tech-badge secondary">Django REST</span>
-                            <span class="tech-badge secondary">MySQL DB</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin/react-django-notes-app" target="_blank"
-                                class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Enterprise Containerized Financial Stack -->
-                <div class="project-card enterprise" data-category="infrastructure">
-                    <div class="project-header">
-                        <div class="project-status-badge production" style="background: linear-gradient(135deg, #d97706, #e5a93c); border-color: #d97706;">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Production Ready</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon" style="color: #d97706;">
-                            <i class="fa-solid fa-wallet"></i>
-                        </div>
-                        <div class="project-glow" style="background: radial-gradient(circle, rgba(217, 119, 6, 0.2) 0%, transparent 70%);"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Enterprise Containerized Financial Stack</h3>
-                        <p class="project-description">
-                            Architected and deployed a secure, multi-stage Java Spring Boot and MySQL micro-architecture. Configured Docker Compose orchestrations with strict dependency healthchecks, optimized Docker builds to reduce image footprint by 85% (~100MB), set up database persistence, and established secure external routing via Cloudflare Tunnels with SSL/TLS termination.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary" style="background: rgba(217, 119, 6, 0.1); color: var(--text-primary); border-color: rgba(217, 119, 6, 0.3);">Spring Boot</span>
-                            <span class="tech-badge primary" style="background: rgba(217, 119, 6, 0.1); color: var(--text-primary); border-color: rgba(217, 119, 6, 0.3);">Docker Compose</span>
-                            <span class="tech-badge primary" style="background: rgba(217, 119, 6, 0.1); color: var(--text-primary); border-color: rgba(217, 119, 6, 0.3);">Cloudflare Tunnels</span>
-                            <span class="tech-badge secondary">MySQL</span>
-                            <span class="tech-badge secondary">SSL / HTTPS</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin/Expenses-Tracker-WebApp" target="_blank"
-                                class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; background: #d97706; border-color: #d97706;">
-                                <i class="fab fa-github"></i> View Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Chattingo Application -->
-                <div class="project-card enterprise" data-category="infrastructure">
-                    <div class="project-header">
-                        <div class="project-status-badge production">
-                            <i class="fas fa-check-circle"></i>
-                            <span>Production Ready</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fas fa-comments"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Chattingo App - CI/CD Automation</h3>
-                        <p class="project-description">
-                            Designed and implemented a continuous integration and delivery pipeline for the Chattingo
-                            application using Jenkins. Automated build and deployment of Dockerized microservices to
-                            staging and production servers, with integrated GitHub Actions for code quality checks.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">Jenkins</span>
-                            <span class="tech-badge primary">Docker</span>
-                            <span class="tech-badge primary">GitHub Actions</span>
-                            <span class="tech-badge secondary">Ubuntu Server</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin" target="_blank" class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 2048 Game Deployment -->
-                <div class="project-card enterprise" data-category="automation">
-                    <div class="project-header">
-                        <div class="project-status-badge active">
-                            <i class="fas fa-sync-alt"></i>
-                            <span>Continuously Deployed</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fas fa-gamepad"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">2048 Game on Docker & Jenkins</h3>
-                        <p class="project-description">
-                            Built a Jenkins declarative pipeline automating the CI/CD workflow — from code checkout to
-                            Docker image build and pushing to DockerHub. Integrated GitHub webhooks with Jenkins to
-                            trigger automated builds on code commits seamlessly.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">Jenkins</span>
-                            <span class="tech-badge primary">Docker</span>
-                            <span class="tech-badge secondary">DockerHub</span>
-                            <span class="tech-badge secondary">Webhooks</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin" target="_blank" class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Selenium Automation -->
-                <div class="project-card enterprise" data-category="monitoring">
-                    <div class="project-header">
-                        <div class="project-status-badge monitoring">
-                            <i class="fas fa-eye"></i>
-                            <span>Automated Testing</span>
-                        </div>
-                    </div>
-                    <div class="project-icon-container">
-                        <div class="project-icon">
-                            <i class="fas fa-robot"></i>
-                        </div>
-                        <div class="project-glow"></div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">Automated Testing & Remote Execution</h3>
-                        <p class="project-description">
-                            Developed Selenium test scripts to automate web application testing. Integrated GitHub and
-                            Jenkins for automated deployment validation and remote Python script execution, improving
-                            task scheduling efficiency by 30% using Crontab.
-                        </p>
-                        <div class="tech-stack-professional">
-                            <span class="tech-badge primary">Selenium</span>
-                            <span class="tech-badge primary">Python</span>
-                            <span class="tech-badge primary">Jenkins</span>
-                            <span class="tech-badge secondary">Bash/Crontab</span>
-                        </div>
-                        <div class="project-actions">
-                            <a href="https://github.com/AbdullahbinAmin" target="_blank" class="action-btn primary"
-                                style="text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:0.5rem">
-                                <i class="fab fa-github"></i> View Source
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="experience">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Career Journey</span>
-                <h2 class="section-title">Professional Experience</h2>
-                <p class="section-description">
-                    Building expertise through an industry internship and production-style independent projects.
-                </p>
-            </div>
-            <div class="timeline">
-                <!-- DevOps Trainer | NexSkill -->
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot" style="background: var(--accent-color);"></div>
-                    </div>
-                    <div class="timeline-content" style="border-left: 3px solid var(--accent-color);">
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">DevOps Trainer (Part-Time)</h3>
-                            <div class="timeline-meta">
-                                <span class="timeline-company"><i class="fas fa-chalkboard-teacher"></i> NexSkill (OZI Group)</span>
-                                <span class="timeline-date">July 2026 – Present | Lahore, PK</span>
-                            </div>
-                        </div>
-                        <p class="timeline-description">
-                            Delivering a 3-month part-time DevOps industry training program covering Git, Docker, CI/CD (Jenkins/GitLab CI), Cloud (AWS/Azure/GCP), Terraform, Kubernetes, ArgoCD/GitOps, and Prometheus & Grafana monitoring. Designing hands-on lab projects and mentoring engineers.
-                        </p>
-                        <div class="role-stack">
-                            <span class="tech-badge primary">Docker & K8s</span>
-                            <span class="tech-badge primary">GitOps & ArgoCD</span>
-                            <span class="tech-badge secondary">Terraform</span>
-                            <span class="tech-badge secondary">Corporate Training</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Fusion Cortex -->
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot"></div>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">DevOps Engineer</h3>
-                            <div class="timeline-meta">
-                                <span class="timeline-company"><i class="fas fa-building"></i> Fusion Cortex</span>
-                                <span class="timeline-date">November 2025 – Present | Lahore, PK</span>
-                            </div>
-                        </div>
-                        <p class="timeline-description">
-                            Architecting end-to-end CI/CD pipelines (GitHub Actions, GitLab CI, Jenkins) and multi-AZ high-availability AWS infrastructure (EC2, ECS, S3, IAM, VPC), maintaining 99.9%+ uptime. Authored Terraform & Ansible modules reducing provisioning time by ~60%. Implemented Prometheus + Grafana observability & CyberPanel / ISPConfig hosting.
-                        </p>
-                        <div class="role-stack">
-                            <span class="tech-badge primary">AWS Multi-AZ</span>
-                            <span class="tech-badge primary">Terraform & Ansible</span>
-                            <span class="tech-badge primary">Prometheus & Grafana</span>
-                            <span class="tech-badge secondary">99.9%+ Uptime</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Al Nafi DevOps Intern -->
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot"></div>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">DevOps Intern</h3>
-                            <div class="timeline-meta">
-                                <span class="timeline-company"><i class="fas fa-graduation-cap"></i> Al-Nafi International College</span>
-                                <span class="timeline-date">May 2025 – October 2025 | Remote</span>
-                            </div>
-                        </div>
-                        <p class="timeline-description">
-                            Designed and operated CI/CD pipelines with Jenkins and GitHub Actions. Automated IT operations using Python and Ansible. Built Docker environments for dev/staging/prod and managed Terraform IaC for repeatable AWS provisioning. Applied CIS-benchmark Linux hardening.
-                        </p>
-                        <div class="role-stack">
-                            <span class="tech-badge primary">Jenkins & Actions</span>
-                            <span class="tech-badge primary">Docker</span>
-                            <span class="tech-badge secondary">Terraform</span>
-                            <span class="tech-badge secondary">Linux Security</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Riphah -->
-                <div class="timeline-item">
-                    <div class="timeline-marker">
-                        <div class="timeline-dot"></div>
-                    </div>
-                    <div class="timeline-content">
-                        <div class="timeline-header">
-                            <h3 class="timeline-title">Lab Engineer</h3>
-                            <div class="timeline-meta">
-                                <span class="timeline-company"><i class="fas fa-university"></i> Riphah International University</span>
-                                <span class="timeline-date">March 2024 – November 2025 | Lahore, PK</span>
-                            </div>
-                        </div>
-                        <p class="timeline-description">
-                            Delivered hands-on instruction to undergraduate students in Linux administration, Python programming, cloud computing, and DevOps methodologies. Designed structured lab manuals & assessment rubrics adopted across student cohorts.
-                        </p>
-                        <div class="role-stack">
-                            <span class="tech-badge primary">Cloud Computing</span>
-                            <span class="tech-badge primary">Python & Linux</span>
-                            <span class="tech-badge secondary">Lab Design</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-badge">Get In Touch</span>
-                <h2 class="section-title">Let's Work Together</h2>
-                <p class="section-description">
-                    Have a project in mind or interested in collaborating? I'm always open to discussing new
-                    opportunities and ideas.
-                </p>
-                <div id="particles-js"></div>
-            </div>
-            <div class="contact-content">
-                <div class="contact-grid">
-                    <div class="contact-cards">
-                        <div class="contact-card" data-social="email">
-                            <div class="contact-card-inner">
-                                <div class="contact-item">
-                                    <div class="contact-icon">
-                                        <i class="fas fa-envelope"></i>
-                                    </div>
-                                    <h3>Email Me</h3>
-                                </div>
-                                <div class="contact-details">
-                                    <button
-                                        onclick="window.open('https://mail.google.com/mail/u/0/#all?compose=fwmvGMCtwXBWmwvfxVgDSgLpfRlRJlPnhwhccQfXvbQbpkHSHSsbWmhSBvDkZzpjqBXBCcMbNPjbVwxsbmWNxTmkZDsMhCtwPTnlkdcKRtmTqrNCGvgv', '_blank')"
-                                        class="btn btn-primary email-button">
-                                        <i class="fab fa-google"></i> Email via Gmail
-                                    </button>
-                                    <p class="contact-note">Typically responds within 24 hours</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-card" data-social="linkedin">
-                            <div class="contact-card-inner">
-                                <div class="contact-icon">
-                                    <i class="fab fa-linkedin-in"></i>
-                                </div>
-                                <h3>Connect on LinkedIn</h3>
-                                <div class="contact-details">
-                                    <a href="https://www.linkedin.com/in/abdullahbinamin/" target="_blank"
-                                        rel="noopener noreferrer" class="btn btn-primary linkedin-button"
-                                        style="display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 8px; border: 2px solid #0A66C2; background: #0A66C2; color: white; font-weight: 600; transition: all 0.3s ease;">
-                                        <i class="fab fa-linkedin-in"></i> Connect on LinkedIn
-                                    </a>
-                                    <p class="contact-note">Let's find a time that works</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-card" data-social="github">
-                            <div class="contact-card-inner">
-                                <div class="contact-icon">
-                                    <i class="fab fa-github"></i>
-                                </div>
-                                <h3>Follow on GitHub</h3>
-                                <div class="contact-details">
-                                    <a href="#" target="_blank" rel="noopener noreferrer"
-                                        class="btn btn-primary github-button"
-                                        style="display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 8px; border: 2px solid #333; background: #333; color: white; font-weight: 600; transition: all 0.3s ease;">
-                                        <i class="fab fa-github"></i> Follow on GitHub
-                                    </a>
-                                    <p class="contact-note">See my latest projects and contributions</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-card" data-social="docker">
-                            <div class="contact-card-inner">
-                                <div class="contact-icon">
-                                    <i class="fab fa-docker"></i>
-                                </div>
-                                <h3>Docker Hub</h3>
-                                <div class="contact-details">
-                                    <a href="https://calendly.com/abdullahbinamin" target="_blank"
-                                        rel="noopener noreferrer" class="btn btn-primary docker-button"
-                                        style="display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 8px; border: 2px solid #4A90E2; background: #4A90E2; color: white; font-weight: 600; transition: all 0.3s ease;">
-                                        <i class="fab fa-docker"></i> View on Docker Hub
-                                    </a>
-                                    <p class="contact-note">Check out my container images</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="contact-card" data-social="youtube">
-                            <div class="contact-card-inner">
-                                <div class="contact-icon">
-                                    <i class="fab fa-youtube"></i>
-                                </div>
-                                <h3>YouTube</h3>
-                                <div class="contact-details">
-                                    <a href="https://calendly.com/abdullahbinamin" target="_blank"
-                                        rel="noopener noreferrer" class="btn btn-secondary youtube-button"
-                                        style="display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 8px; border: 2px solid #4A90E2; background: #4A90E2; color: white; font-weight: 600; transition: all 0.3s ease;">
-                                        <i class="fab fa-youtube"></i> Subscribe on YouTube
-                                    </a>
-                                    <p class="contact-note">Watch my tutorials and projects</p>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-        </div>
-    </section>
-
-
-    <!-- Project Modal -->
-    <div class="modal" id="projectModal">
-        <div class="modal-content">
-            <button class="modal-close" id="modalClose">
-                <i class="fas fa-times"></i>
-            </button>
-            <div class="modal-body" id="modalBody">
-                <!-- Project details will be loaded here -->
-            </div>
-        </div>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 Abdullah bin Amin</p>
+      <p><a href="https://github.com/AbdullahbinAmin">GitHub</a> · <a href="https://www.linkedin.com/in/abdullahbinamin/">LinkedIn</a> · <a href="https://www.youtube.com/@AAA-Tech-1">YouTube</a></p>
     </div>
+  </footer>
 
-
-
-
-
-    <!-- Footer -->
-    <footer class="site-footer" role="contentinfo" aria-label="Site Footer">
-        <div class="footer-top">
-            <div class="container footer-grid">
-                <div class="footer-brand">
-                    <a href="#home" class="nav-logo" aria-label="Abdullah Portfolio Home">
-                        <div class="logo-icon-wrapper">
-                            <svg class="logo-svg" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <defs>
-                                    <linearGradient id="logoGradFooter1" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#E5A93C" />
-                                        <stop offset="50%" stop-color="#D97706" />
-                                        <stop offset="100%" stop-color="#4A2E2B" />
-                                    </linearGradient>
-                                    <linearGradient id="logoGradFooter2" x1="100%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#FCD34D" />
-                                        <stop offset="100%" stop-color="#D97706" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M20 3L35 11.66V28.34L20 37L5 28.34V11.66L20 3Z" stroke="url(#logoGradFooter1)" stroke-width="2.5" stroke-linejoin="round" fill="rgba(74, 46, 43, 0.35)"/>
-                                <path d="M20 9L29 26H23.5L20 18.5L16.5 26H11L20 9Z" fill="url(#logoGradFooter2)"/>
-                                <line x1="14" y1="22" x2="26" y2="22" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                                <circle cx="20" cy="14" r="1.8" fill="#FFFFFF"/>
-                            </svg>
-                        </div>
-                        <div class="logo-text-group">
-                            <span class="logo-main-text">Abdullah<span class="logo-accent-slash">/&gt;</span></span>
-                            <span class="logo-sub-text">SRE &amp; CLOUD ARCHITECT</span>
-                        </div>
-                    </a>
-                    <p class="footer-tagline">Delivering enterprise-scale reliability, performance, and cost efficiency.
-                    </p>
-                </div>
-
-                <nav class="footer-links" aria-label="Footer Navigation">
-                    <h4>Explore</h4>
-                    <ul>
-                        <li><a href="#home" class="nav-link footer-nav-link">Home</a></li>
-                        <li><a href="#about" class="nav-link footer-nav-link">About</a></li>
-                        <li><a href="#skills" class="nav-link footer-nav-link">Skills</a></li>
-                        <li><a href="#projects" class="nav-link footer-nav-link">Projects</a></li>
-                        <li><a href="#contact" class="nav-link footer-nav-link">Contact</a></li>
-                    </ul>
-                </nav>
-
-                <div class="footer-cta">
-                    <h4>Let’s Build at Scale</h4>
-                    <p>Available for SRE, Platform, and DevOps roles. Focused on uptime, velocity, and cost.</p>
-
-                    <div class="footer-actions">
-                        <a href="#contact" class="btn btn-primary" aria-label="Contact Abdullah">Contact Me</a>
-                    </div>
-
-                    <div class="footer-social" aria-label="Social Links">
-                        <a href="javascript:void(0);" onclick="openEmailClient(event);" aria-label="Gmail"
-                            class="social-link gmail" target="_blank" rel="noopener noreferrer">
-                            <i class="fas fa-envelope"></i>
-                            <span>Gmail</span>
-                        </a>
-                        <a href="#" aria-label="GitHub" class="social-link github" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fab fa-github"></i>
-                            <span>GitHub</span>
-                        </a>
-                        <a href="https://www.linkedin.com/in/abdullahbinamin/" aria-label="LinkedIn"
-                            class="social-link linkedin" target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-linkedin"></i>
-                            <span>LinkedIn</span>
-                        </a>
-                        <a href="https://wa.me/923224247673" aria-label="WhatsApp" class="social-link whatsapp"
-                            target="_blank" rel="noopener noreferrer">
-                            <i class="fab fa-whatsapp"></i>
-                            <span>WhatsApp</span>
-                        </a>
-                        <a href="#" aria-label="YouTube" class="social-link youtube" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fab fa-youtube"></i>
-                            <span>YouTube</span>
-                        </a>
-                        <a href="#" aria-label="Docker" class="social-link docker" target="_blank"
-                            rel="noopener noreferrer">
-                            <i class="fab fa-docker"></i>
-                            <span>Docker</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-
-
-        <div class="footer-bottom">
-            <div class="container">
-                <p>© <span id="currentYear"></span> Abdullah bin Amin. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-
-    <!-- Quick Hire / Project Quote Modal -->
-    <div class="hire-modal-backdrop" id="hireModal">
-        <div class="hire-modal-card">
-            <button class="hire-modal-close" onclick="closeHireModal()"><i class="fas fa-times"></i></button>
-            <div style="text-align: center; margin-bottom: 1.5rem;">
-                <span class="section-badge" style="background: var(--accent-glow); color: var(--accent-color);">Direct Hiring Inquiry</span>
-                <h3 style="font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-top: 0.5rem;">Work With Abdullah bin Amin</h3>
-                <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.25rem;">Select your required engagement model to connect instantly.</p>
-            </div>
-
-            <form id="hireForm" onsubmit="handleHireSubmit(event)">
-                <div class="hire-form-group">
-                    <label>Selected Engagement Model</label>
-                    <div class="engagement-type-options">
-                        <button type="button" class="type-option-btn selected" onclick="selectType(this, 'Contract / Project Freelance')">Contract / Freelance</button>
-                        <button type="button" class="type-option-btn" onclick="selectType(this, 'Full-Time SRE / DevOps Role')">Full-Time Hire</button>
-                        <button type="button" class="type-option-btn" onclick="selectType(this, 'Part-Time Retainer')">Part-Time Retainer</button>
-                        <button type="button" class="type-option-btn" onclick="selectType(this, 'Corporate DevOps Training')">Corporate Training</button>
-                    </div>
-                    <input type="hidden" id="selectedEngagementType" value="Contract / Project Freelance">
-                </div>
-
-                <div class="hire-form-group">
-                    <label for="clientName">Your Name / Organization</label>
-                    <input type="text" id="clientName" class="hire-form-control" placeholder="e.g. John Doe / TechCorp" required>
-                </div>
-
-                <div class="hire-form-group">
-                    <label for="projectDetails">Project Scope / Requirements Summary</label>
-                    <textarea id="projectDetails" class="hire-form-control" rows="3" placeholder="Describe your cloud setup, CI/CD pipeline, training needs, or timeframe..." required></textarea>
-                </div>
-
-                <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap;">
-                    <button type="submit" class="engagement-action-btn accent" style="flex: 1; min-width: 200px;">
-                        <i class="fab fa-whatsapp"></i> Connect via WhatsApp
-                    </button>
-                    <button type="button" onclick="submitHireViaEmail()" class="engagement-action-btn" style="flex: 1; min-width: 200px; background: var(--bg-tertiary); color: var(--text-primary);">
-                        <i class="fas fa-envelope"></i> Send via Email
-                    </button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <script src="script.js"></script>
-    <script>
-        // Typing Effect for Hero Section
-        document.addEventListener('DOMContentLoaded', function () {
-            const typingTexts = document.querySelectorAll('.typing-text');
-            let currentIndex = 0;
-
-            if (typingTexts.length > 0) {
-                typingTexts[0].style.display = 'inline-block';
-                typingTexts[0].style.opacity = '1';
-            }
-
-            setInterval(() => {
-                if (typingTexts.length === 0) return;
-                typingTexts[currentIndex].style.opacity = '0';
-                currentIndex = (currentIndex + 1) % typingTexts.length;
-                setTimeout(() => {
-                    typingTexts.forEach((text, index) => {
-                        text.style.display = index === currentIndex ? 'inline-block' : 'none';
-                    });
-                    typingTexts[currentIndex].style.opacity = '1';
-                }, 500);
-            }, 3000);
-        });
-
-        // Professional Mode Toggle
-        const profToggle = document.getElementById('professionalToggle');
-        if (profToggle) {
-            profToggle.addEventListener('click', function () {
-                document.body.classList.toggle('professional-mode');
-                const isActive = document.body.classList.contains('professional-mode');
-                if (isActive) {
-                    this.innerHTML = '<i class="fas fa-palette"></i><span>Creative Mode</span>';
-                    this.classList.add('active');
-                } else {
-                    this.innerHTML = '<i class="fas fa-briefcase"></i><span>Professional Mode</span>';
-                    this.classList.remove('active');
-                }
-            });
-        }
-
-        // Hire Modal Helpers
-        function openHireModal(type) {
-            const modal = document.getElementById('hireModal');
-            if (modal) {
-                modal.classList.add('active');
-                if (type) {
-                    const hiddenInput = document.getElementById('selectedEngagementType');
-                    if (hiddenInput) hiddenInput.value = type;
-                    const buttons = document.querySelectorAll('.type-option-btn');
-                    buttons.forEach(btn => {
-                        if (btn.innerText.toLowerCase().includes(type.split(' ')[0].toLowerCase())) {
-                            btn.classList.add('selected');
-                        } else {
-                            btn.classList.remove('selected');
-                        }
-                    });
-                }
-            }
-        }
-
-        function closeHireModal() {
-            const modal = document.getElementById('hireModal');
-            if (modal) modal.classList.remove('active');
-        }
-
-        function selectType(btnElement, typeName) {
-            const buttons = document.querySelectorAll('.type-option-btn');
-            buttons.forEach(b => b.classList.remove('selected'));
-            btnElement.classList.add('selected');
-            document.getElementById('selectedEngagementType').value = typeName;
-        }
-
-        function handleHireSubmit(e) {
-            e.preventDefault();
-            const type = document.getElementById('selectedEngagementType').value;
-            const name = document.getElementById('clientName').value;
-            const details = document.getElementById('projectDetails').value;
-            
-            const message = `Hi Abdullah! My name is ${name}.\nI am interested in your: *${type}* service.\nProject details: ${details}`;
-            const whatsappUrl = `https://wa.me/923224247673?text=${encodeURIComponent(message)}`;
-            window.open(whatsappUrl, '_blank');
-            closeHireModal();
-        }
-
-        function submitHireViaEmail() {
-            const type = document.getElementById('selectedEngagementType').value;
-            const name = document.getElementById('clientName').value || 'Potential Client';
-            const details = document.getElementById('projectDetails').value || 'Project inquiry';
-            
-            const subject = `Project Inquiry: ${type} - ${name}`;
-            const body = `Hi Abdullah,\n\nName / Company: ${name}\nService Requested: ${type}\n\nProject Details:\n${details}\n\nLooking forward to hearing from you.`;
-            
-            const mailtoUrl = `mailto:abdullahbinaminmeo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            window.open(mailtoUrl, '_blank');
-            closeHireModal();
-        }
-
-        // ==========================================================================
-        // SKILL PROGRESS BARS INTERSECTION OBSERVER ANIMATION
-        // ==========================================================================
-        function initSkillBars() {
-            const skillFills = document.querySelectorAll('.skill-fill');
-            if (!skillFills.length) return;
-
-            const observer = new IntersectionObserver((entries, obs) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        const target = entry.target;
-                        const pct = target.getAttribute('data-percentage') || '85';
-                        target.style.width = pct + '%';
-                        obs.unobserve(target);
-                    }
-                });
-            }, { threshold: 0.15 });
-
-            skillFills.forEach(fill => observer.observe(fill));
-        }
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initSkillBars);
-        } else {
-            initSkillBars();
-        }
-
-        // ==========================================================================
-        // WEB AUDIO API CINEMATIC SOUND SYNTHESIZER
-        // ==========================================================================
-        let audioCtx = null;
-        let soundEnabled = true;
-
-        function getAudioContext() {
-            if (!audioCtx) {
-                const AudioContext = window.AudioContext || window.webkitAudioContext;
-                if (AudioContext) audioCtx = new AudioContext();
-            }
-            if (audioCtx && audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
-            return audioCtx;
-        }
-
-        function playTrailerSound(type) {
-            if (!soundEnabled) return;
-            try {
-                const ctx = getAudioContext();
-                if (!ctx) return;
-                const now = ctx.currentTime;
-
-                if (type === 'whoosh') {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(160, now);
-                    osc.frequency.exponentialRampToValueAtTime(45, now + 0.6);
-                    gain.gain.setValueAtTime(0.3, now);
-                    gain.gain.exponentialRampToValueAtTime(0.005, now + 0.6);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.65);
-                } else if (type === 'hit') {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(95, now);
-                    osc.frequency.exponentialRampToValueAtTime(32, now + 0.85);
-                    gain.gain.setValueAtTime(0.4, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.85);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.9);
-                } else if (type === 'ping') {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(920, now);
-                    osc.frequency.exponentialRampToValueAtTime(460, now + 0.25);
-                    gain.gain.setValueAtTime(0.15, now);
-                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.3);
-                }
-            } catch (e) {
-                // Graceful fallback if autoplay restrictions exist
-            }
-        }
-
-        function toggleTrailerSound() {
-            soundEnabled = !soundEnabled;
-            const soundBtn = document.getElementById('trailerSoundBtn');
-            if (soundBtn) {
-                soundBtn.innerHTML = soundEnabled 
-                    ? '<i class="fas fa-volume-up"></i><span>SFX: ON</span>' 
-                    : '<i class="fas fa-volume-mute"></i><span>SFX: MUTED</span>';
-            }
-        }
-
-        // ==========================================================================
-        // CINEMATIC TRAILER PLAYER ENGINE
-        // ==========================================================================
-        let currentTrailerScene = 0;
-        const totalTrailerScenes = 5;
-        let trailerTimer = null;
-        let isTrailerPlaying = true;
-
-        window.openCinematicTrailer = function() {
-            const overlay = document.getElementById('cinematicTrailerOverlay');
-            if (!overlay) return;
-            overlay.classList.add('active');
-            document.body.style.overflow = 'hidden';
-            currentTrailerScene = 0;
-            showTrailerScene(0);
-            startTrailerPlayback();
-            playTrailerSound('hit');
-        };
-
-        window.closeCinematicTrailer = function(targetSection) {
-            const overlay = document.getElementById('cinematicTrailerOverlay');
-            if (overlay) overlay.classList.remove('active');
-            document.body.style.overflow = '';
-            stopTrailerPlayback();
-            if (targetSection) {
-                setTimeout(() => {
-                    const el = document.querySelector(targetSection);
-                    if (el) el.scrollIntoView({ behavior: 'smooth' });
-                }, 100);
-            }
-        };
-
-        function showTrailerScene(index) {
-            currentTrailerScene = index;
-            const scenes = document.querySelectorAll('.trailer-scene');
-            scenes.forEach((s, idx) => {
-                s.classList.toggle('active', idx === index);
-            });
-            const progressFill = document.getElementById('trailerProgressFill');
-            if (progressFill) {
-                progressFill.style.width = ((index + 1) / totalTrailerScenes * 100) + '%';
-            }
-            const timeCode = document.getElementById('trailerTimeCode');
-            if (timeCode) {
-                timeCode.innerText = `SCENE 0${index + 1} / 0${totalTrailerScenes}`;
-            }
-            playTrailerSound('whoosh');
-        }
-
-        function nextTrailerScene() {
-            if (currentTrailerScene < totalTrailerScenes - 1) {
-                showTrailerScene(currentTrailerScene + 1);
-            } else {
-                closeCinematicTrailer('#services');
-            }
-        }
-
-        function prevTrailerScene() {
-            if (currentTrailerScene > 0) {
-                showTrailerScene(currentTrailerScene - 1);
-            }
-        }
-
-        function toggleTrailerPlayPause() {
-            isTrailerPlaying = !isTrailerPlaying;
-            const playIcon = document.getElementById('trailerPlayIcon');
-            const playText = document.getElementById('trailerPlayText');
-            if (isTrailerPlaying) {
-                if (playIcon) playIcon.className = 'fas fa-pause';
-                if (playText) playText.innerText = 'Pause';
-                startTrailerPlayback();
-            } else {
-                if (playIcon) playIcon.className = 'fas fa-play';
-                if (playText) playText.innerText = 'Play';
-                stopTrailerPlayback();
-            }
-        }
-
-        function startTrailerPlayback() {
-            stopTrailerPlayback();
-            isTrailerPlaying = true;
-            trailerTimer = setInterval(() => {
-                nextTrailerScene();
-            }, 6000);
-        }
-
-        function stopTrailerPlayback() {
-            if (trailerTimer) {
-                clearInterval(trailerTimer);
-                trailerTimer = null;
-            }
-        }
-    </script>
-
-    <!-- Theme-Matched Floating WhatsApp Widget -->
-    <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20reviewed%20your%20DevOps%20portfolio%20and%20would%20like%20to%20discuss%20a%20project%20%2F%20hiring%20opportunity." 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="floating-whatsapp-widget" 
-       id="floatingWhatsappBtn"
-       aria-label="Direct Connect on WhatsApp">
-        <div class="whatsapp-pill-btn">
-            <div class="whatsapp-icon-circle">
-                <i class="fab fa-whatsapp"></i>
-            </div>
-            <div class="whatsapp-text-content">
-                <span class="whatsapp-main-text">Connect on WhatsApp</span>
-                <span class="whatsapp-sub-text">+92 322 4247673 · Available</span>
-            </div>
-            <span class="whatsapp-pulse-ring"></span>
-        </div>
-    </a>
-
-    <!-- Fullscreen Blockbuster Cinematic Trailer Overlay -->
-    <div id="cinematicTrailerOverlay" role="dialog" aria-modal="true" aria-label="DevOps Cinematic Trailer">
-        <!-- Top Anamorphic Letterbox Bar -->
-        <div class="trailer-letterbox-bar">
-            <div class="trailer-brand-badge">
-                <i class="fas fa-film"></i>
-                <span>Abdullah bin Amin — DevOps Cinema 4K</span>
-            </div>
-            <div class="trailer-header-actions">
-                <button onclick="toggleTrailerSound()" class="trailer-btn-icon" id="trailerSoundBtn" aria-label="Toggle Sound Effects">
-                    <i class="fas fa-volume-up"></i>
-                    <span>SFX: ON</span>
-                </button>
-                <button onclick="closeCinematicTrailer()" class="trailer-btn-icon" aria-label="Close Trailer">
-                    <i class="fas fa-times"></i>
-                    <span>Close (ESC)</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Center Cinema Viewport -->
-        <div class="trailer-viewport">
-            <!-- Scene 1: Scale & Uptime -->
-            <div class="trailer-scene active" id="trailerScene1">
-                <span class="trailer-tagline"><i class="fas fa-shield-alt"></i> MISSION: ZERO DOWNTIME</span>
-                <h2 class="trailer-main-title">WHEN INFRASTRUCTURE FAILS,<br>BUSINESS STOPS.</h2>
-                <p class="trailer-sub-desc">
-                    In high-velocity production environments, reliability is non-negotiable. Engineering resilient AWS and Kubernetes architecture that stays online under extreme stress.
-                </p>
-                <div class="trailer-stat-row">
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">99.9%+</span>
-                        <span class="trailer-stat-lbl">Production SLA Uptime</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">Zero</span>
-                        <span class="trailer-stat-lbl">Failed Deployments (Q4)</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">12m</span>
-                        <span class="trailer-stat-lbl">Automated Rollout</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Scene 2: The Architect -->
-            <div class="trailer-scene" id="trailerScene2">
-                <span class="trailer-tagline"><i class="fas fa-user-astronaut"></i> THE CLOUD ARCHITECT</span>
-                <h2 class="trailer-main-title">ABDULLAH BIN AMIN</h2>
-                <p class="trailer-sub-desc">
-                    DevOps Engineer · Cloud &amp; AWS Infrastructure Specialist · Active Industry Corporate Trainer with hands-on architecture leadership across Multi-AZ cloud stacks.
-                </p>
-                <div class="trailer-stat-row">
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">Fusion Cortex</span>
-                        <span class="trailer-stat-lbl">DevOps Engineer</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">NexSkill</span>
-                        <span class="trailer-stat-lbl">Corporate DevOps Trainer</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">EduQual UK</span>
-                        <span class="trailer-stat-lbl">Level 6 AI Operations</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Scene 3: The Automation Arsenal -->
-            <div class="trailer-scene" id="trailerScene3">
-                <span class="trailer-tagline"><i class="fas fa-bolt"></i> AUTOMATION POWERHOUSE</span>
-                <h2 class="trailer-main-title">INFRASTRUCTURE AS CODE<br>&amp; CONTAINER MASTERY</h2>
-                <p class="trailer-sub-desc">
-                    Eliminating configuration drift and manual bottlenecks with reusable Terraform modules, Ansible playbooks, and high-velocity CI/CD delivery pipelines.
-                </p>
-                <div class="trailer-stat-row">
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">~60%</span>
-                        <span class="trailer-stat-lbl">Faster Provisioning</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">EKS / AKS</span>
-                        <span class="trailer-stat-lbl">Kubernetes Fleet</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">100%</span>
-                        <span class="trailer-stat-lbl">Automated Testing</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Scene 4: Key Projects -->
-            <div class="trailer-scene" id="trailerScene4">
-                <span class="trailer-tagline"><i class="fas fa-layer-group"></i> PRODUCTION DEPLOYMENTS</span>
-                <h2 class="trailer-main-title">PROVEN IN PRODUCTION,<br>TESTED AT SCALE.</h2>
-                <p class="trailer-sub-desc">
-                    From 3-Tier highly available Amazon EKS architectures with raw SSD hostPath storage to distributed 4-node real-time ISPConfig mail cluster observability stacks.
-                </p>
-                <div class="trailer-stat-row">
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">3-Tier EKS</span>
-                        <span class="trailer-stat-lbl">Amazon Cloud Directory</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">4 VPS</span>
-                        <span class="trailer-stat-lbl">Mail Server Cluster</span>
-                    </div>
-                    <div class="trailer-stat-box">
-                        <span class="trailer-stat-val">24/7</span>
-                        <span class="trailer-stat-lbl">Prometheus &amp; Grafana</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Scene 5: Hire & Engagement -->
-            <div class="trailer-scene" id="trailerScene5">
-                <span class="trailer-tagline"><i class="fas fa-handshake"></i> CLIENT SOLUTIONS &amp; HIRE</span>
-                <h2 class="trailer-main-title">READY TO SCALE YOUR<br>CLOUD INFRASTRUCTURE?</h2>
-                <p class="trailer-sub-desc">
-                    Available for contract projects, full-time engineering roles, part-time DevOps retainers, and corporate team training. Direct WhatsApp line open for client inquiries.
-                </p>
-                <div class="trailer-cta-group">
-                    <button onclick="closeCinematicTrailer('#services')" class="btn btn-primary" style="font-size: 1.05rem; padding: 12px 28px;">
-                        <i class="fas fa-briefcase"></i>
-                        <span>Explore Services &amp; Hire Models</span>
-                    </button>
-                    <a href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20watched%20your%20DevOps%20cinematic%20trailer%20and%20want%20to%20discuss%20hiring%20you%20for%20a%20project!" target="_blank" class="btn btn-whatsapp-theme" style="font-size: 1.05rem; padding: 12px 28px;">
-                        <i class="fab fa-whatsapp"></i>
-                        <span>Chat on WhatsApp Directly</span>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Bottom Anamorphic Letterbox Bar with Controls -->
-        <div class="trailer-letterbox-bar trailer-letterbox-bottom">
-            <div class="trailer-time-code" id="trailerTimeCode">
-                SCENE 01 / 05
-            </div>
-
-            <div class="trailer-progress-indicator">
-                <button onclick="prevTrailerScene()" class="trailer-btn-icon" aria-label="Previous Scene">
-                    <i class="fas fa-step-backward"></i>
-                </button>
-                <button onclick="toggleTrailerPlayPause()" class="trailer-btn-icon" id="trailerPlayBtn" aria-label="Pause or Play Trailer">
-                    <i class="fas fa-pause" id="trailerPlayIcon"></i>
-                    <span id="trailerPlayText">Pause</span>
-                </button>
-                <div class="trailer-progress-track">
-                    <div class="trailer-progress-fill-bar" id="trailerProgressFill"></div>
-                </div>
-                <button onclick="nextTrailerScene()" class="trailer-btn-icon" aria-label="Next Scene">
-                    <i class="fas fa-step-forward"></i>
-                </button>
-            </div>
-
-            <div class="trailer-header-actions">
-                <button onclick="closeCinematicTrailer('#services')" class="trailer-btn-icon" style="background: rgba(212, 151, 70, 0.2); border-color: #d49746; color: #fcd34d;">
-                    <span>Hire Abdullah</span>
-                    <i class="fas fa-arrow-right"></i>
-                </button>
-            </div>
-        </div>
-    </div>
+  <a class="wa" href="https://wa.me/923224247673?text=Hi%20Abdullah%2C%20I%20found%20your%20website%20and%20would%20like%20to%20discuss%20a%20DevOps%20project." aria-label="Chat on WhatsApp"><svg class="ic"><use href="#i-chat"/></svg></a>
 </body>
 </html>
