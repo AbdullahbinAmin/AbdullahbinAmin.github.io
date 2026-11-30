@@ -46,7 +46,13 @@ a { color: var(--accent-2); text-underline-offset: 3px; }
 .skip:focus { left: 16px; top: 10px; background: var(--surface); padding: 8px 12px; z-index: 50; }
 
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.025em; }
-h1 { font-size: clamp(2.1rem, 5vw, 3.6rem); font-weight: 800; }
+h1 { font-size: clamp(2rem, 4.2vw, 3.1rem); font-weight: 700; line-height: 1.12; letter-spacing: -.035em; max-width: 20ch; text-wrap: balance; }
+.h1-pre {
+  display: block; margin-bottom: .55em;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem); font-weight: 500; line-height: 1.4; letter-spacing: -.005em;
+  color: var(--muted);
+}
+h1 .grad { font-weight: 800; }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 800; }
 h3 { font-size: 1.12rem; font-weight: 700; letter-spacing: -.01em; }
 p { margin: 0 0 1em; }
@@ -185,6 +191,10 @@ section { position: relative; padding: 96px 0; }
 }
 @keyframes shimmer { to { background-position: -250% 0; } }
 .lead { color: var(--muted); font-size: 1.15rem; max-width: 56ch; }
+@media (max-width: 520px) {
+  .hero .actions .btn { width: 100%; justify-content: center; }
+  .btn { white-space: normal; text-align: center; }
+}
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0; }
 .actions.center { justify-content: center; }
 .meta { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; color: var(--muted); font-size: .92rem; }
