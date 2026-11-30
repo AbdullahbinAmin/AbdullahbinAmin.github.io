@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://abdullahbinamin.github.io/sitemap.xml
+Sitemap: https://abdullahbinamin.dev/sitemap.xml
