@@ -1,0 +1,24 @@
+// Everything you may need to change lives in this file.
+// Public values only: these all end up in the page source.
+export const SITE = {
+  url: 'https://abdullahbinamin.dev',
+  name: 'Abdullah bin Amin',
+  role: 'Freelance DevOps engineer',
+  // Switch to hello@abdullahbinamin.dev once Cloudflare Email Routing works.
+  email: 'abdullahbinaminmeo@gmail.com',
+  whatsapp: '923224247673',
+  github: 'https://github.com/AbdullahbinAmin',
+  linkedin: 'https://www.linkedin.com/in/abdullahbinamin/',
+  youtube: 'https://www.youtube.com/@AAA-Tech-1',
+
+  // Booking link (Cal.com or Calendly). Empty = booking buttons open /contact/.
+  bookingUrl: '',
+  // Web3Forms access key. Empty = the form is left out of the page.
+  web3formsKey: '',
+  // Cloudflare Web Analytics site token. Empty = no analytics script.
+  cloudflareAnalyticsToken: '',
+  // Bing Webmaster Tools "msvalidate.01" value. Google is verified by DNS.
+  bingVerification: '',
+};
+
+export const CTA = 'Book a free 15-minute health check';

@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { webPage } from '../../lib/schema';
+const posts = (await getCollection('blog')).sort((a, b) => +b.data.published - +a.data.published);
+const title = 'DevOps Blog: Real Faults and How I Fixed Them';
+const description = 'Practical notes on AWS, Kubernetes, Docker, Linux and monitoring, based on problems I have met and fixed in real projects.';
+const date = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Base {title} {description} og="blog" schema={[webPage('/blog/', title, description, 'CollectionPage')]} crumbs={[{ name: 'Blog', path: '/blog/' }]}>
+  <div class="wrap page-head">
+    <h1>Notes from real faults</h1>
+    <p class="lead">What broke, how I found the cause and what I changed.</p>
+  </div>
+  <section class="tint">
+    <div class="wrap">
+      <ul class="posts">
+        {posts.map((p) => (
+          <li>
+            <h2><a href={`/blog/${p.id}/`}>{p.data.heading}</a></h2>
+            <p>{p.data.description}</p>
+            <p class="muted"><time datetime={p.data.published.toISOString().slice(0, 10)}>{date(p.data.published)}</time></p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

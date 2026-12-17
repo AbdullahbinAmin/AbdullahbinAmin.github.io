@@ -1,0 +1,29 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { article, webPage } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  return (await getCollection('blog')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const path = `/blog/${entry.id}/`;
+const related = await getEntry('services', data.service);
+if (!related) throw new Error(`${entry.id}: unknown service "${data.service}"`);
+const iso = data.published.toISOString().slice(0, 10);
+---
+<Base title={data.title} description={data.description} og={`blog-${entry.id}`} ogType="article"
+  schema={[webPage(path, data.title, data.description), article(path, data, `/og/blog-${entry.id}.jpg`)]}
+  crumbs={[{ name: 'Blog', path: '/blog/' }, { name: data.heading, path }]}>
+  <article>
+    <div class="wrap page-head">
+      <h1>{data.heading}</h1>
+      <p class="lead muted">By <a href="/about/">Abdullah bin Amin</a>, <time datetime={iso}>{data.published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
+    </div>
+    <div class="wrap prose article-body"><Content /></div>
+  </article>
+  <ContactBand heading="Stuck on something like this?" text={`Send me what you see and what you have tried. This is the kind of work I do under ${related.data.name}.`} />
+</Base>

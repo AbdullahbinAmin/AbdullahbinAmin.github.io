@@ -1,0 +1,50 @@
+---
+import Diagram from './Diagram.astro';
+const scenarios = [
+  { id: 'visit', label: 'A visitor arrives', edges: 'visitors-nginx nginx-app app-db', nodes: 'visitors nginx app db',
+    text: 'Nginx handles HTTPS and passes the request to your app. The database sits on a private network, away from the public internet.' },
+  { id: 'deploy', label: 'You push code', edges: 'push-ci ci-registry registry-app', nodes: 'push ci registry app',
+    text: 'GitHub Actions tests and builds the code, stores the image, then puts it live. If a test fails, nothing is deployed.' },
+  { id: 'break', label: 'Something breaks', edges: 'monitor-nginx monitor-app monitor-alert registry-app', nodes: 'monitor alert registry', fail: 'app',
+    text: 'Monitoring sees the app stop answering and emails an alert. The last working release is still in the registry, ready to put back.' },
+  { id: 'night', label: 'Overnight', edges: 'db-s3', nodes: 'db s3',
+    text: 'The database is copied to S3 on a schedule. I test that a copy actually restores, because an untested backup is only a hope.' },
+];
+---
+<figure class="hero-diagram" id="setup">
+  <div class="scenarios" role="group" aria-label="Show what happens when" hidden>
+    {scenarios.map((s, i) => (
+      <button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-edges={s.edges} data-nodes={s.nodes} data-fail={s.fail} data-text={s.text}>{s.label}</button>
+    ))}
+  </div>
+  <Diagram name="hero" />
+  <figcaption aria-live="polite">A typical setup I build: automatic releases on the left, your live app in the middle, monitoring and backups on the right.</figcaption>
+</figure>
+
+<script>
+  const fig = document.querySelector<HTMLElement>('.hero-diagram');
+  const group = fig?.querySelector<HTMLElement>('.scenarios');
+  const caption = fig?.querySelector('figcaption');
+  if (fig && group && caption) {
+    const buttons = [...group.querySelectorAll('button')];
+    const list = (v?: string) => new Set((v ?? '').split(' ').filter(Boolean));
+    const show = (btn: HTMLButtonElement) => {
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      const edges = list(btn.dataset.edges), nodes = list(btn.dataset.nodes);
+      fig.querySelectorAll<SVGElement>('[data-edge]').forEach((e) => {
+        e.classList.remove('on');
+        // Reading a layout value restarts the finite flow animation.
+        e.getBoundingClientRect();
+        e.classList.toggle('on', edges.has(e.dataset.edge!));
+      });
+      fig.querySelectorAll<SVGElement>('[data-node]').forEach((n) => {
+        n.classList.toggle('on', nodes.has(n.dataset.node!));
+        n.classList.toggle('fail', n.dataset.node === btn.dataset.fail);
+      });
+      caption.textContent = btn.dataset.text ?? '';
+    };
+    buttons.forEach((b) => b.addEventListener('click', () => show(b)));
+    group.hidden = false;
+    show(buttons[0]);
+  }
+</script>

@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Diagram from '../../components/Diagram.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import dashboard from '../../assets/work/dashboard.png';
+import blocked from '../../assets/work/blocked-targets.png';
+import { webPage } from '../../lib/schema';
+
+export async function getStaticPaths() {
+  return (await getCollection('work')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const path = `/work/${entry.id}/`;
+const services = await Promise.all(data.services.map(async (id) => {
+  const s = await getEntry('services', id);
+  if (!s) throw new Error(`${entry.id}: unknown service "${id}"`);
+  return s;
+}));
+const shots = entry.id === 'mail-dashboard' ? [
+  { src: dashboard, alt: 'Dashboard showing totals for sent, delivered, bounced and deferred email, with separate counts for Gmail, Yahoo and Outlook.', caption: 'The overview page. All figures are demo data.' },
+  { src: blocked, alt: 'Blocklist manager with a form to block a domain or address and a list of two blocked targets.', caption: 'Blocking a bad address without editing Postfix files.' },
+] : [];
+---
+<Base title={data.title} description={data.description} og={`work-${entry.id}`}
+  schema={[webPage(path, data.title, data.description)]}
+  crumbs={[{ name: 'Work', path: '/work/' }, { name: data.name, path }]}>
+  <div class="wrap page-head">
+    <p class="kind">{data.kind}</p>
+    <h1>{data.name}</h1>
+    <p class="lead">{data.summary}</p>
+  </div>
+  <div class="wrap">
+    <figure class="figure"><Diagram name={data.diagram} /><figcaption>{data.diagramCaption}</figcaption></figure>
+  </div>
+  <section>
+    <div class="wrap split">
+      <div>
+        <div class="prose"><Content /></div>
+        {shots.length > 0 && (
+          <div class="shots">
+            {shots.map((s) => <figure><Image src={s.src} alt={s.alt} widths={[400, 720, 1100]} sizes="(max-width: 900px) 92vw, 720px" width={1100} /><figcaption>{s.caption}</figcaption></figure>)}
+          </div>
+        )}
+      </div>
+      <aside aria-label="Project details">
+        <h2>Built with</h2>
+        <p>{data.stack.join(', ')}</p>
+        {data.repo && <p><a href={data.repo}>View the code on GitHub</a></p>}
+        <h2>Related services</h2>
+        <ul class="plain-list">{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.name}</a></li>)}</ul>
+      </aside>
+    </div>
+  </section>
+  <ContactBand heading="Need something similar?" />
+</Base>

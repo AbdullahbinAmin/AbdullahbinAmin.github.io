@@ -1,0 +1,45 @@
+---
+import { diagrams, type Node } from '../lib/diagrams';
+interface Props { name: string; class?: string }
+const { name, class: cls } = Astro.props;
+const d = diagrams[name];
+if (!d) throw new Error(`Unknown diagram: ${name}`);
+
+const W = 118, H = 50, ROW = 92, X = [61, 210, 359], TOP = 27;
+const rows = Math.max(...d.nodes.map((n) => n.row)) + 1;
+const height = TOP * 2 + (rows - 1) * ROW + 4;
+const at = (n: Node) => ({ x: X[n.col], y: TOP + n.row * ROW });
+const byId = new Map(d.nodes.map((n) => [n.id, n]));
+
+// Straight line when nodes share a row or column, otherwise down the column and across.
+const path = (from: string, to: string) => {
+  const a = at(byId.get(from)!), b = at(byId.get(to)!);
+  if (a.y === b.y) {
+    const s = Math.sign(b.x - a.x);
+    return `M${a.x + (s * W) / 2} ${a.y}H${b.x - s * (W / 2 + 5)}`;
+  }
+  const v = Math.sign(b.y - a.y);
+  if (a.x === b.x) return `M${a.x} ${a.y + (v * H) / 2}V${b.y - v * (H / 2 + 5)}`;
+  const s = Math.sign(b.x - a.x);
+  return `M${a.x} ${a.y + (v * H) / 2}V${b.y - v * 8}Q${a.x} ${b.y} ${a.x + s * 8} ${b.y}H${b.x - s * (W / 2 + 5)}`;
+};
+const marker = `arrow-${name}`;
+---
+<svg class:list={['diagram', cls]} viewBox={`0 0 420 ${height}`} role="img" aria-label={d.alt}>
+  <defs>
+    <marker id={marker} viewBox="0 0 8 8" refX="5" refY="4" markerWidth="7" markerHeight="7" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0L8 4L0 8Z" fill="context-stroke" />
+    </marker>
+  </defs>
+  {d.edges.map((e) => <path class="edge" data-edge={e.id} d={path(e.from, e.to)} marker-end={`url(#${marker})`} />)}
+  {d.nodes.map((n) => {
+    const { x, y } = at(n);
+    return (
+      <g class:list={['node', n.tone]} data-node={n.id}>
+        <rect x={x - W / 2} y={y - H / 2} width={W} height={H} rx="5" />
+        <text x={x} y={y - 4} class="n-label">{n.label}</text>
+        <text x={x} y={y + 13} class="n-sub">{n.sub}</text>
+      </g>
+    );
+  })}
+</svg>
