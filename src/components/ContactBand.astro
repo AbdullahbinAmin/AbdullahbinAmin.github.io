@@ -1,0 +1,18 @@
+---
+import { CTA } from '../site.config.mjs';
+import { bookingHref, whatsapp } from '../lib/links';
+interface Props { heading?: string; text?: string }
+const { heading = 'Not sure what your setup needs?', text = 'Tell me what you run and what worries you. In 15 minutes I will point out the biggest risks, and you can take the list to anyone.' } = Astro.props;
+---
+<section class="band">
+  <div class="wrap band-in">
+    <div>
+      <h2>{heading}</h2>
+      <p>{text}</p>
+    </div>
+    <div class="actions">
+      <a class="btn" href={bookingHref}>{CTA}</a>
+      <a class="btn btn-quiet" href={whatsapp}>Message me on WhatsApp</a>
+    </div>
+  </div>
+</section>

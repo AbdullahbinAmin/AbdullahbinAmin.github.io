@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import HeroDiagram from '../components/HeroDiagram.astro';
+import Diagram from '../components/Diagram.astro';
+import Faq from '../components/Faq.astro';
+import ContactBand from '../components/ContactBand.astro';
+import portrait from '../assets/abdullah.jpg';
+import { CTA } from '../site.config.mjs';
+import { bookingHref } from '../lib/links';
+import { webPage } from '../lib/schema';
+
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const services = (await getCollection('services')).sort(byOrder);
+const [first, ...rest] = (await getCollection('work')).sort(byOrder);
+const title = 'Freelance DevOps Engineer for Startups | Abdullah bin Amin';
+const description = 'I set up and look after the servers behind your app: automatic deployments, secure Linux and AWS servers, backups and monitoring. Free 15-minute health check.';
+const faq = [
+  { q: 'What happens in the free 15-minute health check?', a: 'You tell me how you deploy and what you run. I point out the biggest risks I can see and what I would fix first. You can use that list yourself, give it to your developer or ask me for a quote.' },
+  { q: 'Do you work with clients outside Pakistan?', a: 'Yes. My full-time role is with a US-based company, and I have built production for a UAE-based store. I work in Pakistan time (UTC+5) and reply within one business day.' },
+  { q: 'What does it cost?', a: 'It depends on the work, so I don’t publish a price list. After the health check you get a written plan with a scope, a timeline and a price, and nothing starts until you agree.' },
+  { q: 'Do I have to use AWS or change my hosting?', a: 'No. I work with VPS providers as well as AWS. If your current hosting does the job, I will say so.' },
+  { q: 'Will we depend on you afterwards?', a: 'No. Everything runs in your accounts, and I hand over written notes. If you want ongoing help there is a monthly care plan, but you don’t need it to keep running.' },
+];
+---
+<Base {title} {description} og="home" schema={[webPage('/', title, description)]}>
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>I set up and look after the servers behind your app</h1>
+        <p class="lead">Freelance DevOps for startups and small businesses: automatic deployments, secure Linux and AWS servers, and monitoring that catches problems early.</p>
+        <div class="actions">
+          <a class="btn" href={bookingHref}>{CTA}</a>
+          <a class="btn btn-quiet" href="/work/">See my work</a>
+        </div>
+        <div class="byline">
+          <Image src={portrait} width={76} height={76} densities={[1, 2]} alt="Abdullah bin Amin" loading="eager" />
+          <p><strong>Abdullah bin Amin</strong><br />I run production AWS for a US‑based software company and teach DevOps part-time. Based in Lahore, UTC+5.</p>
+        </div>
+      </div>
+      <HeroDiagram />
+    </div>
+  </section>
+
+  <section class="tint" id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What I can take off your hands</h2>
+        <p class="muted">Fixed projects or a small monthly plan. Pick one, or start with the health check if you are not sure.</p>
+      </div>
+      <ul class="offers">
+        {services.map((s) => (
+          <li>
+            <div>
+              <h3><a href={`/services/${s.id}/`}>{s.data.name}</a></h3>
+              <p class="short">{s.data.short}</p>
+            </div>
+            <ul class="ticks">{s.data.includes.slice(0, 4).map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Systems I have built</h2>
+        <p class="muted">Each one is marked as production work or an assessment, so you know what you are looking at.</p>
+      </div>
+      <article class="feature">
+        <div>
+          <p class="kind">{first.data.kind}</p>
+          <h3><a href={`/work/${first.id}/`}>{first.data.name}</a></h3>
+          <p>{first.data.summary} One monitoring server watches more than ten servers and over 30 websites, and tells me when something needs attention.</p>
+          <p class="muted">{first.data.stack.slice(0, 8).join(', ')}</p>
+        </div>
+        <Diagram name={first.data.diagram} />
+      </article>
+      <div class="work-rest">
+        {rest.map((w) => (
+          <article>
+            <p class="kind">{w.data.kind}</p>
+            <h3><a href={`/work/${w.id}/`}>{w.data.name}</a></h3>
+            <p class="muted">{w.data.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="process">
+    <div class="wrap">
+      <div class="section-head"><h2>How we would work together</h2></div>
+      <ol class="steps">
+        <li><h3>Free health check</h3><p>15 minutes on how you deploy and run your servers. I point out the biggest risks.</p></li>
+        <li><h3>Written plan and price</h3><p>You get the scope, timeline and price in writing. Nothing starts before you agree.</p></li>
+        <li><h3>Build and hand over</h3><p>I do the work in your accounts, then hand over the access and notes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <Image src={portrait} width={280} height={280} densities={[1, 2]} alt="" />
+      <div class="stack">
+        <h2>You work with me directly</h2>
+        <p>I’m the only DevOps engineer at a US-based software company, so I’m used to owning the whole setup: the network, the releases, the backups and the alert that arrives when something breaks.</p>
+        <p>I also teach DevOps part-time at NexSkill. Before that I taught over 200 students at Riphah International University. It makes me careful to explain things in plain words.</p>
+        <p><a href="/about/">My experience, education and tools</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" id="faq">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions clients ask</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <div id="contact"><ContactBand /></div>
+</Base>

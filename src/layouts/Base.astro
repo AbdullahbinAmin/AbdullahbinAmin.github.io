@@ -1,0 +1,118 @@
+---
+import '../styles/global.css';
+import fontUrl from '../assets/fonts/archivo-latin.woff2?url';
+import { SITE } from '../site.config.mjs';
+import { abs, breadcrumbs, person, website } from '../lib/schema';
+import { whatsapp } from '../lib/links';
+
+interface Props {
+  title: string;
+  description: string;
+  og?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  schema?: object[];
+  crumbs?: { name: string; path: string }[];
+  noindex?: boolean;
+}
+const { title, description, og = 'home', ogType = 'website', schema = [], crumbs = [], noindex = false } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = abs(path);
+const image = abs(`/og/${og}.jpg`);
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [website, person, ...schema, ...(crumbs.length ? [breadcrumbs([{ name: 'Home', path: '/' }, ...crumbs])] : [])],
+};
+const nav = [
+  ['Services', '/services/'], ['Work', '/work/'], ['Blog', '/blog/'], ['About', '/about/'],
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#1a1210" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {SITE.bingVerification && <meta name="msvalidate.01" content={SITE.bingVerification} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
+    {SITE.cloudflareAnalyticsToken && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: SITE.cloudflareAnalyticsToken })} />
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href="/">{SITE.name}</a>
+        <nav class="nav-wide" aria-label="Main">
+          {nav.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}>{label}</a>)}
+        </nav>
+        <a class="btn btn-small" href="/contact/">Contact</a>
+        <details class="nav-small">
+          <summary>Menu</summary>
+          <nav aria-label="Mobile">
+            {nav.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+            <a href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    {crumbs.length > 0 && (
+      <nav class="wrap crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c, i) => <li>{i === crumbs.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap foot">
+        <div>
+          <p class="foot-name">{SITE.name}</p>
+          <p>{SITE.role} in Lahore, Pakistan (UTC+5), working with clients worldwide.</p>
+        </div>
+        <nav aria-label="Services">
+          <a href="/services/ci-cd-docker/">CI/CD and Docker</a>
+          <a href="/services/linux-vps-nginx/">Linux, VPS and Nginx</a>
+          <a href="/services/aws-infrastructure/">AWS infrastructure</a>
+          <a href="/services/monitoring-care-plan/">Monitoring and care plan</a>
+          <a href="/services/devops-training/">DevOps training</a>
+        </nav>
+        <nav aria-label="Profiles and legal">
+          <a href={SITE.github}>GitHub</a>
+          <a href={SITE.linkedin}>LinkedIn</a>
+          <a href={SITE.youtube}>YouTube</a>
+          <a href={whatsapp}>WhatsApp</a>
+          <a href="/privacy/">Privacy</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      // Close the mobile menu with Escape or a click elsewhere.
+      const menu = document.querySelector<HTMLDetailsElement>('.nav-small');
+      if (menu) {
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+        });
+        document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
+      }
+    </script>
+  </body>
+</html>

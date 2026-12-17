@@ -1,0 +1,49 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { service, webPage } from '../../lib/schema';
+import { CTA } from '../../site.config.mjs';
+import { bookingHref } from '../../lib/links';
+
+export async function getStaticPaths() {
+  return (await getCollection('services')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const path = `/services/${entry.id}/`;
+const work = await Promise.all(data.work.map(async (id) => {
+  const w = await getEntry('work', id);
+  if (!w) throw new Error(`${entry.id}: unknown case study "${id}"`);
+  return w;
+}));
+---
+<Base title={data.title} description={data.description} og={`service-${entry.id}`}
+  schema={[webPage(path, data.title, data.description), service(path, data.name, data.description)]}
+  crumbs={[{ name: 'Services', path: '/services/' }, { name: data.name, path }]}>
+  <div class="wrap page-head">
+    <h1>{data.heading}</h1>
+    <p class="lead">{data.summary}</p>
+    <div class="actions"><a class="btn" href={bookingHref}>{CTA}</a></div>
+  </div>
+  <section class="tint">
+    <div class="wrap split">
+      <div class="prose"><Content /></div>
+      <aside aria-label="Summary">
+        <h2>What you get</h2>
+        <ul class="ticks">{data.includes.map((i) => <li>{i}</li>)}</ul>
+        {work.length > 0 && <h2>Where I have done this</h2>}
+        {work.length > 0 && <ul class="plain-list">{work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.name}</a></li>)}</ul>}
+      </aside>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>Common questions</h2></div>
+      <Faq items={data.faq} />
+    </div>
+  </section>
+  <ContactBand heading="Want to talk it through?" />
+</Base>

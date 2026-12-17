@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro';
+import { CTA, SITE } from '../site.config.mjs';
+import { healthCheckMail, mailto, whatsapp } from '../lib/links';
+import { webPage } from '../lib/schema';
+const title = 'Contact a Freelance DevOps Engineer | Free Health Check';
+const description = 'Book a free 15-minute infrastructure health check or ask for a quote. Email, WhatsApp or LinkedIn. I reply within one business day.';
+const form = Boolean(SITE.web3formsKey);
+---
+<Base {title} {description} og="contact" schema={[webPage('/contact/', title, description, 'ContactPage')]} crumbs={[{ name: 'Contact', path: '/contact/' }]}>
+  <div class="wrap page-head">
+    <h1>Book a free health check</h1>
+    <p class="lead">Tell me what you run, what worries you and a few times that suit you. I reply within one business day to fix a time for a 15-minute call.</p>
+  </div>
+  {form && (
+    <section class="tint">
+      <div class="wrap">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+          <input type="hidden" name="subject" value="New enquiry from abdullahbinamin.dev" />
+          <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="pair">
+            <label>Your name<input name="name" autocomplete="name" required /></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+          </div>
+          <label>What do you need?
+            <select name="service">
+              <option>{CTA.replace('Book a free', 'Free')}</option>
+              <option>CI/CD and Docker</option>
+              <option>Linux, VPS and Nginx</option>
+              <option>AWS infrastructure</option>
+              <option>Monitoring and care plan</option>
+              <option>DevOps training</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>What do you run, and what is worrying you?<small>For example your hosting, your app stack and times for a call with your time zone. Please don’t send passwords.</small>
+            <textarea name="message" required></textarea>
+          </label>
+          <div class="pair">
+            <label>Budget (optional)<input name="budget" /></label>
+            <label>Timeline (optional)<input name="timeline" /></label>
+          </div>
+          <div class="actions"><button class="btn" type="submit">Send message</button></div>
+          <p class="status" role="status"></p>
+          <p class="muted">Your message reaches me through Web3Forms. See the <a href="/privacy/">privacy page</a>.</p>
+        </form>
+      </div>
+    </section>
+  )}
+  <section class:list={[!form && 'tint']}>
+    <div class="wrap ways">
+      <div>
+        <h2>Email</h2>
+        <p class="address" id="email">{SITE.email}</p>
+        <div class="actions">
+          <a class="btn" href={healthCheckMail}>Write a health check email</a>
+          <button class="btn btn-quiet" type="button" id="copy" hidden>Copy address</button>
+        </div>
+        <p class="muted">The button opens your email app with a few questions filled in. If nothing opens, copy the address. <a href={mailto('DevOps project enquiry')}>Asking for a quote instead?</a></p>
+      </div>
+      <div>
+        <h2>WhatsApp</h2>
+        <p>Good for a quick question.</p>
+        <div class="actions"><a class="btn btn-quiet" href={whatsapp}>Message me on WhatsApp</a></div>
+      </div>
+      <div>
+        <h2>LinkedIn</h2>
+        <p>Best for recruiters and introductions: <a href={SITE.linkedin}>my LinkedIn profile</a>.</p>
+      </div>
+      <p class="muted">I work business hours in Pakistan (UTC+5).</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const copy = document.querySelector<HTMLButtonElement>('#copy');
+  const email = document.querySelector('#email')?.textContent ?? '';
+  if (copy && navigator.clipboard) {
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(email); copy.textContent = 'Address copied'; }
+      catch { copy.textContent = 'Select the address above to copy it'; }
+      setTimeout(() => (copy.textContent = 'Copy address'), 4000);
+    });
+  }
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    button.disabled = true;
+    status.className = 'status';
+    status.textContent = 'Sending your message…';
+    try {
+      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      form.reset();
+      status.classList.add('good');
+      status.textContent = 'Message sent. I will reply within one business day.';
+    } catch {
+      status.classList.add('bad');
+      status.textContent = `Your message was not sent. Please email ${email} instead.`;
+    } finally { button.disabled = false; }
+  });
+</script>

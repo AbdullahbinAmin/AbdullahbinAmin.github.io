@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import ContactBand from '../components/ContactBand.astro';
+import portrait from '../assets/abdullah.jpg';
+import { SITE } from '../site.config.mjs';
+import { webPage } from '../lib/schema';
+const title = 'About Abdullah bin Amin, DevOps Engineer in Lahore';
+const description = 'DevOps engineer running production AWS for a US-based software company, part-time DevOps trainer and UET Lahore graduate. Experience, education and tools.';
+---
+<Base {title} {description} og="about" ogType="profile" schema={[webPage('/about/', title, description, 'ProfilePage')]} crumbs={[{ name: 'About', path: '/about/' }]}>
+  <div class="wrap page-head">
+    <h1>About me</h1>
+  </div>
+  <div class="wrap about">
+    <Image src={portrait} width={280} height={280} densities={[1, 2]} alt="Abdullah bin Amin" loading="eager" />
+    <div class="stack">
+      <p class="lead">I’m Abdullah bin Amin, a DevOps engineer and trainer in Lahore, Pakistan. I run production AWS for a US-based software company, and I take on freelance projects for startups and small businesses.</p>
+      <p>At work I am the only DevOps engineer. That means I choose simple tools, write things down and set up alerts, because there is nobody else to notice a problem for me. I bring the same habits to client projects.</p>
+      <p>Teaching shaped how I explain my work. If you can’t follow why I suggest something, I haven’t explained it well enough.</p>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>Experience and education</h2></div>
+      <dl class="history">
+        <div><dt>November 2025 to now</dt><dd><strong>DevOps Engineer</strong>US-based software company</dd></div>
+        <div><dt>July 2026 to now</dt><dd><strong>DevOps Trainer, part-time</strong>NexSkill (OZI Group)</dd></div>
+        <div><dt>March 2024 to November 2025</dt><dd><strong>Lab Engineer</strong>Riphah International University, teaching over 200 students</dd></div>
+        <div><dt>Degree</dt><dd><strong>BSc Electrical Engineering</strong>University of Engineering and Technology, Lahore</dd></div>
+        <div><dt>Diploma</dt><dd><strong>AI Operations, RQF Level 6</strong>EduQual UK, Grade A</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head"><h2>Tools</h2></div>
+      <dl class="history">
+        <div><dt>Use most</dt><dd>AWS (EC2, S3, IAM, VPC, ECR), Docker, GitHub Actions, Jenkins, Linux, Nginx, Prometheus, Grafana, Bash</dd></div>
+        <div><dt>Also work with</dt><dd>Kubernetes, AWS EKS, RDS and CodePipeline, Terraform, Ansible, GitLab CI, Azure DevOps, Apache, Python</dd></div>
+      </dl>
+      <p class="more">You can check my code on <a href={SITE.github}>GitHub</a>, including <a href="https://github.com/AbdullahbinAmin/infrakg">InfraKG</a>, a Python tool that maps how Terraform, Kubernetes and Docker resources depend on each other. My work history is on <a href={SITE.linkedin}>LinkedIn</a>.</p>
+    </div>
+  </section>
+  <ContactBand />
+</Base>

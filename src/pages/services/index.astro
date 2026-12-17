@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { webPage } from '../../lib/schema';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const title = 'DevOps Services for Startups and Small Businesses';
+const description = 'CI/CD pipelines, Docker, Linux and VPS setup, AWS infrastructure, monitoring and monthly server care from a freelance DevOps engineer.';
+---
+<Base {title} {description} og="services" schema={[webPage('/services/', title, description, 'CollectionPage')]} crumbs={[{ name: 'Services', path: '/services/' }]}>
+  <div class="wrap page-head">
+    <h1>DevOps services</h1>
+    <p class="lead">For startups and small businesses that need their servers and releases to work, but do not need a full-time DevOps engineer yet.</p>
+  </div>
+  <section class="tint">
+    <div class="wrap">
+      <ul class="offers">
+        {services.map((s) => (
+          <li>
+            <div><h2><a href={`/services/${s.id}/`}>{s.data.name}</a></h2><p class="short">{s.data.short}</p></div>
+            <ul class="ticks">{s.data.includes.map((i) => <li>{i}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <ContactBand />
+</Base>

@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ContactBand from '../../components/ContactBand.astro';
+import { SITE } from '../../site.config.mjs';
+import { webPage } from '../../lib/schema';
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const title = 'DevOps Case Studies: AWS, Docker and Kubernetes';
+const description = 'Real DevOps projects by Abdullah bin Amin: production AWS, a Docker setup for a UAE online store, a mail log dashboard and Open edX on EKS.';
+---
+<Base {title} {description} og="work" schema={[webPage('/work/', title, description, 'CollectionPage')]} crumbs={[{ name: 'Work', path: '/work/' }]}>
+  <div class="wrap page-head">
+    <h1>Systems I have built</h1>
+    <p class="lead">Two production setups, one internal tool and one technical assessment, each with the problem, the design and what went wrong.</p>
+  </div>
+  <section class="tint">
+    <div class="wrap">
+      <ul class="offers">
+        {work.map((w) => (
+          <li>
+            <div><p class="kind">{w.data.kind}</p><h2><a href={`/work/${w.id}/`}>{w.data.name}</a></h2></div>
+            <div><p>{w.data.summary}</p><p class="short">{w.data.stack.join(', ')}</p></div>
+          </li>
+        ))}
+      </ul>
+      <p class="more">I keep smaller learning projects on <a href={`${SITE.github}?tab=repositories`}>GitHub</a>.</p>
+    </div>
+  </section>
+  <ContactBand />
+</Base>
