@@ -81,6 +81,7 @@ test('internal links and anchors exist', ({}, info) => {
   for (const path of paths) {
     for (const [, href] of html(path).matchAll(/<a[^>]+href="(\/[^"]*|#[^"]*)"/g)) {
       const url = new URL(href, `https://x${path}`);
+      if (/\.[a-z0-9]+$/i.test(url.pathname)) { expect(existsSync(new URL(`.${url.pathname}`, dist)), `${path} links to ${href}`).toBe(true); continue; }
       expect(paths, `${path} links to ${href}`).toContain(url.pathname);
       if (url.hash) expect(html(url.pathname), `${path} links to ${href}`).toContain(`id="${url.hash.slice(1)}"`);
     }

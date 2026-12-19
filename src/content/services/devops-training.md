@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 name: DevOps training for teams
 title: Hands-On DevOps Training and Workshops for Teams
 description: Practical DevOps workshops on Linux, Docker, CI/CD, AWS and monitoring from a working DevOps engineer who has taught over 200 students.
@@ -12,6 +12,20 @@ includes:
   - Examples close to your own stack
   - Notes and lab files to keep
 work: [openedx-eks]
+useCases:
+  - title: Developers who wait for one person to deploy
+    situation: The team writes good code but has never touched the servers, so every release goes through the one person who has.
+    risk: That person becomes a bottleneck, and when they leave, so does the knowledge.
+    approach: Short sessions on Linux, Docker and the team's own pipeline, ending with each developer doing a real deploy and a rollback in a practice environment.
+    outcome: More than one person who can release, and a team that understands what the pipeline does.
+  - title: IT support moving into cloud work
+    situation: Staff who know Windows and networks are asked to look after Linux servers and AWS.
+    risk: Learning on production is expensive, both in outages and in surprise bills.
+    approach: Hands-on labs on Linux, AWS basics and monitoring, with faults broken on purpose so they practise finding causes, not just following steps.
+    outcome: Staff who can look after the basics safely, and know when to ask for help.
+cta:
+  heading: Want your team to run its own deployments?
+  text: Tell me what your team knows and what it needs to do. In 15 minutes we can sketch a plan for the workshop.
 faq:
   - q: Do you teach online?
     a: Yes, live online sessions work well for most topics. Sessions in Lahore can also be arranged.

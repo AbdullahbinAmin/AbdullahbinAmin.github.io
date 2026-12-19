@@ -1,14 +1,25 @@
 ---
-order: 2
+order: 7
 name: Production deployment for a UAE e-commerce store
+category: production
 kind: Production, client project
 title: "Case Study: Docker Deployment for a UAE Online Store"
 description: A live UAE e-commerce store on AWS. Each component runs in Docker on its own server, with Nginx, Cloudflare, CI/CD, backups and separate monitoring.
 summary: Live and selling. Each component runs in Docker on its own server, with Cloudflare in front and monitoring on the side.
+facts:
+  - label: Client
+    value: An online store based in the UAE. The name is left out.
+  - label: Environment
+    value: AWS, Docker, Nginx, Cloudflare
+  - label: Status
+    value: Live and taking orders
 stack: [AWS, Docker, Nginx, Cloudflare, CI/CD, Prometheus, Grafana]
 diagram: ecommerce-uae
 diagramCaption: Simplified and anonymised. The client's name and addresses are left out.
 services: [ci-cd-docker, linux-vps-nginx]
+cta:
+  heading: Running an online store?
+  text: A store loses orders when it is slow or down. In 15 minutes I can tell you which single failure would hurt you most, and how to remove it.
 ---
 
 ## The problem

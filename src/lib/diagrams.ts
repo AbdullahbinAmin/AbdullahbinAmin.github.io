@@ -1,5 +1,6 @@
 // Diagrams share one grid: 3 columns, rows 92 units apart, in a 420-wide box.
-export type Tone = 'plain' | 'data' | 'watch';
+// warn marks the part that failed or was replaced.
+export type Tone = 'plain' | 'data' | 'watch' | 'warn';
 export interface Node { id: string; col: 0 | 1 | 2; row: number; label: string; sub: string; tone?: Tone }
 export interface Edge { id: string; from: string; to: string; label?: string }
 export interface Diagram { alt: string; nodes: Node[]; edges: Edge[] }
@@ -100,6 +101,87 @@ export const diagrams: Record<string, Diagram> = {
     edges: [
       { id: 'a', from: 'users', to: 'lb' }, { id: 'b', from: 'lb', to: 'caddy' }, { id: 'c', from: 'caddy', to: 'lms' },
       { id: 'd', from: 'hpa', to: 'lms' }, { id: 'e', from: 'lms', to: 'ebs' }, { id: 'f', from: 'lms', to: 'rds' },
+    ],
+  },
+  'aws-cost-cleanup': {
+    alt: 'Servers in a private subnet used to reach S3 through a NAT gateway, which charges for every gigabyte. A free S3 gateway endpoint now carries that traffic, and the NAT gateway is left for internet traffic only. Separately, an idle IP address was released, staging was resized, an unused staging server was removed after a snapshot, and log retention was set to 14 days.',
+    nodes: [
+      { id: 'app', col: 0, row: 0, label: 'App servers', sub: 'private subnet' },
+      { id: 'nat', col: 1, row: 0, label: 'NAT gateway', sub: 'paid per GB', tone: 'warn' },
+      { id: 'net', col: 2, row: 0, label: 'Internet', sub: 'updates, APIs' },
+      { id: 'vpce', col: 0, row: 1, label: 'S3 endpoint', sub: 'gateway, free', tone: 'watch' },
+      { id: 's3', col: 1, row: 1, label: 'S3', sub: 'backups, files', tone: 'data' },
+      { id: 'ip', col: 0, row: 2, label: 'Idle IP', sub: 'released' },
+      { id: 'stg', col: 1, row: 2, label: 'Staging', sub: 'resized down' },
+      { id: 'old', col: 2, row: 2, label: 'Old server', sub: 'snapshot, removed' },
+      { id: 'logs', col: 1, row: 3, label: 'Logs', sub: 'kept 14 days' },
+    ],
+    edges: [
+      { id: 'a', from: 'app', to: 'nat' }, { id: 'b', from: 'nat', to: 'net' },
+      { id: 'c', from: 'app', to: 'vpce' }, { id: 'd', from: 'vpce', to: 's3' },
+    ],
+  },
+  'private-database': {
+    alt: 'Visitors reach Nginx, which can send traffic to a blue or a green copy of the API. The blue copy had the new private database address. The green copy still had the old address of a database that had been switched off, and Nginx was sending traffic to green, which caused the outage.',
+    nodes: [
+      { id: 'users', col: 1, row: 0, label: 'Visitors', sub: 'and staff' },
+      { id: 'nginx', col: 1, row: 1, label: 'Nginx', sub: 'blue or green' },
+      { id: 'blue', col: 0, row: 2, label: 'Blue API', sub: 'new address' },
+      { id: 'green', col: 2, row: 2, label: 'Green API', sub: 'old address', tone: 'warn' },
+      { id: 'db', col: 0, row: 3, label: 'Database', sub: 'private only', tone: 'data' },
+      { id: 'old', col: 2, row: 3, label: 'Old database', sub: 'switched off', tone: 'warn' },
+    ],
+    edges: [
+      { id: 'a', from: 'users', to: 'nginx' }, { id: 'b', from: 'nginx', to: 'blue' }, { id: 'c', from: 'nginx', to: 'green' },
+      { id: 'd', from: 'blue', to: 'db' }, { id: 'e', from: 'green', to: 'old' },
+    ],
+  },
+  'self-hosted-ci': {
+    alt: 'A developer pushes to the main branch. GitHub Actions hands the job to a self-hosted runner on the target server, which rebuilds the containers and then restarts the gateway Nginx so it finds the new containers. A first attempt to run builds on the small bastion host ran out of memory.',
+    nodes: [
+      { id: 'dev', col: 0, row: 0, label: 'Developer', sub: 'pushes to main' },
+      { id: 'gha', col: 1, row: 0, label: 'GitHub Actions', sub: 'starts the job' },
+      { id: 'bastion', col: 0, row: 1, label: 'Bastion', sub: 'ran out of RAM', tone: 'warn' },
+      { id: 'runner', col: 1, row: 1, label: 'Runner', sub: 'on the server' },
+      { id: 'build', col: 1, row: 2, label: 'Containers', sub: 'rebuilt' },
+      { id: 'gw', col: 2, row: 2, label: 'Gateway Nginx', sub: 'restarted' },
+      { id: 'users', col: 2, row: 3, label: 'Visitors', sub: 'new release' },
+    ],
+    edges: [
+      { id: 'a', from: 'dev', to: 'gha' }, { id: 'b', from: 'gha', to: 'bastion' }, { id: 'c', from: 'gha', to: 'runner' },
+      { id: 'd', from: 'runner', to: 'build' }, { id: 'e', from: 'build', to: 'gw' }, { id: 'f', from: 'gw', to: 'users' },
+    ],
+  },
+  'shared-server': {
+    alt: 'Visitors and attackers both reach the firewall, which now blocks scanners and floods. Behind it the web server runs about 70 websites: WordPress sites and Node.js apps that each run under their own user instead of root. Monitoring watches the server.',
+    nodes: [
+      { id: 'bad', col: 0, row: 0, label: 'Scanners', sub: 'and floods', tone: 'warn' },
+      { id: 'users', col: 1, row: 0, label: 'Visitors', sub: 'about 70 sites' },
+      { id: 'fw', col: 1, row: 1, label: 'Firewall', sub: 'and fail2ban' },
+      { id: 'mon', col: 2, row: 1, label: 'Monitoring', sub: 'node-exporter', tone: 'watch' },
+      { id: 'web', col: 1, row: 2, label: 'Web server', sub: 'OpenLiteSpeed' },
+      { id: 'wp', col: 0, row: 3, label: 'WordPress', sub: 'locked down' },
+      { id: 'node', col: 2, row: 3, label: 'Node.js apps', sub: 'not as root', tone: 'data' },
+    ],
+    edges: [
+      { id: 'a', from: 'bad', to: 'fw' }, { id: 'b', from: 'users', to: 'fw' }, { id: 'c', from: 'fw', to: 'web' },
+      { id: 'd', from: 'web', to: 'wp' }, { id: 'e', from: 'web', to: 'node' }, { id: 'f', from: 'mon', to: 'web' },
+    ],
+  },
+  'email-delivery': {
+    alt: 'Staff send mail through Postfix, which now uses IPv4 only. Receiving servers such as Gmail and Outlook check the SPF, DKIM and DMARC records in DNS. A forwarder that broke DMARC was replaced with Cloudflare Email Routing, which delivers to the team inbox.',
+    nodes: [
+      { id: 'staff', col: 0, row: 0, label: 'Staff', sub: 'send mail' },
+      { id: 'postfix', col: 1, row: 0, label: 'Postfix', sub: 'IPv4 only' },
+      { id: 'rcpt', col: 2, row: 0, label: 'Gmail, Outlook', sub: 'receiving' },
+      { id: 'dns', col: 2, row: 1, label: 'DNS records', sub: 'SPF, DKIM, DMARC', tone: 'data' },
+      { id: 'fwd', col: 0, row: 2, label: 'Old forwarder', sub: 'broke DMARC', tone: 'warn' },
+      { id: 'cf', col: 1, row: 2, label: 'Cloudflare', sub: 'Email Routing' },
+      { id: 'inbox', col: 2, row: 2, label: 'Team inbox', sub: 'Gmail', tone: 'watch' },
+    ],
+    edges: [
+      { id: 'a', from: 'staff', to: 'postfix' }, { id: 'b', from: 'postfix', to: 'rcpt' }, { id: 'c', from: 'rcpt', to: 'dns' },
+      { id: 'd', from: 'fwd', to: 'cf' }, { id: 'e', from: 'cf', to: 'inbox' },
     ],
   },
 };

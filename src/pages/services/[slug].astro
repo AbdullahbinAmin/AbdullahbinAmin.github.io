@@ -34,16 +34,39 @@ const work = await Promise.all(data.work.map(async (id) => {
       <aside aria-label="Summary">
         <h2>What you get</h2>
         <ul class="ticks">{data.includes.map((i) => <li>{i}</li>)}</ul>
-        {work.length > 0 && <h2>Where I have done this</h2>}
+        {work.length > 0 && <h2>Case studies</h2>}
         {work.length > 0 && <ul class="plain-list">{work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.name}</a></li>)}</ul>}
       </aside>
     </div>
   </section>
-  <section>
+  {data.useCases.length > 0 && (
+    <section id="examples">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Example situations</h2>
+          <p class="muted">These are typical examples, not descriptions of named clients. For real projects, see the case studies.</p>
+        </div>
+        <div class="cases">
+          {data.useCases.map((u) => (
+            <article>
+              <h3>{u.title}</h3>
+              <p>{u.situation}</p>
+              <dl>
+                <div><dt>The risk</dt><dd>{u.risk}</dd></div>
+                <div><dt>What I would do</dt><dd>{u.approach}</dd></div>
+                <div><dt>What you end up with</dt><dd>{u.outcome}</dd></div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+  <section class:list={{ tint: data.useCases.length > 0 }}>
     <div class="wrap">
       <div class="section-head"><h2>Common questions</h2></div>
       <Faq items={data.faq} />
     </div>
   </section>
-  <ContactBand heading="Want to talk it through?" />
+  <ContactBand heading={data.cta.heading} text={data.cta.text} />
 </Base>

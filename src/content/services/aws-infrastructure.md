@@ -12,14 +12,35 @@ includes:
   - A database that is not on the public internet
   - IAM access limited to what each person needs
   - S3 backups and monitoring
-work: [aws-production, openedx-eks]
+work: [aws-production, private-database, aws-cost-cleanup, openedx-eks]
+useCases:
+  - title: Everything on one server
+    situation: The app, the database and the background jobs all run on one EC2 instance with a public IP address.
+    risk: One busy moment or one bad update takes everything down, and the database is a single firewall rule away from the internet.
+    approach: Split the parts that fail differently onto their own servers, move the database to a private address, and put one protected entry point in front for administrators.
+    outcome: A problem in one part stays in that part, and the database cannot be reached from outside.
+  - title: Everyone shares one AWS login
+    situation: The whole team uses the root account or one shared IAM user, and access keys sit in old laptops and chat messages.
+    risk: Nobody can tell who changed what, and a leaked key opens the whole account.
+    approach: Turn on MFA for the root account and lock it away, give each person their own user or SSO login with only the access they need, and give servers roles instead of stored keys.
+    outcome: Each change can be traced to a person, and a lost laptop does not mean a lost account.
+  - title: Launching a new product
+    situation: You are about to go live and want production set up right the first time, without building for traffic you do not have yet.
+    risk: Building too little leaves you exposed, and building too much leaves you paying for and looking after things you do not use.
+    approach: Start with the smallest setup that is safe, with private databases, backups, monitoring and a release pipeline, and write down what to add when traffic grows.
+    outcome: A production setup that fits today, with a clear next step for later.
+cta:
+  heading: Planning or fixing an AWS setup?
+  text: Tell me what you run and what you are worried about. In 15 minutes I will tell you what I would change first.
 faq:
   - q: Do I need Kubernetes?
     a: Most small apps do not. A few servers running Docker are cheaper and easier to look after. Kubernetes starts to make sense when you run many services or need to scale parts of the app separately.
   - q: Can you lower my AWS bill?
-    a: I can look for common waste, such as oversized servers, unused disks and IP addresses, and logs kept forever. I won't promise a percentage before seeing your account.
+    a: Often, yes. I have a separate service for that, which starts with a read-only review of your account. I won't promise a percentage before seeing it.
   - q: Who owns the AWS account?
     a: You do. I work through my own limited user in your account, and you can remove it the day the project ends.
+  - q: Do you use Terraform?
+    a: Where it helps, yes. For a setup that will be rebuilt or copied, such as staging and production, writing it in Terraform pays off. For a small, stable setup, clear notes and a few scripts can be enough. I explain the trade-off and you choose.
 ---
 
 ## When this is worth doing
@@ -29,21 +50,32 @@ faq:
 - Everyone on the team shares the same AWS login.
 - The bill keeps growing and nobody can explain why.
 
+## How I review an existing account
+
+I start with read-only access. I look at the network layout, which servers have public addresses, which security groups are open to the whole internet, who has access and how, where backups go and whether anything watches the servers. You get a short list of risks in order, and nothing changes until you agree.
+
 ## What a sensible small setup looks like
 
-Frontend, backend and database run separately, so a problem in one does not take down the rest. The database sits in a private subnet with no public address. Administrators connect through one protected entry point, called a bastion host, instead of opening SSH on every server.
+Frontend, backend and database run separately, so a problem in one does not take down the rest. The database has no public address. Administrators connect through one protected entry point, called a bastion host, instead of opening SSH on every server.
 
 Docker images are stored in ECR. Database dumps go to S3. Monitoring runs on its own server, because monitoring that shares a server with the app goes down with it.
 
-## Where AWS bills usually leak
+## Choices I make, and why
 
-- Servers sized for a busy day that never came
-- Disks, snapshots and IP addresses left behind by deleted servers
-- Logs stored with no expiry date
-- S3 traffic that goes through a paid NAT gateway when a free gateway endpoint would do
+**EC2 or managed services?** A managed database such as RDS costs more than running your own on EC2, but AWS handles backups, patching and failover options. I explain the trade-off for your case, with prices, and you decide.
 
-I check these before suggesting anything more complicated, such as long-term commitments.
+**A bastion host or Session Manager?** A small bastion is simple and familiar. AWS Systems Manager Session Manager removes the need for open SSH ports at all. Either is far better than SSH open to the world on every server.
 
-## EC2 or managed services?
+**One VPC or several?** For most small teams one VPC per environment is enough. If servers in different VPCs need to talk, peering works, but both sides need routes and security group rules. Missing one of them looks the same as missing all of them: a timeout.
 
-A managed database such as RDS costs more than running your own on EC2, but AWS handles backups, patching and failover options. I explain the trade-off for your case, with prices, and you decide.
+## Security basics I always set
+
+- MFA on the root account, and the root account not used day to day
+- One login per person, with only the access they need
+- Roles for servers and pipelines instead of stored access keys
+- Databases and internal services on private addresses only
+- Security groups that allow only the traffic each server needs
+
+## Changing things safely
+
+Changes to a live setup are planned so there is a way back. Before I move or replace a server, I take an image of it and list everything that connects to it. I learned this from a database move that caused an hour of outage, because one copy of an app still pointed at the old address. That story is in my [case studies](/work/private-database/).
