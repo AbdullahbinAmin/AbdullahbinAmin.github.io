@@ -1,6 +1,7 @@
 ---
-order: 4
+order: 9
 name: Open edX on AWS EKS
+category: assessment
 kind: Technical assessment
 title: "Case Study: Deploying Open edX on AWS EKS with Tutor"
 description: Open edX on Amazon EKS with Tutor, RDS MySQL 8, IRSA and autoscaling, and how I solved storage, MySQL login and ingress 502 problems on the way.
@@ -9,7 +10,17 @@ stack: [EKS, Kubernetes, Tutor, RDS, IRSA, EBS CSI, HPA]
 diagram: openedx-eks
 diagramCaption: The final working route. Traffic went to Caddy directly after the Nginx ingress returned 502 errors.
 repo: https://github.com/AbdullahbinAmin/OpenEdX-on-EKS
+facts:
+  - label: Purpose
+    value: A hiring assessment, not client work
+  - label: Environment
+    value: Amazon EKS with two worker nodes in private subnets, RDS MySQL 8
+  - label: Status
+    value: Torn down after the assessment
 services: [aws-infrastructure, devops-training]
+cta:
+  heading: Thinking about Kubernetes?
+  text: It is often more than a small team needs. In 15 minutes I can tell you whether your app would benefit, or whether a few Docker servers would do.
 ---
 
 ## The task

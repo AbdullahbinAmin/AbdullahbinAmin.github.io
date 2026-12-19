@@ -1,8 +1,11 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CATEGORY_IDS } from './lib/categories';
 
 const faq = z.array(z.object({ q: z.string(), a: z.string() })).default([]);
+// The contact band at the end of a page, worded for that page.
+const cta = z.object({ heading: z.string(), text: z.string() });
 
 const services = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/services' }),
@@ -16,6 +19,15 @@ const services = defineCollection({
     short: z.string(),
     includes: z.array(z.string()),
     work: z.array(z.string()).default([]),
+    // Typical situations, shown as examples. Never a description of a real client.
+    useCases: z.array(z.object({
+      title: z.string(),
+      situation: z.string(),
+      risk: z.string(),
+      approach: z.string(),
+      outcome: z.string(),
+    })).default([]),
+    cta,
     faq,
   }),
 });
@@ -25,15 +37,22 @@ const work = defineCollection({
   schema: z.object({
     order: z.number(),
     name: z.string(),
+    category: z.enum(CATEGORY_IDS),
     kind: z.string(),
     title: z.string().max(62),
     description: z.string().max(165),
     summary: z.string(),
+    // Short facts for the "At a glance" box: client type, role, environment, when.
+    facts: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
     stack: z.array(z.string()),
     diagram: z.string(),
     diagramCaption: z.string(),
+    // Before and after, only where it can be checked. No invented numbers.
+    results: z.array(z.object({ area: z.string(), before: z.string(), after: z.string() })).default([]),
+    handover: z.array(z.string()).default([]),
     repo: z.url().optional(),
     services: z.array(z.string()).default([]),
+    cta: cta.optional(),
   }),
 });
 

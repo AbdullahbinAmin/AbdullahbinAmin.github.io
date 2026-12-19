@@ -24,6 +24,7 @@ const shots = entry.id === 'mail-dashboard' ? [
   { src: dashboard, alt: 'Dashboard showing totals for sent, delivered, bounced and deferred email, with separate counts for Gmail, Yahoo and Outlook.', caption: 'The overview page. All figures are demo data.' },
   { src: blocked, alt: 'Blocklist manager with a form to block a domain or address and a list of two blocked targets.', caption: 'Blocking a bad address without editing Postfix files.' },
 ] : [];
+const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me what you run and what is going wrong. In 15 minutes I will tell you where I would start.' };
 ---
 <Base title={data.title} description={data.description} og={`work-${entry.id}`}
   schema={[webPage(path, data.title, data.description)]}
@@ -47,6 +48,10 @@ const shots = entry.id === 'mail-dashboard' ? [
         )}
       </div>
       <aside aria-label="Project details">
+        {data.facts.length > 0 && <h2>At a glance</h2>}
+        {data.facts.length > 0 && (
+          <dl class="facts">{data.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
+        )}
         <h2>Built with</h2>
         <p>{data.stack.join(', ')}</p>
         {data.repo && <p><a href={data.repo}>View the code on GitHub</a></p>}
@@ -55,5 +60,31 @@ const shots = entry.id === 'mail-dashboard' ? [
       </aside>
     </div>
   </section>
-  <ContactBand heading="Need something similar?" />
+  {(data.results.length > 0 || data.handover.length > 0) && (
+    <section class="tint">
+      <div class="wrap">
+        {data.results.length > 0 && (
+          <>
+            <div class="section-head"><h2>Before and after</h2></div>
+            <div class="compare">
+              {data.results.map((r) => (
+                <div>
+                  <h3>{r.area}</h3>
+                  <p><span class="when">Before</span>{r.before}</p>
+                  <p><span class="when now">After</span>{r.after}</p>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+        {data.handover.length > 0 && (
+          <div class:list={['handover', { gap: data.results.length > 0 }]}>
+            <h2>What was handed over</h2>
+            <ul class="ticks">{data.handover.map((h) => <li>{h}</li>)}</ul>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+  <ContactBand heading={cta.heading} text={cta.text} />
 </Base>

@@ -3,28 +3,41 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ContactBand from '../../components/ContactBand.astro';
 import { SITE } from '../../site.config.mjs';
+import { CATEGORIES, type Category } from '../../lib/categories';
 import { webPage } from '../../lib/schema';
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const title = 'DevOps Case Studies: AWS, Docker and Kubernetes';
-const description = 'Real DevOps projects by Abdullah bin Amin: production AWS, a Docker setup for a UAE online store, a mail log dashboard and Open edX on EKS.';
+const title = 'DevOps Case Studies: AWS, CI/CD, Linux and Email';
+const description = 'DevOps case studies by Abdullah bin Amin: AWS cost cleanup, a private database move, CI/CD runners, server hardening, email delivery and Open edX on EKS.';
+const groups: { id: Category; intro: string }[] = [
+  { id: 'production', intro: 'Live systems that real people depend on. Client and employer names are left out, and so are addresses, but every fix described here happened.' },
+  { id: 'open-source', intro: 'Tools I wrote and published.' },
+  { id: 'assessment', intro: 'Built to show what I can do, then taken down. Not client work.' },
+  { id: 'lab', intro: 'Practice setups and teaching material.' },
+];
 ---
 <Base {title} {description} og="work" schema={[webPage('/work/', title, description, 'CollectionPage')]} crumbs={[{ name: 'Work', path: '/work/' }]}>
   <div class="wrap page-head">
-    <h1>Systems I have built</h1>
-    <p class="lead">Two production setups, one internal tool and one technical assessment, each with the problem, the design and what went wrong.</p>
+    <h1>Systems I have built and fixed</h1>
+    <p class="lead">Each case study covers the problem, how I found the cause, what I changed and what went wrong on the way. It is labelled as production work or an assessment, so you know what you are looking at.</p>
   </div>
-  <section class="tint">
-    <div class="wrap">
-      <ul class="offers">
-        {work.map((w) => (
-          <li>
-            <div><p class="kind">{w.data.kind}</p><h2><a href={`/work/${w.id}/`}>{w.data.name}</a></h2></div>
-            <div><p>{w.data.summary}</p><p class="short">{w.data.stack.join(', ')}</p></div>
-          </li>
-        ))}
-      </ul>
-      <p class="more">I keep smaller learning projects on <a href={`${SITE.github}?tab=repositories`}>GitHub</a>.</p>
-    </div>
-  </section>
+  {groups.filter(({ id }) => work.some((w) => w.data.category === id)).map(({ id, intro }, i) => {
+    const items = work.filter((w) => w.data.category === id);
+    return (
+      <section class:list={{ tint: i % 2 === 0 }}>
+        <div class="wrap">
+          <div class="section-head"><h2>{CATEGORIES[id]}</h2><p class="muted">{intro}</p></div>
+          <ul class="offers">
+            {items.map((w) => (
+              <li>
+                <div><p class="kind">{w.data.kind}</p><h3><a href={`/work/${w.id}/`}>{w.data.name}</a></h3></div>
+                <div><p>{w.data.summary}</p><p class="short">{w.data.stack.join(', ')}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    );
+  })}
+  <div class="wrap"><p class="more">I keep smaller learning projects and labs on <a href={`${SITE.github}?tab=repositories`}>GitHub</a>.</p></div>
   <ContactBand />
 </Base>

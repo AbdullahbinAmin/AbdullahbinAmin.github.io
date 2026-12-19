@@ -13,7 +13,8 @@ import { webPage } from '../lib/schema';
 
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
 const services = (await getCollection('services')).sort(byOrder);
-const [first, ...rest] = (await getCollection('work')).sort(byOrder);
+const [first, ...others] = (await getCollection('work')).sort(byOrder);
+const rest = others.slice(0, 3);
 const title = 'Freelance DevOps Engineer for Startups | Abdullah bin Amin';
 const description = 'I set up and look after the servers behind your app: automatic deployments, secure Linux and AWS servers, backups and monitoring. Free 15-minute health check.';
 const faq = [
@@ -66,14 +67,14 @@ const faq = [
   <section id="work">
     <div class="wrap">
       <div class="section-head">
-        <h2>Systems I have built</h2>
-        <p class="muted">Each one is marked as production work or an assessment, so you know what you are looking at.</p>
+        <h2>Systems I have built and fixed</h2>
+        <p class="muted">Real problems, how I found the cause and what went wrong on the way. Each one is marked as production work or an assessment.</p>
       </div>
       <article class="feature">
         <div>
           <p class="kind">{first.data.kind}</p>
           <h3><a href={`/work/${first.id}/`}>{first.data.name}</a></h3>
-          <p>{first.data.summary} One monitoring server watches more than ten servers and over 30 websites, and tells me when something needs attention.</p>
+          <p>{first.data.summary}</p>
           <p class="muted">{first.data.stack.slice(0, 8).join(', ')}</p>
         </div>
         <Diagram name={first.data.diagram} />
@@ -87,6 +88,7 @@ const faq = [
           </article>
         ))}
       </div>
+      <p class="more"><a href="/work/">All {others.length + 1} case studies</a>, including server hardening, email delivery and Open edX on Kubernetes.</p>
     </div>
   </section>
 

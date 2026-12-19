@@ -5,7 +5,7 @@ import ContactBand from '../../components/ContactBand.astro';
 import { webPage } from '../../lib/schema';
 const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const title = 'DevOps Services for Startups and Small Businesses';
-const description = 'CI/CD pipelines, Docker, Linux and VPS setup, AWS infrastructure, monitoring and monthly server care from a freelance DevOps engineer.';
+const description = 'CI/CD pipelines, Docker, Linux and VPS setup, AWS infrastructure, AWS cost reviews, monitoring and monthly server care from a freelance DevOps engineer.';
 ---
 <Base {title} {description} og="services" schema={[webPage('/services/', title, description, 'CollectionPage')]} crumbs={[{ name: 'Services', path: '/services/' }]}>
   <div class="wrap page-head">

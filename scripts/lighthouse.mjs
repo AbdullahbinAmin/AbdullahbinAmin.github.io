@@ -6,7 +6,7 @@ import { launch } from 'chrome-launcher';
 import lighthouse, { desktopConfig } from 'lighthouse';
 
 const budget = { performance: 0.95, accessibility: 1, 'best-practices': 0.95, seo: 1 };
-const paths = ['/', '/services/ci-cd-docker/', '/work/mail-dashboard/', '/blog/open-edx-eks-troubleshooting/', '/contact/'];
+const paths = ['/', '/services/ci-cd-docker/', '/work/private-database/', '/work/mail-dashboard/', '/blog/open-edx-eks-troubleshooting/', '/contact/'];
 const outDir = new URL('../.lighthouse/', import.meta.url);
 await mkdir(outDir, { recursive: true });
 
