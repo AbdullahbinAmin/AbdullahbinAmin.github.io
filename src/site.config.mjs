@@ -14,9 +14,9 @@ export const SITE = {
   // Booking link (Cal.com or Calendly). Empty = booking buttons open /contact/.
   bookingUrl: '',
   // Web3Forms access key. Empty = the form is left out of the page.
-  web3formsKey: '',
+  web3formsKey: '90a88c6e-54bc-4077-9be5-d91e9c03f2c1',
   // Cloudflare Web Analytics site token. Empty = no analytics script.
-  cloudflareAnalyticsToken: '',
+  cloudflareAnalyticsToken: 'a30915c6e1584f26814ca80d779f4638',
   // Bing Webmaster Tools "msvalidate.01" value. Google is verified by DNS.
   bingVerification: '',
 };
