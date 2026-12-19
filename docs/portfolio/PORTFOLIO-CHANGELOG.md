@@ -58,5 +58,23 @@ The site goes from 18 to 24 pages. All existing URLs are kept.
 - Permission to publish: granted on 19 Dec 2026, provided no company names or assets appear.
 - The UAE store case study is still thin.
 - CodePipeline and the "four mail servers" claim are not confirmed.
-- No screenshots from work: your employer does not allow them. Real screenshots from a personal lab, captioned as such, are the honest substitute.
+- No lab screenshots for the AWS cost case study: it needs a real AWS account, and the lab runs offline on one VM.
 - No real screen reader test.
+
+## 20 December 2026: lab screenshots
+
+Your employer does not allow screenshots, so I rebuilt the key parts of five case studies on a Multipass VM, `portfolio-lab` (hostname `lab-server-1`). Every screenshot is real output from that lab. Each one is captioned "Lab:" under a "Recreated in my lab" heading. The lab files are in `~/devops-portfolio-lab` on your laptop, not in this repository.
+
+| Case study | What the lab shows |
+|---|---|
+| Production AWS | Grafana with servers, websites, certificates and logs; real alert and resolved emails from Alertmanager |
+| Private database | The outage replayed: only one API copy recreated, 503, then the fix |
+| Self-hosted CI | Runner on the target server; three green deploys including the gateway restart |
+| Shared server | App moved off root (with the EACCES port error), PHP blocked in uploads, fail2ban ban, Docker port bypassing the firewall |
+| Email delivery | IPv4 preference, SPF soft-fail over IPv6, DKIM key split, signature pass and fail |
+
+Not reproduced, and not claimed: the 502 after deploys (Docker gave the new container the same address in the lab), and anything for the AWS cost case study.
+
+Lessons the lab hit for real, all matching the case studies: a single mounted config file keeps its old copy after `sed -i`; Nginx exits when it cannot resolve an upstream at start; Debian's fail2ban ignores log files unless `backend = auto`; OpenDKIM refuses keys in a folder another user can write to.
+
+Tests after the change: type check clean, 24 pages built, Playwright 108 passed and 4 skipped in Chromium and Firefox, Lighthouse 100 for performance, accessibility and SEO on seven pages (best practices 96, as before). The link test now also checks links to files.

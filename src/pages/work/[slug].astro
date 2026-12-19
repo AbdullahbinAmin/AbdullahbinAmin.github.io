@@ -4,8 +4,7 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Diagram from '../../components/Diagram.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import dashboard from '../../assets/work/dashboard.png';
-import blocked from '../../assets/work/blocked-targets.png';
+import { SCREENSHOTS } from '../../lib/screenshots';
 import { webPage } from '../../lib/schema';
 
 export async function getStaticPaths() {
@@ -20,10 +19,7 @@ const services = await Promise.all(data.services.map(async (id) => {
   if (!s) throw new Error(`${entry.id}: unknown service "${id}"`);
   return s;
 }));
-const shots = entry.id === 'mail-dashboard' ? [
-  { src: dashboard, alt: 'Dashboard showing totals for sent, delivered, bounced and deferred email, with separate counts for Gmail, Yahoo and Outlook.', caption: 'The overview page. All figures are demo data.' },
-  { src: blocked, alt: 'Blocklist manager with a form to block a domain or address and a list of two blocked targets.', caption: 'Blocking a bad address without editing Postfix files.' },
-] : [];
+const shots = SCREENSHOTS[entry.id];
 const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me what you run and what is going wrong. In 15 minutes I will tell you where I would start.' };
 ---
 <Base title={data.title} description={data.description} og={`work-${entry.id}`}
@@ -41,9 +37,15 @@ const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me wha
     <div class="wrap split">
       <div>
         <div class="prose"><Content /></div>
-        {shots.length > 0 && (
+        {shots && (
           <div class="shots">
-            {shots.map((s) => <figure><Image src={s.src} alt={s.alt} widths={[400, 720, 1100]} sizes="(max-width: 900px) 92vw, 720px" width={1100} /><figcaption>{s.caption}</figcaption></figure>)}
+            {shots.lab && (
+              <div class="prose">
+                <h2 id="lab">Recreated in my lab</h2>
+                <p>I cannot share screenshots from my employer's systems, so I rebuilt the key parts of this setup on a virtual machine of my own. These screenshots are real output from that lab. Names, addresses and data are lab values.</p>
+              </div>
+            )}
+            {shots.items.map((s) => <figure><a href={s.src.src} title="Open full size"><Image src={s.src} alt={s.alt} widths={[400, 720, 1100]} sizes="(max-width: 900px) 92vw, 720px" width={1100} /></a><figcaption>{shots.lab ? 'Lab: ' : ''}{s.caption}</figcaption></figure>)}
           </div>
         )}
       </div>
