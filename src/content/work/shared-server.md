@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 6
 name: Securing a shared server that hosts about 70 websites
 category: production
 kind: Production, full-time role
@@ -10,7 +10,7 @@ facts:
   - label: Company
     value: US-based software company. The server hosts about 70 websites and small apps that the company manages.
   - label: My role
-    value: Incident response, the security audit and the fixes, step by step with approval for each change
+    value: Migrated sites from SiteGround to this VPS, then ran the incident response, the security audit and the fixes, with approval for each change
   - label: Environment
     value: AlmaLinux VPS with CyberPanel and OpenLiteSpeed, WordPress, Node.js under PM2, Docker
   - label: When
@@ -61,6 +61,8 @@ The rule was read first, change later. On a server with 70 live sites, a careles
 **3. Fix in order of risk.** Access first, then malware, then the things that make the next break-in easier.
 
 ## What I found and fixed
+
+**Sites moved from SiteGround.** I migrated WordPress sites from SiteGround shared hosting to this VPS. Some of them still loaded SiteGround's own caching and security code from `wp-config.php`, which does not exist on the new server. I removed those lines site by site, taking a backup first.
 
 **An unknown root SSH key.** It gave full access to the server and nobody knew where it came from. I removed it. How it got there is still unknown, which is itself a reason to treat the server as possibly compromised and keep watching it.
 

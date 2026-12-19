@@ -41,11 +41,11 @@ const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me wha
           <div class="shots">
             {shots.lab && (
               <div class="prose">
-                <h2 id="lab">Recreated in my lab</h2>
-                <p>I cannot share screenshots from my employer's systems, so I rebuilt the key parts of this setup on a virtual machine of my own. These screenshots are real output from that lab. Names, addresses and data are lab values.</p>
+                <h2 id="rebuilt">Rebuilt on my own server</h2>
+                <p>Screenshots of my employer's systems are confidential. To show how this works, I rebuilt the key parts of the setup on a server of my own and ran the same steps. Everything below is real output from that server. Names, addresses and data are placeholders.</p>
               </div>
             )}
-            {shots.items.map((s) => <figure><a href={s.src.src} title="Open full size"><Image src={s.src} alt={s.alt} widths={[400, 720, 1100]} sizes="(max-width: 900px) 92vw, 720px" width={1100} /></a><figcaption>{shots.lab ? 'Lab: ' : ''}{s.caption}</figcaption></figure>)}
+            {shots.items.map((s) => <figure><a href={s.src.src} title="Open full size"><Image src={s.src} alt={s.alt} widths={[400, 720, 1100]} sizes="(max-width: 900px) 92vw, 720px" width={1100} /></a><figcaption>{s.caption}</figcaption></figure>)}
           </div>
         )}
       </div>

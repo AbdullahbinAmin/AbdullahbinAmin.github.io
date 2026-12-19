@@ -1,5 +1,5 @@
 ---
-order: 4
+order: 5
 name: Moving a production database off the public internet
 category: production
 kind: Production, full-time role

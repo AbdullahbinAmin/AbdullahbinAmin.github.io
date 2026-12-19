@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 7
 name: Getting company email delivered again
 category: production
 kind: Production, full-time role

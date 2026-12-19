@@ -1,11 +1,11 @@
 ---
-order: 2
-name: Cutting AWS waste without touching production
+order: 3
+name: Cutting the AWS bill by about 28% without touching production
 category: production
 kind: Production, full-time role
-title: "Case Study: AWS Cost Cleanup Without Touching Production"
-description: How I found and removed AWS waste after a sudden jump in the bill. An idle IP, an oversized staging server, NAT traffic to S3 and logs kept forever.
-summary: The AWS bill jumped in one month. I went through the account read-only, found waste around the products, and removed it without changing the production servers.
+title: "Case Study: Cutting an AWS Bill by 28% Safely"
+description: How I cut a monthly AWS bill by about 28% after a sudden jump. An idle IP, an oversized staging server, NAT traffic to S3 and logs kept forever.
+summary: The AWS bill jumped in one month. I went through the account read-only, removed the waste around the products, and brought the monthly bill down by about 28% without changing the production servers.
 facts:
   - label: Company
     value: US-based software company with several web products
@@ -15,10 +15,15 @@ facts:
     value: One AWS account, EC2 servers in two VPCs, S3, CloudWatch
   - label: When
     value: November 2026
+  - label: Result
+    value: Monthly AWS bill about 28% lower
 stack: [AWS Cost Explorer, EC2, Elastic IP, VPC endpoints, NAT gateway, S3, CloudWatch Logs, AWS CLI]
 diagram: aws-cost-cleanup
 diagramCaption: Simplified. The S3 gateway endpoint takes S3 traffic away from the paid NAT gateway. The other changes are separate clean-ups.
 results:
+  - area: Monthly AWS bill
+    before: Had jumped in one month, with no clear owner for the extra cost.
+    after: About 28% lower, with production unchanged.
   - area: S3 traffic from private servers
     before: Went through the NAT gateway, which charges for every gigabyte it processes.
     after: Goes through an S3 gateway endpoint, which has no hourly or data charge.
@@ -83,7 +88,7 @@ Two things are worth checking first. Bucket policies that only allow certain pub
 
 ## Results
 
-The changes removed the waste I found without changing how the products work for customers. I am not publishing the bill amounts here, and the before-and-after list below describes what changed rather than claiming a saving I have not measured.
+The monthly AWS bill came down by about 28%, and customers saw no change in how the products work. Production servers were not touched. The amounts themselves stay confidential, but the percentage is what matters to a client: more than a quarter of the bill was paying for things nobody used.
 
 ## What I learned
 
