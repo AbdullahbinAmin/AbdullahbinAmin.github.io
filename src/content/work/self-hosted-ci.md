@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 4
 name: Keeping deployments automatic when CI minutes ran out
 category: production
 kind: Production, full-time role

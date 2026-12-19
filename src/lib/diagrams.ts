@@ -121,6 +121,24 @@ export const diagrams: Record<string, Diagram> = {
       { id: 'c', from: 'app', to: 'vpce' }, { id: 'd', from: 'vpce', to: 's3' },
     ],
   },
+  'erp-platform': {
+    alt: 'Staff reach Nginx on the ERP address. Nginx sends requests to nine module containers, which use a PostgreSQL database on a private server. Developers push code and the pipeline builds images and releases them to the modules. A TURN server handles live connections. Monitoring watches the modules and sends alerts.',
+    nodes: [
+      { id: 'dev', col: 0, row: 0, label: 'Developers', sub: 'push code' },
+      { id: 'staff', col: 1, row: 0, label: 'Every employee', sub: 'over HTTPS' },
+      { id: 'pipe', col: 0, row: 1, label: 'Pipeline', sub: 'build images' },
+      { id: 'nginx', col: 1, row: 1, label: 'Nginx', sub: 'own subdomain' },
+      { id: 'turn', col: 2, row: 0, label: 'TURN server', sub: 'live connections' },
+      { id: 'mods', col: 1, row: 2, label: '9 modules', sub: 'one container each' },
+      { id: 'mon', col: 2, row: 2, label: 'Monitoring', sub: 'email alerts', tone: 'watch' },
+      { id: 'db', col: 1, row: 3, label: 'PostgreSQL', sub: 'private only', tone: 'data' },
+    ],
+    edges: [
+      { id: 'a', from: 'dev', to: 'pipe' }, { id: 'b', from: 'pipe', to: 'mods' }, { id: 'c', from: 'staff', to: 'nginx' },
+      { id: 'd', from: 'nginx', to: 'mods' }, { id: 'e', from: 'mods', to: 'db' }, { id: 'f', from: 'mon', to: 'mods' },
+      { id: 'g', from: 'staff', to: 'turn' },
+    ],
+  },
   'private-database': {
     alt: 'Visitors reach Nginx, which can send traffic to a blue or a green copy of the API. The blue copy had the new private database address. The green copy still had the old address of a database that had been switched off, and Nginx was sending traffic to green, which caused the outage.',
     nodes: [

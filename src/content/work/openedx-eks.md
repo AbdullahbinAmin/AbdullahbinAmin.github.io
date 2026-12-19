@@ -1,5 +1,5 @@
 ---
-order: 9
+order: 10
 name: Open edX on AWS EKS
 category: assessment
 kind: Technical assessment

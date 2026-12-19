@@ -107,3 +107,13 @@ Only send what you are allowed to share. Blur names, domains and IPs.
 - A screenshot of a green GitHub Actions deploy run
 - Screenshots from work: *not allowed (answered 19 Dec 2026). Use real screenshots from a personal lab instead, captioned as a lab.*
 - A short testimonial from a manager or client, with permission to use their name or role
+
+## Answers received on 20 December 2026
+
+- CodePipeline: used. Kept on the production page.
+- Mail dashboard: four mail servers, confirmed.
+- UAE store: delivered end to end. Further detail (stack choices, what went wrong, timings) would still strengthen the page.
+- Website move: SiteGround to Hostinger (VPS with CyberPanel). Added to the shared server case study.
+- AWS cost clean-up: monthly bill about 28% lower. Added.
+- ERP: nine modules, each in its own container, used by every employee. Added as its own case study, without the company or domain name. The nine-module detail comes from you; the notes confirm the frontend, API, TURN server, blue/green API and private database.
+- The word "lab" is removed from the case studies and screenshots. The pages still say the screenshots come from a rebuild on your own server, because they are not from the employer's systems.
