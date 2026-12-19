@@ -9,8 +9,11 @@ Everything on the site was checked against your notes in `~/claude-history-conte
 These need a yes or no from you first.
 
 1. **Permission to publish.** The five new case studies describe work at your employer, anonymised: no company, product, domain, host or IP names. Are you allowed to publish them in this form? Some employers forbid it even when anonymised.
+   - *Answered 19 Dec 2026: allowed, as long as no company names or assets appear.*
 2. **The database outage.** `/work/private-database/` says the move caused about one hour of outage. It is the strongest story on the site, but it is your employer's incident. Is your employer comfortable with it being public?
+   - *Answered 19 Dec 2026: covered by the same permission. Kept, anonymised.*
 3. **The shared server clean-up.** `/work/shared-server/` mentions an unknown root SSH key, backdoors and open items (old PHP versions, an unreviewed malware scanner backlog). Anonymised, but still security details. Keep, soften or remove?
+   - *Answered 19 Dec 2026: covered by the same permission. Kept, anonymised.*
 4. **The phrase "US-based software company".** Your notes do not settle which legal entity employs you. Is "US-based software company" accurate?
 
 ## AWS cost clean-up (`/work/aws-cost-cleanup/`)
@@ -102,4 +105,5 @@ Only send what you are allowed to share. Blur names, domains and IPs.
 - An example alert email
 - A Cost Explorer chart (you can hide the dollar amounts)
 - A screenshot of a green GitHub Actions deploy run
+- Screenshots from work: *not allowed (answered 19 Dec 2026). Use real screenshots from a personal lab instead, captioned as a lab.*
 - A short testimonial from a manager or client, with permission to use their name or role

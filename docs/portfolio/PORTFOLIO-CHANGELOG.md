@@ -55,8 +55,8 @@ The site goes from 18 to 24 pages. All existing URLs are kept.
 
 ### Remaining issues
 
-- Permission to publish the new employer case studies, especially the outage and the security details.
+- Permission to publish: granted on 19 Dec 2026, provided no company names or assets appear.
 - The UAE store case study is still thin.
 - CodePipeline and the "four mail servers" claim are not confirmed.
-- No screenshots of monitoring, alerts or pipelines yet.
+- No screenshots from work: your employer does not allow them. Real screenshots from a personal lab, captioned as such, are the honest substitute.
 - No real screen reader test.
