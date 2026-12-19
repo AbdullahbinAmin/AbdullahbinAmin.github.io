@@ -8,6 +8,15 @@ const paths = files.map((f) => `/${f.replaceAll('\\', '/').replace(/index\.html$
 const html = (p: string) => readFileSync(new URL(`.${p}index.html`, dist), 'utf8');
 const once = (name: string) => test.skip(name !== 'chromium', 'Reads files only, so one browser is enough');
 
+// Cloudflare Web Analytics refuses beacons from localhost, and test runs are not visits:
+// serve an empty script and accept the beacon locally. CSP still decides whether either may load.
+test.beforeEach(async ({ page }) => {
+  await page.route(/^https:\/\/(static\.)?cloudflareinsights\.com\//, (route) =>
+    route.request().url().endsWith('/beacon.min.js')
+      ? route.fulfill({ contentType: 'text/javascript', body: '' })
+      : route.fulfill({ status: 204 }));
+});
+
 for (const path of paths) {
   test(`${path} loads cleanly at every width`, async ({ page }) => {
     const problems: string[] = [];
