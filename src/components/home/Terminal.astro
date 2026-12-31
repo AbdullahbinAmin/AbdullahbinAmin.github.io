@@ -1,0 +1,42 @@
+---
+// A simulated shell. Commands are a fixed list in scripts/terminal.ts; nothing is ever executed.
+import { getCollection } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import { SITE } from '../../site.config.mjs';
+import { CERTIFICATIONS, EDUCATION, HEADLINE, PITCH, ROLES } from '../../data/profile';
+import { SKILL_GROUPS } from '../../data/skills';
+const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
+const data = {
+  name: SITE.name, role: HEADLINE, pitch: PITCH, email: SITE.email, github: SITE.github, linkedin: SITE.linkedin, resume: SITE.resume,
+  skills: SKILL_GROUPS.map((g) => [g.name, g.skills.filter((s) => s.level === 'production').map((s) => s.name), g.skills.filter((s) => s.level === 'practice').map((s) => s.name)]),
+  roles: ROLES.map((r) => [r.ref, `${r.from} to ${r.to}`, r.title, r.org]),
+  projects: (await getCollection('work')).sort(byOrder).map((w) => [w.id, w.data.name]),
+  services: (await getCollection('services')).sort(byOrder).map((s) => [s.id, s.data.name]),
+  certs: [...CERTIFICATIONS, ...EDUCATION].map((c) => [c.title, c.when]),
+};
+const chips = ['help', 'whoami', 'skills', 'experience', 'projects', 'resume', 'contact', 'clear'];
+---
+<div class="term" data-term data-info={JSON.stringify(data)}>
+  <div class="term-bar">
+    <Icon name="lu:square-terminal" size={16} /><span>abdullah@devops, simulated shell</span>
+    <button type="button" class="text-btn" data-term-copy hidden><span data-label>Copy output</span></button>
+  </div>
+  <div class="term-out" role="log" aria-label="Terminal output" tabindex="0">
+    <p class="cmd"><b>abdullah@devops:~$</b> whoami</p>
+    <p>{SITE.name}</p>
+    <p class="cmd"><b>abdullah@devops:~$</b> cat role.txt</p>
+    <p>{HEADLINE}</p>
+    <p class="cmd"><b>abdullah@devops:~$</b> ls skills/</p>
+    <p>AWS  Docker  GitHub-Actions  Nginx  Linux  PostgreSQL  Prometheus  Grafana  Loki  Bash  Python</p>
+  </div>
+  <form class="term-in" hidden>
+    <label for="term-input">abdullah@devops:~$</label>
+    <input id="term-input" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="term-hint" />
+    <button type="submit" class="icon-btn" aria-label="Run the command"><Icon name="lu:corner-down-left" size={16} /></button>
+  </form>
+  <p class="term-hint" id="term-hint" hidden>Type <kbd>help</kbd>, or press <kbd>Tab</kbd> to complete and <kbd>↑</kbd> for history.</p>
+  <div class="term-chips" role="group" aria-label="Commands to try" hidden>{chips.map((c) => <button type="button" data-run={c}>{c}</button>)}</div>
+</div>
+<script>
+  import '../../scripts/terminal';
+</script>

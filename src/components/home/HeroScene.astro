@@ -1,0 +1,78 @@
+---
+import '../../styles/home.css';
+// The deployment story, drawn as isometric SVG. scripts/hero.ts plays it, and swaps the
+// solids for a WebGL canvas on machines that can draw one comfortably.
+import { NODES, SHAPES, STEPS, VIEW, WIRES, project, type Shape } from '../../data/scene';
+import Icon from '../ui/Icon.astro';
+
+const f = (n: number) => +n.toFixed(1);
+const pts = (list: [number, number, number][]) => list.map((p) => project(...p).map(f).join(',')).join(' ');
+
+/** The three visible faces of a box, or the side and top of a cylinder. */
+const faces = ({ kind, at: [x, y, z], size: [w, h, d] }: Shape) => {
+  const x0 = x - w / 2, x1 = x + w / 2, z0 = z - d / 2, z1 = z + d / 2, t = y + h;
+  if (kind === 'box') return {
+    left: pts([[x0, t, z1], [x1, t, z1], [x1, y, z1], [x0, y, z1]]),
+    right: pts([[x1, t, z1], [x1, t, z0], [x1, y, z0], [x1, y, z1]]),
+    top: pts([[x0, t, z0], [x1, t, z0], [x1, t, z1], [x0, t, z1]]),
+  };
+  const r = w / 2 * VIEW.unit, rx = f(r * 1.2247), ry = f(r * 0.7071);
+  const [cx, ty] = project(x, t, z), [, by] = project(x, y, z);
+  return { cyl: `M${f(cx - rx)} ${f(ty)}V${f(by)}A${rx} ${ry} 0 0 0 ${f(cx + rx)} ${f(by)}V${f(ty)}Z`, cap: { cx: f(cx), cy: f(ty), rx, ry } };
+};
+const drawn = SHAPES.map((s) => ({ ...s, f: faces(s) }));
+const line = (p: [number, number][]) => p.map(([x, z], i) => `${i ? 'L' : 'M'}${project(x, 0, z).map(f).join(' ')}`).join('');
+const last = STEPS.at(-1)!;
+---
+<figure class="scene" id="setup" data-hero>
+  <div class="scene-stage">
+    <canvas aria-hidden="true"></canvas>
+    <svg viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="group" aria-label="Illustration of a deployment, from a code push to monitoring. Choose a part to read what it does.">
+      <g class="solids">
+        {drawn.filter((s) => s.tone === 'ground').map((s) => <g class="s ground"><polygon class="l" points={s.f.left} /><polygon class="r" points={s.f.right} /><polygon class="t" points={s.f.top} /></g>)}
+      </g>
+      <g class="wires">
+        {WIRES.map((w) => <path class:list={['wire', w.kind, { on: last.wires.includes(w.id) }]} data-wire={w.id} d={line(w.points)} pathLength="100" />)}
+      </g>
+      <g class="solids">
+        {drawn.filter((s) => s.tone !== 'ground').map((s) => (
+          <g class:list={['s', s.tone]} data-of={s.node} data-role={s.role}>
+            {s.f.cap
+              ? <><path class="l" d={s.f.cyl} /><ellipse class="t" {...s.f.cap} /></>
+              : <><polygon class="l" points={s.f.left} /><polygon class="r" points={s.f.right} /><polygon class="t" points={s.f.top} /></>}
+          </g>
+        ))}
+      </g>
+      <text class="cloud-name" transform={`translate(${project(4.6, 0, 1.15).map(f).join(' ')}) matrix(.866 .5 -.866 .5 0 0)`} text-anchor="end">AWS cloud, private network</text>
+      {NODES.map((n) => {
+        const [x, y] = project(...n.label).map(f);
+        const w = n.name.length * 8.2 + 24;
+        return (
+          <g class="tag" data-node={n.id} data-info={n.info} transform={`translate(${x} ${y})`} role="button" tabindex="0" aria-label={n.name}>
+            <rect class="hit" x={-Math.max(w, 90) / 2} y="-30" width={Math.max(w, 90)} height="90" />
+            <line x1="0" y1="-4" x2="0" y2="16" />
+            <rect class="pill" x={-w / 2} y="-30" width={w} height="27" rx="6" />
+            <text y="-11.5">{n.name}</text>
+          </g>
+        );
+      })}
+    </svg>
+  </div>
+  <figcaption>
+    <div class="scene-text" aria-live="off">
+      <p class="scene-title"><span data-step-title>{last.title}</span></p>
+      <p class="muted" data-step-text>{last.text}</p>
+    </div>
+    <div class="scene-controls" hidden>
+      <button type="button" class="icon-btn" data-act="prev" aria-label="Previous step"><Icon name="lu:chevron-left" /></button>
+      <button type="button" class="icon-btn" data-act="play" aria-label="Pause the animation"><Icon name="lu:pause" class="i-pause" /><Icon name="lu:play" class="i-play" /></button>
+      <button type="button" class="icon-btn" data-act="next" aria-label="Next step"><Icon name="lu:chevron-right" /></button>
+    </div>
+    <ol class="scene-ticks" aria-hidden="true">{STEPS.map(() => <li class="done" />)}</ol>
+    <p class="scene-note">Illustrative demo, not a live system.</p>
+  </figcaption>
+</figure>
+
+<script>
+  import '../../scripts/hero';
+</script>

@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 13
 name: DevOps training for teams
 title: Hands-On DevOps Training and Workshops for Teams
 description: Practical DevOps workshops on Linux, Docker, CI/CD, AWS and monitoring from a working DevOps engineer who has taught over 200 students.
@@ -11,6 +11,19 @@ includes:
   - Hands-on labs instead of slides alone
   - Examples close to your own stack
   - Notes and lab files to keep
+icon: "lu:graduation-cap"
+problem: "One person knows how deployments work. Everyone else waits, or is afraid to touch it."
+solution: "Workshops built around your own stack, where people fix real faults instead of watching slides."
+steps:
+  - name: "Find the level"
+    text: "A short call or test shows what the team already knows."
+  - name: "Plan"
+    text: "Topics, dates and labs agreed in writing."
+  - name: "Practise"
+    text: "Every topic ends with something broken on purpose."
+  - name: "Keep"
+    text: "Notes and lab files stay with your team."
+stack: ["Linux", "Docker", "Kubernetes", "GitHub Actions", "Jenkins", "Terraform", "AWS"]
 work: [openedx-eks]
 useCases:
   - title: Developers who wait for one person to deploy

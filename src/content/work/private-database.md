@@ -1,5 +1,5 @@
 ---
-order: 5
+order: 8
 name: Moving a production database off the public internet
 category: production
 kind: Production, full-time role
@@ -17,6 +17,8 @@ facts:
     value: November 2026
 stack: [AWS EC2, AMI, Security groups, PostgreSQL, Docker Compose, Nginx]
 diagram: private-database
+topics: [aws, data, security]
+outcome: The database is no longer reachable from the internet.
 diagramCaption: What the outage looked like. Nginx was sending traffic to the green copy of the API, which still pointed at the old database after it had been switched off.
 results:
   - area: Database exposure

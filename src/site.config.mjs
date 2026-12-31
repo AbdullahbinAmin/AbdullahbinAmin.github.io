@@ -3,7 +3,9 @@
 export const SITE = {
   url: 'https://abdullahbinamin.dev',
   name: 'Abdullah bin Amin',
-  role: 'Freelance DevOps engineer',
+  role: 'DevOps & Cloud Engineer',
+  // Built by `npm run resume` from src/data/profile.ts.
+  resume: '/Abdullah-bin-Amin-Resume.pdf',
   // Switch to hello@abdullahbinamin.dev once Cloudflare Email Routing works.
   email: 'abdullahbinaminmeo@gmail.com',
   whatsapp: '923224247673',

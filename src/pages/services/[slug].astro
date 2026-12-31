@@ -3,7 +3,12 @@ import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
 import ContactBand from '../../components/ContactBand.astro';
-import { service, webPage } from '../../lib/schema';
+import ProjectRow from '../../components/ProjectRow.astro';
+import Pipeline from '../../components/home/Pipeline.astro';
+import Monitor from '../../components/home/Monitor.astro';
+import ServiceVisual from '../../components/visuals/ServiceVisual.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { faqPage, service, webPage } from '../../lib/schema';
 import { CTA } from '../../site.config.mjs';
 import { bookingHref } from '../../lib/links';
 
@@ -19,32 +24,68 @@ const work = await Promise.all(data.work.map(async (id) => {
   if (!w) throw new Error(`${entry.id}: unknown case study "${id}"`);
   return w;
 }));
+const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const at = all.findIndex((s) => s.id === entry.id);
+const others = [1, 2, 3].map((n) => all[(at + n) % all.length]);
 ---
 <Base title={data.title} description={data.description} og={`service-${entry.id}`}
-  schema={[webPage(path, data.title, data.description), service(path, data.name, data.description)]}
+  schema={[webPage(path, data.title, data.description), service(path, data.name, data.description), faqPage(path, data.faq)]}
   crumbs={[{ name: 'Services', path: '/services/' }, { name: data.name, path }]}>
-  <div class="wrap page-head">
-    <h1>{data.heading}</h1>
-    <p class="lead">{data.summary}</p>
-    <div class="actions"><a class="btn" href={bookingHref}>{CTA}</a></div>
+  <div class="wrap page-head service-head">
+    <div>
+      <h1>{data.heading}</h1>
+      <p class="lead">{data.summary}</p>
+      <div class="actions"><a class="btn" href={bookingHref}>{CTA}</a>{work.length > 0 && <a class="btn btn-quiet" href="#proof">See related work</a>}</div>
+    </div>
+    <ServiceVisual name={entry.id} />
   </div>
+
   <section class="tint">
+    <div class="wrap two-up">
+      <div><h2>The problem</h2><p>{data.problem}</p></div>
+      <div><h2>What I set up</h2><p>{data.solution}</p></div>
+    </div>
+    <div class="wrap">
+      <h2 class="mid">How the work runs</h2>
+      <ol class="flow-steps">{data.steps.map((s) => <li><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+    </div>
+  </section>
+
+  {entry.id === 'ci-cd-docker' && (
+    <section><div class="wrap"><div class="section-head"><h2>Try it: run a release</h2><p class="muted">Run the pipeline, then make a step fail and see what your visitors would notice.</p></div><Pipeline /></div></section>
+  )}
+  {entry.id === 'monitoring-care-plan' && (
+    <section><div class="wrap"><div class="section-head"><h2>Try it: follow an incident</h2><p class="muted">Start the incident to see what an alert looks like and how the cause is found.</p></div><Monitor /></div></section>
+  )}
+
+  <section class:list={{ tint: ['ci-cd-docker', 'monitoring-care-plan'].includes(entry.id) }}>
     <div class="wrap split">
       <div class="prose"><Content /></div>
       <aside aria-label="Summary">
         <h2>What you get</h2>
         <ul class="ticks">{data.includes.map((i) => <li>{i}</li>)}</ul>
-        {work.length > 0 && <h2>Case studies</h2>}
-        {work.length > 0 && <ul class="plain-list">{work.map((w) => <li><a href={`/work/${w.id}/`}>{w.data.name}</a></li>)}</ul>}
+        <h2>Technologies</h2>
+        <ul class="chips">{data.stack.map((i) => <li>{i}</li>)}</ul>
+        {data.experience && <><h2>My experience with this</h2><p>{data.experience}</p></>}
       </aside>
     </div>
   </section>
+
+  {work.length > 0 && (
+    <section class="tint" id="proof">
+      <div class="wrap">
+        <div class="section-head"><h2>Where I have done this</h2></div>
+        <div class="projects">{work.map((entry) => <ProjectRow {entry} />)}</div>
+      </div>
+    </section>
+  )}
+
   {data.useCases.length > 0 && (
     <section id="examples">
       <div class="wrap">
         <div class="section-head">
           <h2>Example situations</h2>
-          <p class="muted">These are typical examples, not descriptions of named clients. For real projects, see the case studies.</p>
+          <p class="muted">Typical examples, not descriptions of real clients. For real projects, see the case studies.</p>
         </div>
         <div class="cases">
           {data.useCases.map((u) => (
@@ -62,11 +103,14 @@ const work = await Promise.all(data.work.map(async (id) => {
       </div>
     </section>
   )}
-  <section class:list={{ tint: data.useCases.length > 0 }}>
-    <div class="wrap">
-      <div class="section-head"><h2>Common questions</h2></div>
+  <section class="tint">
+    <div class="wrap split-text">
+      <h2>Common questions</h2>
       <Faq items={data.faq} />
     </div>
   </section>
   <ContactBand heading={data.cta.heading} text={data.cta.text} />
+  <nav class="wrap next" aria-label="Other services">
+    {others.map((s) => <a href={`/services/${s.id}/`}><Icon name={s.data.icon} size={20} /><span>{s.data.name}</span></a>)}
+  </nav>
 </Base>

@@ -1,0 +1,134 @@
+---
+// One short drawing per service. Without JavaScript or with reduced motion it shows the finished
+// state. `ap` elements appear, `dr` lines draw, `out` elements leave; d0 to d12 set the order.
+import Icon from '../ui/Icon.astro';
+interface Props { name: string; compact?: boolean }
+const { name, compact = false } = Astro.props;
+const ALT: Record<string, string> = {
+  'ci-cd-docker': 'A commit moves through test, scan, build and deploy, and comes out live.',
+  'docker-containerization': 'App files become image layers, and the image starts as a container.',
+  'kubernetes-deployment': 'Pods are placed on two worker nodes. One fails and is replaced on the other node.',
+  'terraform-ansible': 'Each block of configuration code creates the matching cloud resource.',
+  'aws-infrastructure': 'A private network with a public subnet for the web server and a private subnet for the database.',
+  'aws-cost-optimization': 'Unused resources are removed and an oversized server shrinks to the size it needs.',
+  'monitoring-care-plan': 'A metric crosses its limit, an alert goes out, and the metric comes back down.',
+  'cloud-migration': 'Parts of an app move one by one from an old host to a new one, then DNS switches over.',
+  'linux-vps-nginx': 'A server is set up step by step: users, firewall, web server, certificates, backups.',
+  'server-hardening': 'Open ports on a server are closed one by one until only the needed ones answer.',
+  'nginx-ssl-domains': 'Three domains reach Nginx over HTTPS and are routed to three separate apps.',
+  'production-troubleshooting': 'A request is followed from one part to the next until the broken one is found and fixed.',
+  'devops-training': 'A lab is broken on purpose on a branch, fixed by the student and merged.',
+};
+if (!ALT[name]) throw new Error(`No visual for service: ${name}`);
+---
+<figure class:list={['sv', name, { compact }]} data-replay>
+  <svg viewBox="0 0 440 250" role="img" aria-label={ALT[name]}>
+    {name === 'ci-cd-docker' && (
+      <>
+        <path class="ln" d="M40 110H400" /><path class="ln hot dr slow d0" d="M40 110H400" pathLength="1" />
+        {['Commit', 'Test', 'Scan', 'Build', 'Live'].map((t, i) => <g class={`ap d${i * 2}`}><circle class:list={['dot', i === 4 ? 'good' : 'blue']} cx={40 + i * 90} cy="110" r="17" /><path class="tick" d={`M${33 + i * 90} 110l5 5 9-10`} /><text x={40 + i * 90} y="152">{t}</text></g>)}
+        <text class="mono" x="40" y="70" text-anchor="start">git push origin main</text>
+        <text class="mono ap d9 goodt" x="400" y="70" text-anchor="end">200 OK</text>
+      </>
+    )}
+    {name === 'docker-containerization' && (
+      <>
+        {['src/', 'package.json', 'Dockerfile'].map((t, i) => <g class={`ap d${i}`}><rect class="bx" x="14" y={44 + i * 56} width="104" height="40" rx="5" /><text class="mono" x="66" y={68 + i * 56}>{t}</text><path class={`ln dr d${i + 1}`} d={`M122 ${64 + i * 56}C150 ${64 + i * 56} 150 ${112 + i * 34} 172 ${112 + i * 34}`} pathLength="1" /></g>)}
+        {['Base image', 'Dependencies', 'App code', 'Start command'].map((t, i) => <g class={`ap d${i + 3}`}><rect class:list={['bx', 'bluef']} x="176" y={166 - i * 34} width="112" height="28" rx="4" /><text x="232" y={184.500 - i * 34}>{t}</text></g>)}
+        <path class="ln dr d7" d="M292 122H326" pathLength="1" />
+        <g class="ap d8"><rect class="bx goodb" x="330" y="78" width="98" height="88" rx="8" /><path class="ln" d="M346 94V132M362 94V132M378 94V132M394 94V132M410 94V132" /><text x="379" y="154">Running</text></g>
+      </>
+    )}
+    {name === 'kubernetes-deployment' && (
+      <>
+        <rect class="bx" x="160" y="14" width="120" height="36" rx="6" /><text x="220" y="37">Scheduler</text>
+        <path class="ln" d="M190 52V74H115V92M250 52V74H325V92" />
+        {[20, 230].map((x, k) => <g><rect class="zone" x={x} y="96" width="190" height="120" rx="10" /><text x={x + 95} y="236" class="sub">Worker node {k + 1}</text></g>)}
+        {[[42, 112], [120, 112], [42, 164], [252, 112], [330, 112]].map(([x, y], i) => <g class={`ap d${i}`}><rect class="bx goodb" x={x} y={y} width="66" height="38" rx="6" /><text x={x + 33} y={y + 24}>pod</text></g>)}
+        <g class="out d6"><rect class="bx badb" x="120" y="164" width="66" height="38" rx="6" /><text x="153" y="188">failed</text></g>
+        <g class="ap d8"><rect class="bx bluef" x="252" y="164" width="66" height="38" rx="6" /><text x="285" y="188">pod</text></g>
+      </>
+    )}
+    {name === 'terraform-ansible' && (
+      <>
+        <rect class="bx" x="12" y="18" width="196" height="214" rx="8" />
+        {['resource "aws_vpc"', 'resource "aws_subnet"', 'resource "aws_instance"', '- name: Configure host'].map((t, i) => <g class={`ap d${i * 2}`}><text class="mono" x="24" y={48 + i * 52} text-anchor="start">{t}</text><path class="ln faint" d={`M36 ${60 + i * 52}H${130 + i * 14}`} /></g>)}
+        <rect class="zone ap d1" x="236" y="18" width="192" height="214" rx="10" /><text class="sub ap d1" x="250" y="38" text-anchor="start">VPC</text>
+        <rect class="zone cy ap d3" x="252" y="50" width="160" height="166" rx="8" /><text class="sub ap d3" x="264" y="70" text-anchor="start">Subnet</text>
+        {[86, 148].map((y, i) => <g class="ap d5"><rect class="bx" x="272" y={y} width="120" height="50" rx="6" /><text x="318" y={y + 30}>Server {i + 1}</text></g>)}
+        {[111, 173].map((y) => <g class="ap d7"><circle class="dot good" cx="374" cy={y} r="9" /><path class="tick" d={`M370 ${y}l3 3 5-6`} /></g>)}
+      </>
+    )}
+    {name === 'aws-infrastructure' && (
+      <>
+        <rect class="zone or ap d0" x="96" y="16" width="332" height="218" rx="12" /><text class="sub ap d0" x="112" y="38" text-anchor="start">VPC</text>
+        <rect class="zone cy ap d1" x="112" y="50" width="144" height="168" rx="8" /><text class="sub ap d1" x="124" y="70" text-anchor="start">Public subnet</text>
+        <rect class="zone ap d2" x="270" y="50" width="144" height="168" rx="8" /><text class="sub ap d2" x="282" y="70" text-anchor="start">Private subnet</text>
+        <circle class="dot" cx="34" cy="112" r="16" /><text x="34" y="150" class="sub">Visitors</text>
+        <path class="ln hot dr d6" d="M52 112H128" pathLength="1" /><path class="ln hot dr d7" d="M240 112H284" pathLength="1" /><path class="ln hot dr d8" d="M342 136V156" pathLength="1" />
+        {[[130, 88, 'Web'], [130, 158, 'Bastion'], [286, 88, 'App'], [286, 158, 'Database']].map(([x, y, t], i) => <g class={`ap d${i + 2}`}><rect class="bx" x={x} y={y} width="110" height="46" rx="6" /><text x={+x + 55} y={+y + 28}>{t}</text></g>)}
+      </>
+    )}
+    {name === 'aws-cost-optimization' && (
+      <>
+        {[['Production', 250, ''], ['Staging', 230, 'shrink'], ['Unused IP', 60, 'out d5'], ['Old server', 150, 'out d6'], ['Old logs', 180, 'shrink2']].map(([t, w, c], i) => (
+          <g><text x="100" y={47 + i * 42} text-anchor="end">{t}</text><rect class="zone" x="112" y={28 + i * 42} width={w} height="28" rx="4" /><rect class:list={['bar', i === 0 ? 'cyf' : 'orf', c]} x="112" y={28 + i * 42} width={w} height="28" rx="4" /></g>
+        ))}
+        {[[2, 186], [3, 276]].map(([i, x]) => <text class="ap d8 goodt" x={x} y={47 + i * 42} text-anchor="start">removed</text>)}
+      </>
+    )}
+    {name === 'monitoring-care-plan' && (
+      <>
+        <path class="ln faint" d="M20 60H420M20 110H420M20 160H420M20 210H420" /><path class="ln lim" d="M20 88H420" /><text class="sub" x="24" y="80" text-anchor="start">alert limit</text>
+        <path class="ln hot dr slow d0" d="M20 182L60 176 92 184 128 172 160 150 188 96 214 58 246 52 272 78 300 132 332 170 366 178 420 174" pathLength="1" />
+        <g class="ap d6"><rect class="bx badb" x="238" y="8" width="112" height="32" rx="6" /><text x="294" y="28">Alert sent</text></g>
+        <g class="ap d10"><rect class="bx goodb" x="316" y="200" width="104" height="32" rx="6" /><text x="368" y="220">Recovered</text></g>
+      </>
+    )}
+    {name === 'cloud-migration' && (
+      <>
+        <rect class="zone" x="14" y="56" width="164" height="178" rx="10" /><text class="sub" x="96" y="78">Old host</text>
+        <rect class="zone cy" x="262" y="56" width="164" height="178" rx="10" /><text class="sub" x="344" y="78">New host</text>
+        {['App', 'Database', 'Files'].map((t, i) => <><rect class="bx ghost" x="34" y={90 + i * 46} width="124" height="36" rx="6" /><g class={`mv d${i * 2 + 1}`}><rect class="bx bluef" x="282" y={90 + i * 46} width="124" height="36" rx="6" /><text x="344" y={113 + i * 46}>{t}</text></g></>)}
+        <rect class="bx" x="186" y="8" width="68" height="30" rx="6" /><text x="220" y="28">DNS</text>
+        <path class="ln out d7" d="M184 24H96V54" /><path class="ln hot dr d8" d="M256 24H344V54" pathLength="1" />
+      </>
+    )}
+    {name === 'linux-vps-nginx' && (
+      <>
+        <rect class="bx" x="20" y="14" width="400" height="222" rx="10" />
+        {['Users and SSH keys', 'Firewall', 'Nginx', 'Certificates that renew', 'Backups, restore tested'].map((t, i) => <g><path class="ln faint" d={i ? `M20 ${14 + i * 44.400}H420` : 'M0 0'} /><text x="44" y={42 + i * 44.400} text-anchor="start">{t}</text><circle class="led" cx="392" cy={37 + i * 44.400} r="6" /><circle class={`led on ap d${i * 2}`} cx="392" cy={37 + i * 44.400} r="6" /><path class={`ln hot dr d${i * 2}`} d={`M270 ${37 + i * 44.400}H372`} pathLength="1" /></g>)}
+      </>
+    )}
+    {name === 'server-hardening' && (
+      <>
+        <rect class="bx" x="254" y="22" width="170" height="206" rx="10" /><text x="339" y="130">Server</text>
+        {[['443', 1], ['22, keys only', 1], ['22, passwords', 0], ['5432', 0], ['8080', 0]].map(([t, ok], i) => { const y = 46 + i * 40; return (
+          <g><text x="14" y={y + 5} text-anchor="start">Port {t}</text>
+            {ok ? <path class="ln hot dr d0" d={`M146 ${y}H250`} pathLength="1" /> : <><path class={`ln badl out d${i * 2}`} d={`M146 ${y}H250`} /><path class="ln faint" d={`M146 ${y}H196`} /><g class={`ap d${i * 2}`}><path class="shut" d={`M204 ${y - 13}V${y + 13}`} /></g></>}
+          </g>); })}
+      </>
+    )}
+    {name === 'nginx-ssl-domains' && (
+      <>
+        {['shop.example', 'api.example', 'blog.example'].map((t, i) => <g><rect class="bx" x="12" y={34 + i * 68} width="112" height="42" rx="6" /><text class="mono" x="68" y={60 + i * 68}>{t}</text><path class={`ln hot dr d${i}`} d={`M126 ${55 + i * 68}C160 ${55 + i * 68} 156 123 184 123`} pathLength="1" /><path class={`ln hot dr d${i + 4}`} d={`M262 123C292 123 288 ${55 + i * 68} 318 ${55 + i * 68}`} pathLength="1" /><g class={`ap d${i + 5}`}><rect class="bx goodb" x="322" y={34 + i * 68} width="104" height="42" rx="6" /><text x="374" y={60 + i * 68}>{['Shop', 'API', 'Blog'][i]}</text></g></g>)}
+        <rect class="bx bluef" x="186" y="88" width="76" height="70" rx="8" /><g transform="translate(213 98)"><Icon name="lu:lock-keyhole" size={22} /></g><text x="224" y="144">Nginx</text>
+      </>
+    )}
+    {name === 'production-troubleshooting' && (
+      <>
+        <path class="ln" d="M52 120H392" />
+        {['DNS', 'Nginx', 'App', 'Database'].map((t, i) => { const x = 14 + i * 110; return <g><rect class="bx" x={x} y="96" width="82" height="48" rx="7" /><text x={x + 41} y="125">{t}</text>{i < 2 ? <g class={`ap d${i * 2 + 1}`}><circle class="dot good" cx={x + 41} cy="68" r="11" /><path class="tick" d={`M${x + 36} 68l4 4 7-8`} /></g> : i === 2 ? <><rect class="bx badb out d8" x={x} y="96" width="82" height="48" rx="7" /><rect class="bx goodb ap d8" x={x} y="96" width="82" height="48" rx="7" /><text x={x + 41} y="125">{t}</text></> : null}</g>; })}
+        <text class="mono out d8 badt" x="275" y="180">502 Bad Gateway</text><text class="mono ap d9 goodt" x="275" y="180">200 OK</text>
+        <g class="probe"><circle class="ring" cx="275" cy="120" r="44" /></g>
+      </>
+    )}
+    {name === 'devops-training' && (
+      <>
+        <path class="ln" d="M30 160H410" /><path class="ln hot dr slow d1" d="M100 160C130 160 130 80 160 80H280C310 80 310 160 340 160" pathLength="1" />
+        {[[60, 160, 'Lesson', 0], [160, 80, 'Break it', 2], [220, 80, 'Find it', 4], [280, 80, 'Fix it', 6], [370, 160, 'Merge', 8]].map(([x, y, t, d], i) => <g class={`ap d${d}`}><circle class:list={['dot', i === 1 ? 'bad' : i === 4 ? 'good' : 'blue']} cx={x} cy={y} r="12" /><text x={x} y={+y + (y === 80 ? -24 : 36)}>{t}</text></g>)}
+      </>
+    )}
+  </svg>
+  {!compact && <button type="button" class="text-btn" data-again hidden><Icon name="lu:rotate-ccw" size={14} /> Replay</button>}
+</figure>

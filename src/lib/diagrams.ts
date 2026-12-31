@@ -6,33 +6,6 @@ export interface Edge { id: string; from: string; to: string; label?: string }
 export interface Diagram { alt: string; nodes: Node[]; edges: Edge[] }
 
 export const diagrams: Record<string, Diagram> = {
-  hero: {
-    alt: 'A typical setup. Visitors reach Nginx, which passes requests to the app, which uses a database. A code push runs GitHub Actions, which stores an image in a registry and releases it to the app. Monitoring watches Nginx and the app and emails alerts. The database is backed up to S3.',
-    nodes: [
-      { id: 'push', col: 0, row: 0, label: 'Your team', sub: 'pushes code' },
-      { id: 'visitors', col: 1, row: 0, label: 'Visitors', sub: 'over HTTPS' },
-      { id: 'alert', col: 2, row: 0, label: 'Alert', sub: 'by email', tone: 'watch' },
-      { id: 'ci', col: 0, row: 1, label: 'GitHub Actions', sub: 'test and build' },
-      { id: 'nginx', col: 1, row: 1, label: 'Nginx', sub: 'SSL, routing' },
-      { id: 'monitor', col: 2, row: 1, label: 'Prometheus', sub: 'and Grafana', tone: 'watch' },
-      { id: 'registry', col: 0, row: 2, label: 'Image registry', sub: 'every release' },
-      { id: 'app', col: 1, row: 2, label: 'Your app', sub: 'in Docker' },
-      { id: 'db', col: 1, row: 3, label: 'Database', sub: 'private network', tone: 'data' },
-      { id: 's3', col: 2, row: 3, label: 'S3 backups', sub: 'restore tested', tone: 'data' },
-    ],
-    edges: [
-      { id: 'push-ci', from: 'push', to: 'ci' },
-      { id: 'ci-registry', from: 'ci', to: 'registry' },
-      { id: 'registry-app', from: 'registry', to: 'app' },
-      { id: 'visitors-nginx', from: 'visitors', to: 'nginx' },
-      { id: 'nginx-app', from: 'nginx', to: 'app' },
-      { id: 'app-db', from: 'app', to: 'db' },
-      { id: 'db-s3', from: 'db', to: 's3' },
-      { id: 'monitor-nginx', from: 'monitor', to: 'nginx' },
-      { id: 'monitor-app', from: 'monitor', to: 'app' },
-      { id: 'monitor-alert', from: 'monitor', to: 'alert' },
-    ],
-  },
   'aws-production': {
     alt: 'Visitors reach a frontend server running Nginx, then a backend server, then a database server in a private network. Administrators connect through a bastion host. A separate monitoring server watches all of them and sends alerts. Database dumps go to S3.',
     nodes: [
@@ -50,23 +23,6 @@ export const diagrams: Record<string, Diagram> = {
       { id: 'a', from: 'visitors', to: 'fe' }, { id: 'b', from: 'fe', to: 'be' }, { id: 'c', from: 'be', to: 'db' },
       { id: 'd', from: 'ecr', to: 'fe' }, { id: 'e', from: 'bastion', to: 'be' }, { id: 'f', from: 'mon', to: 'be' },
       { id: 'g', from: 'mon', to: 'alert' }, { id: 'h', from: 'db', to: 's3' },
-    ],
-  },
-  'ecommerce-uae': {
-    alt: 'Shoppers reach Cloudflare, then Nginx and the frontend server, then the backend server, then the database server. A separate monitoring server runs Prometheus and Grafana. Releases arrive through CI/CD and the database is backed up.',
-    nodes: [
-      { id: 'shoppers', col: 0, row: 0, label: 'Shoppers', sub: 'over HTTPS' },
-      { id: 'cf', col: 1, row: 0, label: 'Cloudflare', sub: 'in front' },
-      { id: 'fe', col: 1, row: 1, label: 'Frontend', sub: 'Nginx, Docker' },
-      { id: 'be', col: 1, row: 2, label: 'Backend', sub: 'Docker' },
-      { id: 'db', col: 1, row: 3, label: 'Database', sub: 'Docker', tone: 'data' },
-      { id: 'ci', col: 0, row: 2, label: 'CI/CD', sub: 'new releases' },
-      { id: 'mon', col: 2, row: 2, label: 'Monitoring', sub: 'its own server', tone: 'watch' },
-      { id: 'bk', col: 2, row: 3, label: 'Backups', sub: 'of the data', tone: 'data' },
-    ],
-    edges: [
-      { id: 'a', from: 'shoppers', to: 'cf' }, { id: 'b', from: 'cf', to: 'fe' }, { id: 'c', from: 'fe', to: 'be' },
-      { id: 'd', from: 'be', to: 'db' }, { id: 'e', from: 'ci', to: 'be' }, { id: 'f', from: 'mon', to: 'be' }, { id: 'g', from: 'db', to: 'bk' },
     ],
   },
   'mail-dashboard': {
@@ -119,24 +75,6 @@ export const diagrams: Record<string, Diagram> = {
     edges: [
       { id: 'a', from: 'app', to: 'nat' }, { id: 'b', from: 'nat', to: 'net' },
       { id: 'c', from: 'app', to: 'vpce' }, { id: 'd', from: 'vpce', to: 's3' },
-    ],
-  },
-  'erp-platform': {
-    alt: 'Staff reach Nginx on the ERP address. Nginx sends requests to nine module containers, which use a PostgreSQL database on a private server. Developers push code and the pipeline builds images and releases them to the modules. A TURN server handles live connections. Monitoring watches the modules and sends alerts.',
-    nodes: [
-      { id: 'dev', col: 0, row: 0, label: 'Developers', sub: 'push code' },
-      { id: 'staff', col: 1, row: 0, label: 'Every employee', sub: 'over HTTPS' },
-      { id: 'pipe', col: 0, row: 1, label: 'Pipeline', sub: 'build images' },
-      { id: 'nginx', col: 1, row: 1, label: 'Nginx', sub: 'own subdomain' },
-      { id: 'turn', col: 2, row: 0, label: 'TURN server', sub: 'live connections' },
-      { id: 'mods', col: 1, row: 2, label: '9 modules', sub: 'one container each' },
-      { id: 'mon', col: 2, row: 2, label: 'Monitoring', sub: 'email alerts', tone: 'watch' },
-      { id: 'db', col: 1, row: 3, label: 'PostgreSQL', sub: 'private only', tone: 'data' },
-    ],
-    edges: [
-      { id: 'a', from: 'dev', to: 'pipe' }, { id: 'b', from: 'pipe', to: 'mods' }, { id: 'c', from: 'staff', to: 'nginx' },
-      { id: 'd', from: 'nginx', to: 'mods' }, { id: 'e', from: 'mods', to: 'db' }, { id: 'f', from: 'mon', to: 'mods' },
-      { id: 'g', from: 'staff', to: 'turn' },
     ],
   },
   'private-database': {

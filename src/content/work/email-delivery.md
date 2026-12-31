@@ -1,5 +1,5 @@
 ---
-order: 7
+order: 11
 name: Getting company email delivered again
 category: production
 kind: Production, full-time role
@@ -17,6 +17,8 @@ facts:
     value: October and November 2026
 stack: [Postfix, Dovecot, OpenDKIM, DNS, SPF, DKIM, DMARC, Cloudflare Email Routing, Spamhaus]
 diagram: email-delivery
+topics: [linux]
+outcome: Mail to Google and Microsoft is delivered again.
 diagramCaption: Simplified. Postfix now sends over IPv4 only, receivers check the DNS records, and a forwarder that broke DMARC was replaced with Cloudflare Email Routing.
 results:
   - area: Mail to Google

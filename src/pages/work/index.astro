@@ -2,42 +2,83 @@
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ContactBand from '../../components/ContactBand.astro';
+import ProjectRow from '../../components/ProjectRow.astro';
+import Icon from '../../components/ui/Icon.astro';
 import { SITE } from '../../site.config.mjs';
-import { CATEGORIES, type Category } from '../../lib/categories';
+import { CATEGORIES, TOPICS, type Category } from '../../lib/categories';
 import { webPage } from '../../lib/schema';
 const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
-const title = 'DevOps Case Studies: AWS, CI/CD, Linux and Email';
-const description = 'DevOps case studies by Abdullah bin Amin: AWS cost cleanup, a private database move, CI/CD runners, server hardening, email delivery and Open edX on EKS.';
-const groups: { id: Category; intro: string }[] = [
-  { id: 'production', intro: 'Live systems that real people depend on. Client and employer names are left out, and so are addresses, but every fix described here happened.' },
-  { id: 'open-source', intro: 'Tools I wrote and published.' },
-  { id: 'assessment', intro: 'Built to show what I can do, then taken down. Not client work.' },
-  { id: 'lab', intro: 'Practice setups and teaching material.' },
-];
+const title = 'DevOps Projects and Case Studies | Abdullah bin Amin';
+const description = 'Production DevOps case studies: a contractor directory, an e-commerce store, an ERP, central monitoring, AWS cost savings, server hardening and email delivery.';
+const intros: Record<Category, string> = {
+  production: 'Live systems that real people depend on. Employer and client names are left out, and so are addresses, but every fix described here happened.',
+  testing: 'Real products that are not in front of customers yet.',
+  'open-source': 'Tools I wrote and published.',
+  assessment: 'Built to show what I can do, then taken down. Not client work.',
+  lab: 'Practice setups and teaching material.',
+};
+const groups = (Object.keys(intros) as Category[]).filter((id) => work.some((w) => w.data.category === id));
 ---
-<Base {title} {description} og="work" schema={[webPage('/work/', title, description, 'CollectionPage')]} crumbs={[{ name: 'Work', path: '/work/' }]}>
+<Base {title} {description} og="work" schema={[webPage('/work/', title, description, 'CollectionPage')]} crumbs={[{ name: 'Projects', path: '/work/' }]}>
   <div class="wrap page-head">
-    <h1>Systems I have built and fixed</h1>
-    <p class="lead">Each case study covers the problem, how I found the cause, what I changed and what went wrong on the way. It is labelled as production work or an assessment, so you know what you are looking at.</p>
+    <h1>Production projects</h1>
+    <p class="lead">Each case study covers the need, the architecture, what I decided and what went wrong on the way. Every one is labelled, so you know whether it is live, a test setup or an assessment.</p>
   </div>
-  {groups.filter(({ id }) => work.some((w) => w.data.category === id)).map(({ id, intro }, i) => {
-    const items = work.filter((w) => w.data.category === id);
-    return (
-      <section class:list={{ tint: i % 2 === 0 }}>
-        <div class="wrap">
-          <div class="section-head"><h2>{CATEGORIES[id]}</h2><p class="muted">{intro}</p></div>
-          <ul class="offers">
-            {items.map((w) => (
-              <li>
-                <div><p class="kind">{w.data.kind}</p><h3><a href={`/work/${w.id}/`}>{w.data.name}</a></h3></div>
-                <div><p>{w.data.summary}</p><p class="short">{w.data.stack.join(', ')}</p></div>
-              </li>
-            ))}
-          </ul>
+  <section class="tint list-section">
+    <div class="wrap" data-project-list>
+      <form class="filters" role="search" hidden>
+        <label class="search"><span class="sr">Search projects</span><Icon name="lu:search" size={18} /><input type="search" name="q" placeholder="For example, Nginx…" autocomplete="off" /></label>
+        <div class="seg" role="group" aria-label="Topic">
+          <button type="button" data-topic="" aria-pressed="true">All</button>
+          {Object.entries(TOPICS).map(([id, name]) => <button type="button" data-topic={id} aria-pressed="false">{name}</button>)}
         </div>
-      </section>
-    );
-  })}
-  <div class="wrap"><p class="more">More of my tools and smaller projects are on <a href={`${SITE.github}?tab=repositories`}>GitHub</a>.</p></div>
+        <p class="muted" role="status" data-count></p>
+      </form>
+      {groups.map((id) => (
+        <div class="p-group">
+          <div class="p-head"><h2>{{ production: 'Live in production', testing: 'In testing' }[id as string] ?? CATEGORIES[id]}</h2><p class="muted">{intros[id]}</p></div>
+          <div class="projects">{work.filter((w) => w.data.category === id).map((entry) => <ProjectRow {entry} />)}</div>
+        </div>
+      ))}
+      <p class="none" hidden>No project matches. <button type="button" class="text-btn" data-reset>Show all projects</button></p>
+      <p class="more">Smaller projects and teaching material are on <a href={`${SITE.github}?tab=repositories`}>GitHub</a>.</p>
+    </div>
+  </section>
   <ContactBand />
 </Base>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-project-list]')!;
+  const form = root.querySelector('form')!, input = form.querySelector('input')!, count = root.querySelector<HTMLElement>('[data-count]')!;
+  const items = [...root.querySelectorAll<HTMLElement>('.project')], buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-topic]')];
+  const params = new URLSearchParams(location.search);
+  let topic = params.get('topic') ?? '';
+  if (!buttons.some((b) => b.dataset.topic === topic)) topic = '';
+  input.value = params.get('q') ?? '';
+  function apply(save = true) {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    for (const p of items) {
+      const on = (!topic || p.dataset.topics!.split(' ').includes(topic)) && words.every((w) => p.dataset.text!.includes(w));
+      p.hidden = !on;
+      if (on) n++;
+    }
+    root.querySelectorAll<HTMLElement>('.p-group').forEach((g) => (g.hidden = !g.querySelector('.project:not([hidden])')));
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+    count.textContent = `${n} of ${items.length} projects`;
+    root.querySelector<HTMLElement>('.none')!.hidden = n > 0;
+    if (save) {
+      const q = new URLSearchParams({ ...(topic && { topic }), ...(input.value && { q: input.value }) }).toString();
+      history.replaceState(null, '', q ? `?${q}` : location.pathname);
+    }
+  }
+  form.hidden = false;
+  form.addEventListener('submit', (e) => e.preventDefault());
+  input.addEventListener('input', () => apply());
+  root.addEventListener('click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-topic], [data-reset]');
+    if (!b) return;
+    if (b.dataset.reset !== undefined) { topic = ''; input.value = ''; } else topic = b.dataset.topic!;
+    apply();
+  });
+  apply(false);
+</script>

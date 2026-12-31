@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 6
 name: Cutting the AWS bill by about 28% without touching production
 category: production
 kind: Production, full-time role
@@ -19,6 +19,9 @@ facts:
     value: Monthly AWS bill about 28% lower
 stack: [AWS Cost Explorer, EC2, Elastic IP, VPC endpoints, NAT gateway, S3, CloudWatch Logs, AWS CLI]
 diagram: aws-cost-cleanup
+featured: true
+topics: [aws, cost]
+outcome: Monthly AWS bill about 28% lower, with production untouched.
 diagramCaption: Simplified. The S3 gateway endpoint takes S3 traffic away from the paid NAT gateway. The other changes are separate clean-ups.
 results:
   - area: Monthly AWS bill

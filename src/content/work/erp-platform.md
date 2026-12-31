@@ -1,11 +1,11 @@
 ---
-order: 2
-name: Running a 9-module ERP that every employee uses
+order: 3
+name: Enterprise ERP platform
 category: production
 kind: Production, full-time role
 title: "Case Study: Deploying a 9-Module ERP in Docker on AWS"
 description: "How I run the company ERP that every employee uses: nine modules in their own containers on AWS, blue/green releases, a private database and monitoring."
-summary: The company's ERP is the system every employee works in, from CRM to HR. I containerised its nine modules, put it on its own address with blue/green releases, and keep it running.
+summary: The system a whole company works in, with HR, inventory, finance, sales and SEO modules. I run it on AWS with blue-green releases, a private database, live calls and a link to the office attendance device.
 facts:
   - label: Company
     value: US-based software company with several web products
@@ -17,9 +17,23 @@ facts:
     value: AWS EC2, Docker, Nginx, PostgreSQL on a private server
   - label: Modules
     value: Nine, each in its own container
-stack: [AWS EC2, Docker, Docker Compose, Nginx, PostgreSQL, Node.js, coturn, CodePipeline, GitHub Actions, Certbot, Prometheus, Grafana]
-diagram: erp-platform
-diagramCaption: Simplified. Staff reach the app through Nginx. Each module runs in its own container, releases arrive through the pipeline, and the database has no public address.
+stack: [Amazon EC2, Amazon ECR, Amazon S3, GitHub Actions, Docker Compose, Nginx, React, Node.js, PostgreSQL, Redis, Coturn, RingCentral, Prometheus, Grafana, Loki]
+architecture: erp-platform
+featured: true
+topics: [aws, containers, delivery, data, monitoring]
+outcome: Each module and each API copy can be released and recovered separately.
+diagramCaption: Simplified and anonymised. Server names and addresses are left out.
+resultsAs: choices
+results:
+  - area: API releases
+    before: One copy, which has to stop before its replacement can start.
+    after: Two copies. The pipeline replaces the idle one, then Nginx switches over.
+  - area: Database
+    before: A public address behind firewall rules, which is how this one started.
+    after: Private address only. The move is a case study of its own.
+  - area: Calls
+    before: Direct WebRTC connections only, which fail behind strict firewalls.
+    after: A TURN server relays the call when a direct connection is blocked.
 handover:
   - Nine module containers, each with its own configuration, so any one can be rebuilt on its own
   - A release path through the pipeline, with blue and green API copies so a bad release can be switched back
@@ -34,6 +48,14 @@ cta:
 
 The ERP is where the whole company works: customers, sales, staff records and the daily operations of the business all live in it. When it is slow or down, nobody can do their job. It had grown into a system with nine modules, and it had to be released often without stopping everyone's work.
 
+## What runs on it
+
+- HR management, with attendance from a biometric device
+- Inventory and finance
+- A sales CRM connected to RingCentral for calls, SMS and call history
+- An SEO platform with its own CRM for the leads it brings in
+- Chat, notifications, and audio and video calls inside the app
+
 ## What I built
 
 **Nine modules, nine containers.** Each module runs in its own Docker container with its own configuration. A change to one module is built and released on its own, and a crash in one does not take the others down. Each can be restarted, scaled or rolled back separately.
@@ -42,11 +64,15 @@ The ERP is where the whole company works: customers, sales, staff records and th
 
 **Blue and green releases.** The API runs as two copies. A new release goes to one copy while the other keeps serving, and Nginx switches over only when the new one is ready. If a release is bad, switching back is a one-line change in Nginx and a reload.
 
-**Releases through the pipeline.** Code goes through CodePipeline and GitHub Actions into Docker images, the same way every time. No one copies files to a server by hand.
+**Releases through the pipeline.** GitHub Actions builds the Docker images and publishes them to Amazon ECR, the same way every time. No one copies files to a server by hand.
 
 **A database with no public address.** PostgreSQL runs on its own server that is reachable only from inside the network. The move to a private address has [its own case study](/work/private-database/), including the outage it caused and what I changed afterwards.
 
-**Real-time features behind office networks.** A TURN server (coturn) runs alongside the API, so live connections between users still work when they sit behind strict office firewalls.
+**Calls that connect behind office networks.** WebRTC tries to connect two people directly, which fails behind many routers and firewalls. A TURN and STUN server (Coturn) relays the call when that happens. WebSockets carry chat, notifications and the call signalling.
+
+**Attendance from the office device.** I wrote a small Node.js service that reads a ZKTeco biometric reader every two minutes and passes new punches to the HR module.
+
+**Backups.** PostgreSQL is dumped to Amazon S3 every day, and a lifecycle rule keeps seven days.
 
 **Monitoring.** The app, the API and their certificates are checked from outside by the central monitoring server, with email alerts when something is wrong.
 

@@ -1,5 +1,5 @@
 ---
-order: 1
+order: 7
 name: Production AWS for a US-based software company
 category: production
 kind: Production, full-time role
@@ -17,6 +17,8 @@ facts:
     value: 13 servers and 35 websites under monitoring, as of November 2026
 stack: [EC2, VPC, S3, ECR, CodePipeline, GitHub Actions, Docker, Nginx, Prometheus, Alertmanager, Blackbox Exporter, Loki, Grafana, Python]
 diagram: aws-production
+topics: [aws, monitoring, containers]
+outcome: One engineer can run and watch everything from one place.
 diagramCaption: Simplified and anonymised. Real names, addresses and sizes are left out on purpose.
 results:
   - area: Monitoring

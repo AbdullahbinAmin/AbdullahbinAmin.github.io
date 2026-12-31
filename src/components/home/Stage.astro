@@ -1,0 +1,17 @@
+---
+// A homepage section with its place in the release: code on the left of the story, operations at the end.
+interface Props { id: string; n: number; stage: string; title: string; intro?: string; class?: string }
+const { id, n, stage, title, intro, class: cls } = Astro.props;
+---
+<section id={id} class:list={['stage', cls]} data-stage={stage} aria-labelledby={`${id}-title`}>
+  <div class="wrap stage-grid">
+    <div class="rail" aria-hidden="true"><span class="node" /><span class="stage-name">{n}. {stage}</span></div>
+    <div class="stage-body">
+      <div class="section-head">
+        <h2 id={`${id}-title`}>{title}</h2>
+        {intro && <p class="muted">{intro}</p>}
+      </div>
+      <slot />
+    </div>
+  </div>
+</section>

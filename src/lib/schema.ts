@@ -8,14 +8,17 @@ export const person = {
   '@type': 'Person',
   ...PERSON,
   name: SITE.name,
-  jobTitle: 'DevOps Engineer',
-  description: 'Freelance DevOps engineer and DevOps trainer based in Lahore, Pakistan.',
+  jobTitle: ['DevOps Engineer', 'Cloud Engineer', 'Linux System Administrator'],
+  description: 'DevOps and cloud engineer in Lahore, Pakistan. Runs production AWS infrastructure and teaches DevOps.',
   url: `${SITE.url}/`,
   image: abs('/images/abdullah.jpg'),
   email: `mailto:${SITE.email}`,
   address: { '@type': 'PostalAddress', addressLocality: 'Lahore', addressCountry: 'PK' },
-  alumniOf: { '@type': 'CollegeOrUniversity', name: 'University of Engineering and Technology, Lahore' },
-  knowsAbout: ['AWS', 'Docker', 'GitHub Actions', 'Jenkins', 'Linux administration', 'Nginx', 'Prometheus', 'Grafana', 'Kubernetes', 'Bash'],
+  alumniOf: [
+    { '@type': 'CollegeOrUniversity', name: 'University of Engineering and Technology, Lahore' },
+    { '@type': 'EducationalOrganization', name: 'Al-Nafi International College' },
+  ],
+  knowsAbout: ['AWS', 'Docker', 'GitHub Actions', 'CI/CD', 'Linux administration', 'Nginx', 'Prometheus', 'Grafana', 'Kubernetes', 'Bash'],
   sameAs: [SITE.github, SITE.linkedin, SITE.youtube],
 };
 
@@ -62,4 +65,20 @@ export const article = (path: string, a: { heading: string; description: string;
 export const breadcrumbs = (items: { name: string; path: string }[]) => ({
   '@type': 'BreadcrumbList',
   itemListElement: items.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: abs(it.path) })),
+});
+
+export const creativeWork = (path: string, name: string, description: string, keywords: string[]) => ({
+  '@type': 'TechArticle',
+  headline: name,
+  description,
+  keywords: keywords.join(', '),
+  url: abs(path),
+  mainEntityOfPage: abs(path),
+  author: PERSON,
+});
+
+export const faqPage = (path: string, items: { q: string; a: string }[]) => ({
+  '@type': 'FAQPage',
+  '@id': `${abs(path)}#faq`,
+  mainEntity: items.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 });

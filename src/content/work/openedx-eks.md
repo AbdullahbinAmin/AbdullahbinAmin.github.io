@@ -1,5 +1,5 @@
 ---
-order: 10
+order: 13
 name: Open edX on AWS EKS
 category: assessment
 kind: Technical assessment
@@ -8,6 +8,8 @@ description: Open edX on Amazon EKS with Tutor, RDS MySQL 8, IRSA and autoscalin
 summary: A learning platform on Kubernetes with private subnets, an external database and autoscaling. Built for a hiring assessment, then torn down.
 stack: [EKS, Kubernetes, Tutor, RDS, IRSA, EBS CSI, HPA]
 diagram: openedx-eks
+topics: [aws, containers]
+outcome: Open edX running on EKS with autoscaling, then torn down.
 diagramCaption: The final working route. Traffic went to Caddy directly after the Nginx ingress returned 502 errors.
 repo: https://github.com/AbdullahbinAmin/OpenEdX-on-EKS
 facts:

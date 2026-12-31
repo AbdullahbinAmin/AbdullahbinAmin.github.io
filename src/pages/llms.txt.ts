@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   const blog = await getCollection('blog');
   const body = [
     `# ${SITE.name}`, '',
-    `> ${SITE.role} in Lahore, Pakistan (UTC+5). Sets up and looks after servers, deployments, backups and monitoring for startups and small businesses worldwide.`, '',
+    `> ${SITE.role} in Lahore, Pakistan (UTC+5). Runs production AWS infrastructure, pipelines, databases and monitoring for a US-based software company. Open to remote roles and freelance projects.`, '',
     '## Services', ...services.map((s) => line(`/services/${s.id}/`, s.data.name, s.data.short)), '',
     '## Case studies', ...work.map((w) => line(`/work/${w.id}/`, w.data.name, `${w.data.kind}. ${w.data.summary}`)), '',
     '## Articles', ...blog.map((b) => line(`/blog/${b.id}/`, b.data.heading, b.data.description)), '',

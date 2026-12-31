@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../ui/Icon.astro';
+import { SKILL_GROUPS, SKILLS } from '../../data/skills';
+const names = Object.fromEntries((await getCollection('work')).map((w) => [w.id, w.data.name]));
+for (const s of SKILLS) for (const w of s.work ?? []) if (!names[w]) throw new Error(`skills.ts: ${s.id} links to unknown project "${w}"`);
+const first = SKILLS.find((s) => s.id === 'docker')!;
+---
+<div class="skillmap" data-skills data-names={JSON.stringify(names)}>
+  <div class="skill-filter" hidden>
+    <div class="seg" role="group" aria-label="Filter technologies">
+      <button type="button" data-level="all" aria-pressed="true">All</button>
+      <button type="button" data-level="production" aria-pressed="false">Used in production</button>
+      <button type="button" data-level="practice" aria-pressed="false">Labs and teaching</button>
+    </div>
+  </div>
+  <div class="skill-field">
+    <svg class="skill-links" aria-hidden="true"></svg>
+    {SKILL_GROUPS.map((g) => (
+      <div class="skill-row">
+        <h3>{g.name}</h3>
+        <ul>
+          {g.skills.map((s) => (
+            <li>
+              <button type="button" class:list={['tech', s.level]} data-skill={s.id} aria-pressed={s.id === first.id ? 'true' : 'false'}>
+                <Icon name={s.icon} size={18} /><span>{s.name}</span>{s.level === 'practice' && <span class="sr">, labs and teaching</span>}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="skill-detail" aria-live="polite">
+    <p class="sd-level" data-f="level">Used in production</p>
+    <h3 data-f="name">{first.name}</h3>
+    <p class="muted" data-f="purpose">{first.purpose}</p>
+    <p data-f="used">{first.used}</p>
+    <div data-f="with"><h4>Works with</h4><ul class="chips">{first.with.map((w) => <li>{SKILLS.find((s) => s.id === w)!.name}</li>)}</ul></div>
+    <div data-f="work"><h4>Seen in</h4><ul class="plain-list">{first.work!.map((w) => <li><a href={`/work/${w}/`}>{names[w]}</a></li>)}</ul></div>
+  </div>
+</div>
+<script>
+  import '../../scripts/skills';
+</script>

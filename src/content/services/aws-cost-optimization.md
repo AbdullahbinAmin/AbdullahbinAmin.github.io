@@ -1,6 +1,6 @@
 ---
-order: 4
-name: AWS cost review
+order: 9
+name: AWS cost optimization
 title: AWS Cost Optimization Review for Small Teams
 description: A read-only review of your AWS account that finds idle resources, oversized servers, NAT gateway charges and logs kept forever, then removes them safely.
 heading: Find out where your AWS money goes
@@ -12,6 +12,19 @@ includes:
   - Changes made only after you agree
   - A way back for every change
   - Tips to stop the waste coming back
+icon: "lu:chart-column-decreasing"
+problem: "The bill goes up and nobody can say why. Old servers, disks and logs keep charging long after they stopped being useful."
+solution: "A read-only review that explains the bill line by line, then careful removal of the waste, one reversible change at a time."
+steps:
+  - name: "Read the bill"
+    text: "Cost Explorer by service and month shows what grew."
+  - name: "Find the waste"
+    text: "Idle resources, oversized servers, paid network routes and logs without an end date."
+  - name: "Agree the list"
+    text: "Each item has a reason, its current cost and a way back."
+  - name: "Change and check"
+    text: "One change at a time, with production left for last or left alone."
+stack: ["Cost Explorer", "EC2", "S3", "VPC endpoints", "CloudWatch", "AWS CLI"]
 work: [aws-cost-cleanup, aws-production]
 useCases:
   - title: The bill jumped and nobody knows why

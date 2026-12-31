@@ -1,0 +1,14 @@
+---
+// Inlines an icon at build time: "lu:name" from Lucide, "si:name" from Simple Icons.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+interface Props { name: string; size?: number; class?: string }
+const { name, size = 20, class: cls } = Astro.props;
+const [set, id] = name.split(':');
+const brand = set === 'si';
+const file = join(process.cwd(), 'node_modules', brand ? 'simple-icons' : 'lucide-static', 'icons', `${id}.svg`);
+const body = readFileSync(file, 'utf8').replace(/<!--[\s\S]*?-->/g, '').replace(/<title>.*?<\/title>/, '').replace(/^[\s\S]*?<svg[^>]*>|<\/svg>\s*$/g, '');
+---
+<svg class:list={['icon', cls]} viewBox="0 0 24 24" width={size} height={size} aria-hidden="true"
+  fill={brand ? 'currentColor' : 'none'} stroke={brand ? undefined : 'currentColor'} stroke-width={brand ? undefined : 1.75}
+  stroke-linecap={brand ? undefined : 'round'} stroke-linejoin={brand ? undefined : 'round'} set:html={body} />

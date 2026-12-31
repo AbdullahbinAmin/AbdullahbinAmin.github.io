@@ -1,5 +1,5 @@
 ---
-order: 6
+order: 10
 name: Securing a shared server that hosts about 70 websites
 category: production
 kind: Production, full-time role
@@ -17,6 +17,8 @@ facts:
     value: October and November 2026
 stack: [AlmaLinux, CyberPanel, OpenLiteSpeed, firewalld, fail2ban, WordPress, WP-CLI, PM2, Docker, PHP]
 diagram: shared-server
+topics: [linux, security]
+outcome: 17 apps moved off root and the malware removed.
 diagramCaption: Simplified. The firewall and fail2ban stop scanners and floods before they reach the web server, and each Node.js app runs as its own user.
 results:
   - area: Root access
