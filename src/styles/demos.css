@@ -1,0 +1,114 @@
+/* The pipeline simulation and the monitoring demo. Used on the homepage and on two service pages. */
+.console { background: #03060d; color: #cbd5e1; border: 1px solid var(--line); border-radius: var(--r); overflow: auto; overscroll-behavior: contain; font-size: .86rem; line-height: 1.6; scrollbar-width: thin; }
+.console pre { margin: 0; padding: .9rem 1.1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.console .head { color: #7fb2ff; }
+.console .bad { color: #fca5a5; }
+.console .warn { color: #fcd34d; }
+.console .good { color: #86efac; }
+.console .dim { color: #94a3b8; }
+
+.pipe { display: grid; gap: 1.6rem; }
+.pipe-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.4rem; }
+.sim-note { font-size: .95rem; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.stages li { position: relative; display: grid; justify-items: center; gap: .5rem; text-align: center; padding-inline: .2rem; }
+.stages li:not(:first-child)::before { content: ''; position: absolute; top: 15px; right: calc(50% + 20px); left: calc(-50% + 20px); height: 2px; background: var(--line); }
+.s-mark { width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--edge); display: grid; place-items: center; background: var(--bg); transition: background-color var(--mid), border-color var(--mid); }
+.s-mark .icon { display: none; stroke-width: 3; }
+.s-name { font-size: .92rem; line-height: 1.3; }
+.s-note { display: none; }
+.stages [data-state='running'] .s-mark { border-color: var(--blue); }
+.stages [data-state='running'] .s-mark::after { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+.stages [data-state='passed'] .s-mark { background: var(--green); border-color: var(--green); color: var(--bg); }
+.stages [data-state='passed']::before { background: var(--green) !important; }
+.stages [data-state='passed'] .ok, .stages [data-state='failed'] .no { display: block; }
+.stages [data-state='failed'] .s-mark { background: var(--bad); border-color: var(--bad); color: var(--bg); }
+.stages [data-state='rolled back'] .s-mark { border-color: var(--warn); }
+.stages [data-state='failed'] .s-name { color: var(--bad); }
+@media (max-width: 1000px) {
+  .stages { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1.2rem; }
+  .stages li { grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; gap: .7rem; }
+  .stages li::before { display: none; }
+  .s-mark { width: 26px; height: 26px; }
+}
+.pipe-stage { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.4rem; }
+.pipe-stage .console { contain: size; min-height: 260px; }
+@media (max-width: 1000px) { .pipe-stage { grid-template-columns: minmax(0, 1fr); } .pipe-stage .console { contain: none; height: 240px; min-height: 0; } }
+.pipe-art { width: 100%; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg2); padding: 1rem; align-self: stretch; height: 100%; }
+.pipe-art text { fill: var(--text); font: 500 13px var(--sans); text-anchor: middle; }
+.pipe-art .t1 { font-weight: 600; font-size: 14.5px; }
+.pipe-art .t2 { fill: var(--muted); font: 400 12px var(--mono); }
+.pipe-art rect { fill: var(--surface); stroke: var(--edge); stroke-width: 1.3; transition: stroke var(--mid), fill var(--mid); }
+.pipe-art path { fill: none; stroke: var(--edge); stroke-width: 1.8; transition: stroke var(--mid), opacity var(--mid); }
+.layer-in rect { fill: color-mix(in srgb, var(--blue) 18%, var(--surface)); stroke: var(--blue); }
+.copy-blue rect { stroke: var(--blue); stroke-width: 2; }
+.to-green { opacity: .3; }
+.to-blue { stroke: var(--cyan) !important; stroke-width: 2.6 !important; stroke-dasharray: 6 5; }
+/* What the drawing shows at each step. Nothing is built before the build, nothing is live before the switch. */
+.pipe:is([data-phase='start'], [data-phase='push'], [data-phase='checkout'], [data-phase='install'], [data-phase='test'], [data-phase='scan'], [data-phase='test-failed'], [data-phase='build-failed']) :is(.layer-in, .reg, .copy-green) { opacity: .16; }
+.pipe[data-phase='build'] :is(.reg, .copy-green), .pipe[data-phase='ecr'] .copy-green { opacity: .16; }
+.pipe-art g { transition: opacity var(--slow); }
+.pipe[data-phase='ecr'] .reg rect { stroke: var(--orange); stroke-width: 2.4; }
+.pipe[data-phase='deploy'] .hop, .pipe[data-phase='ecr'] .hop:first-of-type { stroke: var(--blue); }
+.pipe:is([data-phase='health'], [data-phase='deploy']) .copy-green rect { stroke: var(--warn); stroke-width: 2.4; }
+.pipe[data-phase='health-failed'] .copy-green rect { stroke: var(--bad); stroke-width: 2.4; stroke-dasharray: 5 4; }
+.pipe:is([data-phase='switch'], [data-phase='watch'], [data-phase='watch-failed']) { .copy-green rect { stroke: var(--green); stroke-width: 2.6; } .to-green { opacity: 1; stroke: var(--cyan); stroke-width: 2.6; stroke-dasharray: 6 5; } .to-blue { stroke: var(--edge) !important; opacity: .3; } }
+.pipe[data-phase='watch-failed'] .copy-green rect { stroke: var(--bad); }
+.pipe[data-phase='rolled-back'] .copy-green rect { stroke: var(--bad); stroke-dasharray: 5 4; }
+@media (prefers-reduced-motion: no-preference) {
+  .pipe[data-phase='build'] .layer-in { animation: drop .5s var(--ease) both; }
+  .pipe[data-phase='build'] .layer:nth-child(2) .layer-in { animation-delay: .25s; }
+  .pipe[data-phase='build'] .layer:nth-child(3) .layer-in { animation-delay: .5s; }
+  .pipe[data-phase='build'] .layer:nth-child(4) .layer-in { animation-delay: .75s; }
+  .pipe[data-phase='build'] .layer:nth-child(5) .layer-in { animation-delay: 1s; }
+  .pipe[data-phase]:not([data-phase='rolled-back']) .to-blue, .pipe[data-phase='watch'] .to-green { animation: march 1s linear infinite; }
+  .stages [data-state='running'] .s-mark::after { animation: beat 1s ease-in-out infinite alternate; }
+}
+@keyframes drop { from { opacity: 0; transform: translateY(-40px); } }
+@keyframes march { to { stroke-dashoffset: -11; } }
+@keyframes beat { to { transform: scale(.55); } }
+.pipe-result { min-height: 3.3em; font-size: var(--step-1); max-width: 62ch; }
+.pipe-result.good { color: var(--green); }
+.pipe-result.warn { color: var(--warn); }
+
+.mon { position: relative; --state: var(--green); }
+.mon[data-health='degraded'] { --state: var(--bad); }
+.mon[data-health='recovering'] { --state: var(--warn); }
+.mon-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+.mon-bar .btn { margin-left: auto; }
+.mon-note { margin: .9rem 0 1.1rem; color: var(--muted); font-size: .95rem; }
+.mon-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--r); overflow: clip; }
+.mon-grid > * { background: var(--bg2); padding: 1rem 1.1rem; margin: 0; min-width: 0; }
+.health { display: flex; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.15rem; }
+.health i { width: 12px; height: 12px; border-radius: 50%; background: var(--state); transition: background-color var(--mid); }
+.boxes { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; gap: .25rem; font-size: .93rem; }
+.boxes li { display: flex; align-items: center; gap: .55rem; }
+.boxes i { width: 8px; height: 8px; border-radius: 2px; background: var(--green); }
+.boxes em { margin-left: auto; font-style: normal; color: var(--muted); }
+.boxes [data-state='slow'] i { background: var(--bad); }
+.boxes [data-state='slow'] em { color: var(--bad); }
+.panel figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem; flex-wrap: wrap; font-size: .93rem; color: var(--muted); }
+.panel strong { color: var(--text); font-weight: 600; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.panel.over strong { color: var(--bad); }
+.plot { position: relative; margin-top: .6rem; height: 84px; touch-action: pan-y; }
+.plot svg { width: 100%; height: 100%; overflow: visible; }
+.plot path { fill: none; vector-effect: non-scaling-stroke; }
+.plot .grid { stroke: var(--line); }
+.plot .limit { stroke: var(--bad); stroke-dasharray: 4 4; opacity: .8; }
+.plot .line { stroke: var(--violet); stroke-width: 2; stroke-linejoin: round; }
+.plot .area { fill: var(--violet); opacity: .12; }
+.plot .event { stroke: var(--green); stroke-width: 1.5; }
+.tip { position: absolute; top: -8px; translate: -50% -50%; padding: .1rem .5rem; border-radius: 4px; background: var(--text); color: var(--bg); font-size: .85rem; white-space: nowrap; pointer-events: none; z-index: 2; }
+.axis { display: flex; justify-content: space-between; margin-top: .4rem; font-size: .82rem; color: var(--muted); }
+.axis [data-max] { order: 0; }
+.mon-incident { grid-column: span 2; }
+.mon-incident ol { margin: .7rem 0 0; padding-left: 1.4rem; columns: 2; font-size: .95rem; color: var(--muted); }
+.mon-incident .done { color: var(--text); }
+.mon-incident .now { color: var(--accent); font-weight: 600; }
+.mon-say { margin-top: .8rem; min-height: 3.3em; }
+.mon-grid > .mon-logs { grid-column: span 2; background: #03060d; border: 0; border-radius: 0; height: 230px; padding: 0; }
+.toast { position: absolute; right: 1rem; top: 6.4rem; z-index: 3; display: flex; gap: .8rem; max-width: min(380px, 100% - 2rem); padding: .9rem 1.1rem; background: var(--raised); border: 1px solid var(--edge); border-left: 4px solid var(--bad); border-radius: var(--r-s); box-shadow: var(--lift); }
+.toast.good { border-left-color: var(--green); }
+.toast p { font-size: .95rem; color: var(--muted); }
+@media (max-width: 1000px) { .mon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mon-bar .btn { margin-left: 0; } }
+@media (max-width: 560px) { .toast { position: fixed; top: auto; bottom: 1rem; } .mon-grid > *, .mon-grid > .mon-logs { grid-column: 1 / -1; } .mon-incident ol { columns: 1; } .plot { height: 64px; } }

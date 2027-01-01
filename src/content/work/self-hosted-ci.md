@@ -1,5 +1,5 @@
 ---
-order: 3
+order: 9
 name: Keeping deployments automatic when CI minutes ran out
 category: production
 kind: Production, full-time role
@@ -17,6 +17,8 @@ facts:
     value: October to December 2026
 stack: [GitHub Actions, Self-hosted runners, Docker, Docker Compose, Amazon ECR, Nginx, Bash]
 diagram: self-hosted-ci
+topics: [delivery, containers]
+outcome: Deployments run on our own servers, with no minute limit.
 diagramCaption: The final flow for a testing environment. A push to main runs on a runner that lives on the server it deploys to. The bastion was the first attempt, and it failed.
 results:
   - area: Build minutes

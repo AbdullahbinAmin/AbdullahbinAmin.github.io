@@ -1,50 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { CTA, SITE } from '../site.config.mjs';
 import { healthCheckMail, mailto, whatsapp } from '../lib/links';
 import { webPage } from '../lib/schema';
-const title = 'Contact a Freelance DevOps Engineer | Free Health Check';
-const description = 'Book a free 15-minute infrastructure health check or ask for a quote. Email, WhatsApp or LinkedIn. I reply within one business day.';
+const title = 'Contact Abdullah bin Amin, DevOps Engineer';
+const description = 'Talk about a DevOps role, book a free 15-minute infrastructure health check or ask for a quote. Email, form, WhatsApp or LinkedIn. Reply in one business day.';
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const form = Boolean(SITE.web3formsKey);
 ---
 <Base {title} {description} og="contact" schema={[webPage('/contact/', title, description, 'ContactPage')]} crumbs={[{ name: 'Contact', path: '/contact/' }]}>
   <div class="wrap page-head">
-    <h1>Book a free health check</h1>
-    <p class="lead">Tell me what you run, what worries you and a few times that suit you. I reply within one business day to fix a time for a 15-minute call.</p>
+    <h1>Let’s build reliable infrastructure together</h1>
+    <p class="lead">Hiring, or need help with a server? Write a few lines about it. For a free 15-minute health check, add a few times that suit you. I reply within one business day.</p>
   </div>
   {form && (
     <section class="tint">
-      <div class="wrap">
+      <div class="wrap contact-grid">
         <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
           <input type="hidden" name="access_key" value={SITE.web3formsKey} />
           <input type="hidden" name="subject" value="New enquiry from abdullahbinamin.dev" />
           <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <div class="pair">
-            <label>Your name<input name="name" autocomplete="name" required /></label>
-            <label>Email<input type="email" name="email" autocomplete="email" required /></label>
+            <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" data-missing="Enter your name." /><p class="error" id="e-name"></p></div>
+            <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" spellcheck="false" required aria-describedby="e-email" data-missing="Enter your email address so I can reply." data-wrong="Check the email address. It should look like name@example.com." /><p class="error" id="e-email"></p></div>
           </div>
-          <label>What do you need?
-            <select name="service">
-              <option>{CTA.replace('Book a free', 'Free')}</option>
-              <option>CI/CD and Docker</option>
-              <option>Linux, VPS and Nginx</option>
-              <option>AWS infrastructure</option>
-              <option>Monitoring and care plan</option>
-              <option>DevOps training</option>
+          <div class="field"><label for="f-topic">What is it about?</label>
+            <select id="f-topic" name="service">
+              <option>A DevOps or cloud role</option>
+              <option selected>{CTA.replace('Book a free', 'Free')}</option>
+              {services.map((s) => <option>{s.data.name}</option>)}
               <option>Something else</option>
             </select>
-          </label>
-          <label>What do you run, and what is worrying you?<small>For example your hosting, your app stack and times for a call with your time zone. Please don’t send passwords.</small>
-            <textarea name="message" required></textarea>
-          </label>
+          </div>
+          <div class="field"><label for="f-message">Your message</label>
+            <p class="help" id="h-message">For a project: your hosting, your app and what worries you. Please don’t send passwords.</p>
+            <textarea id="f-message" name="message" required minlength="10" aria-describedby="h-message e-message" data-missing="Write a few words about what you need." data-wrong="Add a little more detail, so I can give a useful answer."></textarea><p class="error" id="e-message"></p>
+          </div>
           <div class="pair">
-            <label>Budget (optional)<input name="budget" /></label>
-            <label>Timeline (optional)<input name="timeline" /></label>
+            <div class="field"><label for="f-budget">Budget (optional)</label><input id="f-budget" name="budget" autocomplete="off" /></div>
+            <div class="field"><label for="f-timeline">Timeline (optional)</label><input id="f-timeline" name="timeline" autocomplete="off" /></div>
           </div>
           <div class="actions"><button class="btn" type="submit">Send message</button></div>
           <p class="status" role="status"></p>
           <p class="muted">Your message reaches me through Web3Forms. See the <a href="/privacy/">privacy page</a>.</p>
         </form>
+        <div class="conn" data-conn="idle" aria-hidden="true">
+          <svg viewBox="0 0 260 420">
+            <path class="ln" d="M130 86V334" /><path class="ln hot travel" d="M130 86V334" pathLength="100" />
+            <rect class="bx" x="50" y="26" width="160" height="60" rx="10" /><text x="130" y="61">Your message</text>
+            <rect class="bx mid-hop" x="50" y="180" width="160" height="60" rx="10" /><text x="130" y="206">Encrypted</text><text x="130" y="225" class="sub">HTTPS</text>
+            <rect class="bx end" x="50" y="334" width="160" height="60" rx="10" /><text x="130" y="369">My inbox</text>
+          </svg>
+        </div>
       </div>
     </section>
   )}
@@ -74,33 +82,51 @@ const form = Boolean(SITE.web3formsKey);
 </Base>
 
 <script>
+  import { copyFrom } from '../scripts/motion';
   const copy = document.querySelector<HTMLButtonElement>('#copy');
   const email = document.querySelector('#email')?.textContent ?? '';
-  if (copy && navigator.clipboard) {
-    copy.hidden = false;
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(email); copy.textContent = 'Address copied'; }
-      catch { copy.textContent = 'Select the address above to copy it'; }
-      setTimeout(() => (copy.textContent = 'Copy address'), 4000);
+  if (copy) { copy.hidden = false; copy.addEventListener('click', () => copyFrom(copy, email, 'Address copied')); }
+
+  const form = document.querySelector<HTMLFormElement>('#contact-form');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('.status')!, button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const conn = document.querySelector<HTMLElement>('[data-conn]')!;
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[data-missing]')];
+    form.noValidate = true;
+    const check = (f: (typeof fields)[number]) => {
+      const text = !f.value.trim() ? f.dataset.missing! : !f.validity.valid || (f.minLength > 0 && f.value.trim().length < f.minLength) ? f.dataset.wrong ?? f.dataset.missing! : '';
+      document.getElementById(`e-${f.name}`)!.textContent = text;
+      f.toggleAttribute('aria-invalid', false);
+      if (text) f.setAttribute('aria-invalid', 'true');
+      return !text;
+    };
+    // Complain on leaving a filled field, and stop complaining as soon as it is right.
+    fields.forEach((f) => {
+      f.addEventListener('blur', () => { if (f.value) check(f); });
+      f.addEventListener('input', () => { if (f.getAttribute('aria-invalid')) check(f); });
+    });
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const wrong = fields.filter((f) => !check(f));
+      status.className = 'status';
+      if (wrong.length) { status.textContent = ''; wrong[0].focus(); return; }
+      button.disabled = true; button.textContent = 'Sending…';
+      status.textContent = 'Sending your message…';
+      conn.dataset.conn = 'sending';
+      try {
+        const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(20000) });
+        const reply = await res.json().catch(() => ({}));
+        // Success only when the service says so, not merely when it answered.
+        if (!res.ok || reply.success !== true) throw new Error(String(res.status));
+        form.reset();
+        status.classList.add('good');
+        status.textContent = 'Message sent. I will reply within one business day.';
+        conn.dataset.conn = 'sent';
+      } catch {
+        status.classList.add('bad');
+        status.textContent = `Your message was not sent. Try again, or email ${email} instead. Your text is still here.`;
+        conn.dataset.conn = 'failed';
+      } finally { button.disabled = false; button.textContent = 'Send message'; }
     });
   }
-  const form = document.querySelector<HTMLFormElement>('#contact-form');
-  form?.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const status = form.querySelector<HTMLElement>('.status')!;
-    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
-    button.disabled = true;
-    status.className = 'status';
-    status.textContent = 'Sending your message…';
-    try {
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
-      form.reset();
-      status.classList.add('good');
-      status.textContent = 'Message sent. I will reply within one business day.';
-    } catch {
-      status.classList.add('bad');
-      status.textContent = `Your message was not sent. Please email ${email} instead.`;
-    } finally { button.disabled = false; }
-  });
 </script>

@@ -1,6 +1,6 @@
 ---
-order: 2
-name: Linux servers, VPS and Nginx
+order: 4
+name: Linux server administration
 title: Linux VPS Setup, Hardening and Nginx Services
 description: A secure Linux server set up from scratch, moved from your current host or cleaned up after a hack. SSH hardening, firewall, Nginx, SSL and tested backups.
 heading: A secure Linux server, set up properly once
@@ -12,6 +12,19 @@ includes:
   - SSL certificates that renew themselves
   - S3 backups with a tested restore
   - Notes on how to rebuild the server
+icon: "lu:server"
+problem: "The app runs on a server nobody fully understands. Updates are avoided, the certificate has expired before, and the backup has never been tried."
+solution: "A clean Linux server with known users, a firewall, Nginx, certificates that renew and a backup I have restored."
+steps:
+  - name: "Inventory"
+    text: "What runs, as which user, on which ports, and what starts at boot."
+  - name: "Build or repair"
+    text: "A new server beside the old one, or careful fixes on the current one."
+  - name: "Secure"
+    text: "SSH keys, a firewall, separate users and automatic updates where they are safe."
+  - name: "Prove it"
+    text: "A restore test, a reboot test and written notes."
+stack: ["Ubuntu", "Debian", "AlmaLinux", "Nginx", "systemd", "Bash"]
 work: [shared-server, email-delivery, ecommerce-uae, mail-dashboard]
 useCases:
   - title: Nginx returns 502 or 504

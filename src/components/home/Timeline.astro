@@ -1,0 +1,32 @@
+---
+import '../../styles/home.css';
+// Career as a Git graph. The side lane shows work that ran at the same time as the main job.
+import Icon from '../ui/Icon.astro';
+import { ROLES } from '../../data/profile';
+---
+<ol class="gitlog">
+  {ROLES.map((r, i) => (
+    <li class:list={['commit', r.lane]}>
+      <span class="graph" aria-hidden="true"><i class="dot" /></span>
+      <details open={i === 0}>
+        <summary>
+          <span class="ref" translate="no">{r.ref}</span>
+          <span class="c-head"><strong>{r.title}</strong><span>{r.org}, {r.place}</span></span>
+          <span class="c-when">{r.from} to {r.to === 'Present' ? 'now' : r.to}</span>
+          <Icon name="lu:chevron-down" class="chev" />
+        </summary>
+        <div class="c-body">
+          <p>{r.summary}</p>
+          <ul class="ticks">{r.points.map((p) => <li>{p}</li>)}</ul>
+          {r.challenge && (
+            <div class="incident">
+              <p><strong>What went wrong.</strong> {r.challenge.problem}</p>
+              <p><strong>How I fixed it.</strong> {r.challenge.fix} <a href={r.challenge.href}>Read the full story</a></p>
+            </div>
+          )}
+          <ul class="chips" aria-label="Tools used">{r.stack.map((s) => <li>{s}</li>)}</ul>
+        </div>
+      </details>
+    </li>
+  ))}
+</ol>

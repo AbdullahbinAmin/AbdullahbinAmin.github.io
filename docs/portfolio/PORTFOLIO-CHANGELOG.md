@@ -78,3 +78,12 @@ Not reproduced, and not claimed: the 502 after deploys (Docker gave the new cont
 Lessons the lab hit for real, all matching the case studies: a single mounted config file keeps its old copy after `sed -i`; Nginx exits when it cannot resolve an upstream at start; Debian's fail2ban ignores log files unless `backend = auto`; OpenDKIM refuses keys in a folder another user can write to.
 
 Tests after the change: type check clean, 24 pages built, Playwright 108 passed and 4 skipped in Chromium and Firefox, Lighthouse 100 for performance, accessibility and SEO on seven pages (best practices 96, as before). The link test now also checks links to files.
+
+## 20 December 2026: ERP case study, answers and wording
+
+- New case study: `/work/erp-platform/`, with its own diagram and share image.
+- AWS cost case study: monthly bill about 28% lower, in the title, summary, facts and results.
+- UAE store: end-to-end role added.
+- Shared server: SiteGround migration added.
+- Screenshots: rebuilt with neutral names (server `srv-01`, domain `example.com`, user `devops`). The section is now "Rebuilt on my own server", with no "Lab:" captions.
+- Tests: type check clean, 25 pages built, Playwright 112 passed and 4 skipped in Chromium and Firefox.

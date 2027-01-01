@@ -2,125 +2,123 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import HeroDiagram from '../components/HeroDiagram.astro';
-import Diagram from '../components/Diagram.astro';
+import HeroScene from '../components/home/HeroScene.astro';
+import Stage from '../components/home/Stage.astro';
+import Terminal from '../components/home/Terminal.astro';
+import Timeline from '../components/home/Timeline.astro';
+import SkillMap from '../components/home/SkillMap.astro';
+import Pipeline from '../components/home/Pipeline.astro';
+import Monitor from '../components/home/Monitor.astro';
+import Credentials from '../components/Credentials.astro';
+import ProjectRow from '../components/ProjectRow.astro';
+import Architecture from '../components/visuals/Architecture.astro';
 import Faq from '../components/Faq.astro';
 import ContactBand from '../components/ContactBand.astro';
+import Icon from '../components/ui/Icon.astro';
 import portrait from '../assets/abdullah.jpg';
-import { CTA } from '../site.config.mjs';
-import { bookingHref } from '../lib/links';
+import { SITE } from '../site.config.mjs';
+import { HEADLINE, PATH, PITCH, SCALE } from '../data/profile';
 import { webPage } from '../lib/schema';
 
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) => a.data.order - b.data.order;
 const services = (await getCollection('services')).sort(byOrder);
-const [first, ...others] = (await getCollection('work')).sort(byOrder);
-const rest = others.slice(0, 3);
-const title = 'Freelance DevOps Engineer for Startups | Abdullah bin Amin';
-const description = 'I set up and look after the servers behind your app: automatic deployments, secure Linux and AWS servers, backups and monitoring. Free 15-minute health check.';
+const work = (await getCollection('work')).sort(byOrder);
+const [first, ...featured] = work.filter((w) => w.data.featured);
+const title = 'Abdullah bin Amin | DevOps and Cloud Engineer, Lahore';
+const description = 'DevOps and cloud engineer in Lahore, Pakistan. AWS infrastructure, CI/CD, Docker, Linux and monitoring for 14 production projects. Open to remote roles.';
 const faq = [
-  { q: 'What happens in the free 15-minute health check?', a: 'You tell me how you deploy and what you run. I point out the biggest risks I can see and what I would fix first. You can use that list yourself, give it to your developer or ask me for a quote.' },
-  { q: 'Do you work with clients outside Pakistan?', a: 'Yes. My full-time role is with a US-based company, and I have built production for a UAE-based store. I work in Pakistan time (UTC+5) and reply within one business day.' },
+  { q: 'Are you open to full-time remote roles?', a: 'Yes. I already work for a US-based company from Lahore (UTC+5). Write to me by email or LinkedIn with the role and the time zone you need.' },
+  { q: 'Do you take freelance projects?', a: 'Yes, for clients anywhere. It starts with a free 15-minute health check: you tell me what you run, and I point out the biggest risks I can see.' },
   { q: 'What does it cost?', a: 'It depends on the work, so I don’t publish a price list. After the health check you get a written plan with a scope, a timeline and a price, and nothing starts until you agree.' },
-  { q: 'Do I have to use AWS or change my hosting?', a: 'No. I work with VPS providers as well as AWS. If your current hosting does the job, I will say so.' },
-  { q: 'Will we depend on you afterwards?', a: 'No. Everything runs in your accounts, and I hand over written notes. If you want ongoing help there is a monthly care plan, but you don’t need it to keep running.' },
+  { q: 'Why are company names missing from the case studies?', a: 'My employer and clients asked for that. The architecture, the problems and the fixes are real. I can explain any of them in a call.' },
 ];
 ---
 <Base {title} {description} og="home" schema={[webPage('/', title, description)]}>
-  <section class="hero" id="top">
+  <section class="hero" id="top" data-stage="Source">
     <div class="wrap hero-grid">
-      <div>
-        <h1>I set up and look after the servers behind your app</h1>
-        <p class="lead">Freelance DevOps for startups and small businesses: automatic deployments, secure Linux and AWS servers, and monitoring that catches problems early.</p>
+      <div class="hero-copy">
+        <h1>{SITE.name}</h1>
+        <p class="hero-role">{HEADLINE}</p>
+        <p class="lead">{PITCH}</p>
         <div class="actions">
-          <a class="btn" href={bookingHref}>{CTA}</a>
-          <a class="btn btn-quiet" href="/work/">See my work</a>
+          <a class="btn" href="/work/">Explore production projects</a>
+          <a class="btn btn-quiet" href={SITE.resume} download><Icon name="lu:download" size={18} />Download resume</a>
         </div>
-        <div class="byline">
-          <Image src={portrait} width={76} height={76} densities={[1, 2]} alt="Abdullah bin Amin" loading="eager" />
-          <p><strong>Abdullah bin Amin</strong><br />I run production AWS for a US‑based software company and teach DevOps part-time. Based in Lahore, UTC+5.</p>
-        </div>
+        <p class="hero-links">
+          <a href="/contact/">Let’s work together</a>
+          <a href={SITE.github}><Icon name="si:github" size={18} />GitHub</a>
+          <a href={SITE.linkedin}><Icon name="lu:briefcase" size={18} />LinkedIn</a>
+          <a href={`mailto:${SITE.email}`}><Icon name="lu:mail" size={18} />Email</a>
+        </p>
       </div>
-      <HeroDiagram />
+      <HeroScene />
     </div>
   </section>
 
-  <section class="tint" id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>What I can take off your hands</h2>
-        <p class="muted">Fixed projects or a small monthly plan. Pick one, or start with the health check if you are not sure.</p>
-      </div>
-      <ul class="offers">
-        {services.map((s) => (
-          <li>
-            <div>
-              <h3><a href={`/services/${s.id}/`}>{s.data.name}</a></h3>
-              <p class="short">{s.data.short}</p>
-            </div>
-            <ul class="ticks">{s.data.includes.slice(0, 4).map((i) => <li>{i}</li>)}</ul>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Systems I have built and fixed</h2>
-        <p class="muted">Real problems, how I found the cause and what went wrong on the way. Each one is marked as production work or an assessment.</p>
-      </div>
-      <article class="feature">
-        <div>
-          <p class="kind">{first.data.kind}</p>
-          <h3><a href={`/work/${first.id}/`}>{first.data.name}</a></h3>
-          <p>{first.data.summary}</p>
-          <p class="muted">{first.data.stack.slice(0, 8).join(', ')}</p>
-        </div>
-        <Diagram name={first.data.diagram} />
-      </article>
-      <div class="work-rest">
-        {rest.map((w) => (
-          <article>
-            <p class="kind">{w.data.kind}</p>
-            <h3><a href={`/work/${w.id}/`}>{w.data.name}</a></h3>
-            <p class="muted">{w.data.summary}</p>
-          </article>
-        ))}
-      </div>
-      <p class="more"><a href="/work/">All {others.length + 1} case studies</a>, including server hardening, email delivery and Open edX on Kubernetes.</p>
-    </div>
-  </section>
-
-  <section class="tint" id="process">
-    <div class="wrap">
-      <div class="section-head"><h2>How we would work together</h2></div>
-      <ol class="steps">
-        <li><h3>Free health check</h3><p>15 minutes on how you deploy and run your servers. I point out the biggest risks.</p></li>
-        <li><h3>Written plan and price</h3><p>You get the scope, timeline and price in writing. Nothing starts before you agree.</p></li>
-        <li><h3>Build and hand over</h3><p>I do the work in your accounts, then hand over the access and notes.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="wrap about">
-      <Image src={portrait} width={280} height={280} densities={[1, 2]} alt="" />
+  <Stage id="about" n={1} stage="Commit" title="How I got here" intro="I started with circuits, moved to servers, and now look after production for a living.">
+    <div class="about-grid">
       <div class="stack">
-        <h2>You work with me directly</h2>
-        <p>I’m the only DevOps engineer at a US-based software company, so I’m used to owning the whole setup: the network, the releases, the backups and the alert that arrives when something breaks.</p>
-        <p>I also teach DevOps part-time at NexSkill. Before that I taught over 200 students at Riphah International University. It makes me careful to explain things in plain words.</p>
-        <p><a href="/about/">My experience, education and tools</a></p>
+        <div class="who">
+          <Image src={portrait} width={112} height={112} densities={[1, 2]} alt="Abdullah bin Amin" />
+          <p>I’m the only DevOps engineer at a US-based software company. Networks, releases, backups and alerts are all mine to design, and mine to fix.</p>
+        </div>
+        <p>That shapes how I work. I choose simple tools, automate what repeats and write things down. When something breaks, I follow the request step by step instead of guessing.</p>
+        <p>I also teach DevOps part-time, so I am used to explaining a decision to people who don’t share my background.</p>
+        <dl class="scale">{SCALE.map((s) => <div><dt>{s.label}</dt><dd>{s.value}</dd></div>)}</dl>
+        <p><a href="/about/">More about how I work</a></p>
       </div>
+      <Terminal />
     </div>
-  </section>
+    <ol class="path" aria-label="Career progression">
+      {PATH.map((p) => <li><span class="node" aria-hidden="true" /><code>{p.ref}</code><strong>{p.title}</strong><p>{p.text}</p></li>)}
+    </ol>
+  </Stage>
 
-  <section class="tint" id="faq">
-    <div class="wrap">
-      <div class="section-head"><h2>Questions clients ask</h2></div>
-      <Faq items={faq} />
-    </div>
-  </section>
+  <Stage id="experience" n={2} stage="Merge" title="Experience" intro="My career as a Git log. The side branch shows training and teaching that ran alongside the main job.">
+    <Timeline />
+  </Stage>
 
-  <div id="contact"><ContactBand /></div>
+  <Stage id="skills" n={3} stage="Build" title="The tools, and how they fit together" intro="Pick a technology to see what I used it for and what it connects to. Dashed ones come from labs, teaching or work in progress.">
+    <SkillMap />
+  </Stage>
+
+  <Stage id="work" n={4} stage="Provision" title="Production projects" intro="Systems I run, with the real architecture and the reasons behind it. Company names are left out.">
+    <article class="lead-project">
+      <div class="lead-text">
+        <p class={`badge ${first.data.category}`}>Production</p>
+        <h3><a href={`/work/${first.id}/`}>{first.data.name}</a></h3>
+        <p>{first.data.summary}</p>
+      </div>
+      <Architecture name={first.data.architecture!} />
+    </article>
+    <div class="projects">{featured.map((entry) => <ProjectRow {entry} />)}</div>
+    <p class="more"><a href="/work/">All {work.length} case studies</a>, including a database outage, server hardening and email delivery.</p>
+  </Stage>
+
+  <Stage id="pipeline" n={5} stage="Deploy" title="Run a deployment" intro="This is how a release should behave: every step checked, and a way back at the end. Run it, then make it fail.">
+    <Pipeline />
+  </Stage>
+
+  <Stage id="monitoring" n={6} stage="Observe" title="Then keep it healthy" intro="Shipping is half the job. Start the incident to follow a problem from the first slow request to the fix.">
+    <Monitor />
+  </Stage>
+
+  <Stage id="services" n={7} stage="Operate" title="What I can take off your hands" intro="As a fixed project or a small monthly plan.">
+    <ul class="service-list">
+      {services.map((s) => (
+        <li><Icon name={s.data.icon} size={22} /><div><h3><a href={`/services/${s.id}/`}>{s.data.name}</a></h3><p>{s.data.short}</p></div></li>
+      ))}
+    </ul>
+    <p class="more" id="process">It starts with a free 15-minute health check. Then you get a written plan with a price, and nothing begins before you agree. <a href="/services/">How we would work together</a></p>
+  </Stage>
+
+  <Stage id="certifications" n={8} stage="Verify" title="Education and certifications">
+    <Credentials />
+  </Stage>
+
+  <Stage id="faq" n={9} stage="Support" title="Questions people ask">
+    <Faq items={faq} />
+  </Stage>
+
+  <div id="contact" data-stage="Connect"><ContactBand heading="Let’s build reliable infrastructure together" text="Hiring for a DevOps role, or stuck with a server problem? Tell me about it. I reply within one business day." /></div>
 </Base>

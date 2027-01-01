@@ -2,17 +2,25 @@
 import { Image } from 'astro:assets';
 import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import Architecture from '../../components/visuals/Architecture.astro';
 import Diagram from '../../components/Diagram.astro';
+import Icon from '../../components/ui/Icon.astro';
+import { CATEGORIES } from '../../lib/categories';
 import ContactBand from '../../components/ContactBand.astro';
 import { SCREENSHOTS } from '../../lib/screenshots';
-import { webPage } from '../../lib/schema';
+import { creativeWork, webPage } from '../../lib/schema';
 
 export async function getStaticPaths() {
   return (await getCollection('work')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 const { entry } = Astro.props;
 const { data } = entry;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
+if (!data.architecture === !data.diagram) throw new Error(`${entry.id}: needs exactly one of architecture and diagram`);
+const toc = headings.filter((h) => h.depth === 2);
+const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const next = all[(all.findIndex((w) => w.id === entry.id) + 1) % all.length];
+const choices = data.resultsAs === 'choices';
 const path = `/work/${entry.id}/`;
 const services = await Promise.all(data.services.map(async (id) => {
   const s = await getEntry('services', id);
@@ -23,15 +31,19 @@ const shots = SCREENSHOTS[entry.id];
 const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me what you run and what is going wrong. In 15 minutes I will tell you where I would start.' };
 ---
 <Base title={data.title} description={data.description} og={`work-${entry.id}`}
-  schema={[webPage(path, data.title, data.description)]}
-  crumbs={[{ name: 'Work', path: '/work/' }, { name: data.name, path }]}>
+  schema={[webPage(path, data.title, data.description), creativeWork(path, data.name, data.description, data.stack)]}
+  crumbs={[{ name: 'Projects', path: '/work/' }, { name: data.name, path }]}>
   <div class="wrap page-head">
-    <p class="kind">{data.kind}</p>
+    <p class={`badge ${data.category}`}>{CATEGORIES[data.category]}</p>
     <h1>{data.name}</h1>
     <p class="lead">{data.summary}</p>
+    <p class="p-outcome"><Icon name="lu:circle-check" size={20} /><span>{data.outcome}</span></p>
   </div>
   <div class="wrap">
-    <figure class="figure"><Diagram name={data.diagram} /><figcaption>{data.diagramCaption}</figcaption></figure>
+    <figure class:list={['figure', { wide: data.architecture }]}>
+      {data.architecture ? <Architecture name={data.architecture} /> : <Diagram name={data.diagram!} />}
+      <figcaption>{data.diagramCaption}</figcaption>
+    </figure>
   </div>
   <section>
     <div class="wrap split">
@@ -41,21 +53,22 @@ const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me wha
           <div class="shots">
             {shots.lab && (
               <div class="prose">
-                <h2 id="lab">Recreated in my lab</h2>
-                <p>I cannot share screenshots from my employer's systems, so I rebuilt the key parts of this setup on a virtual machine of my own. These screenshots are real output from that lab. Names, addresses and data are lab values.</p>
+                <h2 id="rebuilt">Rebuilt on my own server</h2>
+                <p>Screenshots of my employer's systems are confidential. To show how this works, I rebuilt the key parts of the setup on a server of my own and ran the same steps. Everything below is real output from that server. Names, addresses and data are placeholders.</p>
               </div>
             )}
-            {shots.items.map((s) => <figure><a href={s.src.src} title="Open full size"><Image src={s.src} alt={s.alt} widths={[400, 720, 1100]} sizes="(max-width: 900px) 92vw, 720px" width={1100} /></a><figcaption>{shots.lab ? 'Lab: ' : ''}{s.caption}</figcaption></figure>)}
+            {shots.items.map((s) => <figure><a href={s.src.src} title="Open full size"><Image src={s.src} alt={s.alt} widths={[400, 720, 1100]} sizes="(max-width: 900px) 92vw, 720px" width={1100} /></a><figcaption>{s.caption}</figcaption></figure>)}
           </div>
         )}
       </div>
       <aside aria-label="Project details">
+        <nav class="toc" aria-label="On this page"><h2>On this page</h2><ul class="plain-list">{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul></nav>
         {data.facts.length > 0 && <h2>At a glance</h2>}
         {data.facts.length > 0 && (
           <dl class="facts">{data.facts.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>
         )}
         <h2>Built with</h2>
-        <p>{data.stack.join(', ')}</p>
+        <ul class="chips">{data.stack.map((s) => <li>{s}</li>)}</ul>
         {data.repo && <p><a href={data.repo}>View the code on GitHub</a></p>}
         <h2>Related services</h2>
         <ul class="plain-list">{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.name}</a></li>)}</ul>
@@ -67,13 +80,13 @@ const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me wha
       <div class="wrap">
         {data.results.length > 0 && (
           <>
-            <div class="section-head"><h2>Before and after</h2></div>
+            <div class="section-head"><h2>{choices ? 'Why it is built this way' : 'Before and after'}</h2></div>
             <div class="compare">
               {data.results.map((r) => (
                 <div>
                   <h3>{r.area}</h3>
-                  <p><span class="when">Before</span>{r.before}</p>
-                  <p><span class="when now">After</span>{r.after}</p>
+                  <p><span class="when">{choices ? 'The usual shortcut' : 'Before'}</span>{r.before}</p>
+                  <p><span class="when now">{choices ? 'What I did' : 'After'}</span>{r.after}</p>
                 </div>
               ))}
             </div>
@@ -89,4 +102,8 @@ const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me wha
     </section>
   )}
   <ContactBand heading={cta.heading} text={cta.text} />
+  <nav class="wrap next" aria-label="More projects">
+    <a href={`/work/${next.id}/`}><span>Next project: {next.data.name}</span><Icon name="lu:arrow-right" size={20} /></a>
+    <a href="/work/"><span>All projects</span></a>
+  </nav>
 </Base>

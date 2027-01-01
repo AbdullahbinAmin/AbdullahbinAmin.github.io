@@ -1,6 +1,6 @@
 ---
-order: 5
-name: Monitoring and monthly care plan
+order: 8
+name: Monitoring and observability
 title: Server Monitoring and Monthly Maintenance Plan
 description: Prometheus and Grafana monitoring, useful alerts, patching, backup checks and a monthly report. Server care for small businesses without a DevOps hire.
 heading: Hear about server problems before your customers do
@@ -13,6 +13,19 @@ includes:
   - Backup checks
   - Small fixes
   - A monthly report
+icon: "lu:activity"
+problem: "You hear about problems from customers. Disks fill up, certificates expire and backups stop without anyone noticing."
+solution: "Monitoring that checks servers, websites and certificates around the clock, and a monthly plan for the work that keeps them healthy."
+steps:
+  - name: "Decide what matters"
+    text: "Which failures cost you money, and who should hear about them."
+  - name: "Collect"
+    text: "Metrics, logs and outside checks go to one place."
+  - name: "Alert"
+    text: "A few alerts with clear limits, tested all the way to the inbox."
+  - name: "Care"
+    text: "Patching, backup checks and small fixes, with a short monthly report."
+stack: ["Prometheus", "Grafana", "Loki", "Alertmanager", "Blackbox Exporter"]
 work: [aws-production, shared-server, mail-dashboard]
 useCases:
   - title: Customers report the outage first

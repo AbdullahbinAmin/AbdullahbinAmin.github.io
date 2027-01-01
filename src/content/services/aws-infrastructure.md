@@ -1,6 +1,6 @@
 ---
 order: 3
-name: AWS infrastructure
+name: AWS cloud infrastructure
 title: AWS Infrastructure Setup for Startups and Small Teams
 description: A simple, secure AWS setup for your app, with separate servers, private databases, S3 backups and monitoring. Built by an engineer running AWS daily.
 heading: AWS set up simply, without the parts you don't need
@@ -12,6 +12,19 @@ includes:
   - A database that is not on the public internet
   - IAM access limited to what each person needs
   - S3 backups and monitoring
+icon: "lu:network"
+problem: "Everything runs on one server, or on a few that grew without a plan. The database has a public address, and the whole team shares one login."
+solution: "A small AWS network with clear layers: public where visitors arrive, private for everything else, and access limited to what each person and server needs."
+steps:
+  - name: "Review"
+    text: "Read-only access first. You get a list of risks in order."
+  - name: "Design"
+    text: "A diagram and the monthly cost before anything is built."
+  - name: "Build"
+    text: "Network, servers, database, storage and access rules, in your account."
+  - name: "Hand over"
+    text: "Notes, a walkthrough and a test of the backup."
+stack: ["Amazon VPC", "EC2", "S3", "IAM", "ECR", "CloudWatch"]
 work: [aws-production, private-database, aws-cost-cleanup, openedx-eks]
 useCases:
   - title: Everything on one server

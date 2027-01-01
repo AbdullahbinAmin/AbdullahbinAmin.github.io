@@ -2,45 +2,65 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ContactBand from '../components/ContactBand.astro';
+import Credentials from '../components/Credentials.astro';
+import Timeline from '../components/home/Timeline.astro';
+import Icon from '../components/ui/Icon.astro';
 import portrait from '../assets/abdullah.jpg';
+import { PATH } from '../data/profile';
 import { SITE } from '../site.config.mjs';
 import { webPage } from '../lib/schema';
 const title = 'About Abdullah bin Amin, DevOps Engineer in Lahore';
-const description = 'DevOps engineer running production AWS for a US-based software company, part-time DevOps trainer and UET Lahore graduate. Experience, education and tools.';
+const description = 'DevOps engineer running production AWS for a US-based software company, part-time DevOps trainer and UET Lahore graduate. Experience, education and approach.';
+const habits = [
+  { icon: 'lu:eye', name: 'Look first, change later', text: 'On a live system, a careless command does more damage than most faults. I read, list and back up before I touch anything.' },
+  { icon: 'lu:repeat', name: 'Automate what repeats', text: 'If I do something twice, the third time is a script or a pipeline. People get tired on a Friday evening. A pipeline does not.' },
+  { icon: 'lu:undo-2', name: 'Keep a way back', text: 'Every release has an earlier version to return to, and every risky change has a snapshot or a written undo step.' },
+  { icon: 'lu:bell-ring', name: 'Let systems speak up', text: 'I work alone on production, so problems have to announce themselves. An alert should mean something, and a recovery should too.' },
+];
 ---
 <Base {title} {description} og="about" ogType="profile" schema={[webPage('/about/', title, description, 'ProfilePage')]} crumbs={[{ name: 'About', path: '/about/' }]}>
-  <div class="wrap page-head">
-    <h1>About me</h1>
-  </div>
-  <div class="wrap about">
-    <Image src={portrait} width={280} height={280} densities={[1, 2]} alt="Abdullah bin Amin" loading="eager" />
-    <div class="stack">
-      <p class="lead">I’m Abdullah bin Amin, a DevOps engineer and trainer in Lahore, Pakistan. I run production AWS for a US-based software company, and I take on freelance projects for startups and small businesses.</p>
-      <p>At work I am the only DevOps engineer. That means I choose simple tools, write things down and set up alerts, because there is nobody else to notice a problem for me. I bring the same habits to client projects.</p>
-      <p>Teaching shaped how I explain my work. If you can’t follow why I suggest something, I haven’t explained it well enough.</p>
+  <div class="wrap page-head about-head">
+    <div>
+      <h1>An engineer who owns the whole path to production</h1>
+      <p class="lead">I’m Abdullah bin Amin, a DevOps and cloud engineer in Lahore, Pakistan. I run production infrastructure for a US-based software company, and I teach DevOps part-time.</p>
+      <div class="actions"><a class="btn" href={SITE.resume} download><Icon name="lu:download" size={18} />Download resume</a><a class="btn btn-quiet" href="/contact/">Contact me</a></div>
     </div>
+    <Image src={portrait} width={300} height={300} densities={[1, 2]} alt="Abdullah bin Amin" loading="eager" />
   </div>
+  <section class="tint">
+    <div class="wrap split-text">
+      <h2>From circuits to servers</h2>
+      <div class="stack">
+        <p>I studied electrical engineering at UET Lahore. What stayed with me is a way of looking for faults: start at the symptom, check one connection at a time, and prove each step before moving to the next.</p>
+        <p>Linux came next. I taught Linux, Python and cloud computing labs at Riphah International University, and trained in server administration, containers and automation at the same time. Explaining a file permission to a room of students is a good way to find out whether you understand it.</p>
+        <p>Then production. At a US-based software company I became the only DevOps engineer, responsible for AWS networks, Linux servers, pipelines, databases, backups and monitoring. Some days that means designing a private network. Other days it means finding out why mail to Gmail is stuck.</p>
+        <p>Not everything went well the first time. I once caused a one-hour outage, and I <a href="/work/private-database/">wrote down exactly how</a>, because that is the part other people can use.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <ol class="path" aria-label="Career progression">
+        {PATH.map((p) => <li><span class="node" aria-hidden="true" /><code>{p.ref}</code><strong>{p.title}</strong><p>{p.text}</p></li>)}
+      </ol>
+    </div>
+  </section>
   <section>
     <div class="wrap">
-      <div class="section-head"><h2>Experience and education</h2></div>
-      <dl class="history">
-        <div><dt>November 2025 to now</dt><dd><strong>DevOps Engineer</strong>US-based software company</dd></div>
-        <div><dt>July 2026 to now</dt><dd><strong>DevOps Trainer, part-time</strong>NexSkill (OZI Group)</dd></div>
-        <div><dt>March 2024 to November 2025</dt><dd><strong>Lab Engineer</strong>Riphah International University, teaching over 200 students</dd></div>
-        <div><dt>Degree</dt><dd><strong>BSc Electrical Engineering</strong>University of Engineering and Technology, Lahore</dd></div>
-        <div><dt>Diploma</dt><dd><strong>AI Operations, RQF Level 6</strong>EduQual UK, Grade A</dd></div>
-      </dl>
+      <div class="section-head"><h2>How I work</h2></div>
+      <ul class="service-list pairs">{habits.map((h) => <li><Icon name={h.icon} size={22} /><div><h3>{h.name}</h3><p>{h.text}</p></div></li>)}</ul>
     </div>
   </section>
   <section class="tint">
     <div class="wrap">
-      <div class="section-head"><h2>Tools</h2></div>
-      <dl class="history">
-        <div><dt>Use most</dt><dd>AWS (EC2, S3, IAM, VPC, ECR), Docker, GitHub Actions, Jenkins, Linux, Nginx, Prometheus, Grafana, Bash</dd></div>
-        <div><dt>Also work with</dt><dd>Kubernetes, AWS EKS, RDS and CodePipeline, Terraform, Ansible, GitLab CI, Azure DevOps, Apache, Python</dd></div>
-      </dl>
-      <p class="more">You can check my code on <a href={SITE.github}>GitHub</a>, including <a href="https://github.com/AbdullahbinAmin/infrakg">InfraKG</a>, a Python tool that maps how Terraform, Kubernetes and Docker resources depend on each other. My work history is on <a href={SITE.linkedin}>LinkedIn</a>.</p>
+      <div class="section-head"><h2>Experience</h2></div>
+      <Timeline />
     </div>
   </section>
-  <ContactBand />
+  <section>
+    <div class="wrap">
+      <div class="section-head"><h2>Education and certifications</h2></div>
+      <Credentials />
+      <p class="more">You can read my code on <a href={SITE.github}>GitHub</a>, including <a href="https://github.com/AbdullahbinAmin/infrakg">InfraKG</a>, a Python tool that maps how Terraform, Kubernetes and Docker resources depend on each other. What I use, and where, is in the <a href="/#skills">skills map</a>.</p>
+    </div>
+  </section>
+  <ContactBand heading="Want to talk?" text="I’m open to remote DevOps and cloud roles, and to freelance projects. I reply within one business day." />
 </Base>

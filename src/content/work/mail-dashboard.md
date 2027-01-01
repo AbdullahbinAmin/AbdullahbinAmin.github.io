@@ -1,5 +1,5 @@
 ---
-order: 8
+order: 12
 name: Mail log dashboard for four mail servers
 category: open-source
 kind: Production, internal tool, open source
@@ -8,6 +8,8 @@ description: A dashboard that reads Postfix mail logs and shows bounces, deferra
 summary: Shows sent, bounced and deferred email at a glance, instead of searching log files by hand. Runs on four production mail servers.
 stack: [Node.js, Express, SQLite, React, PM2, Nginx, Postfix, ISPConfig]
 diagram: mail-dashboard
+topics: [linux, monitoring]
+outcome: Bounces and blocklist problems are visible at a glance.
 diagramCaption: The API listens on the local machine only. Nginx adds HTTPS and a login in front of it.
 repo: https://github.com/AbdullahbinAmin/mail_server_dashboard
 facts:

@@ -1,0 +1,18 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Icon from './ui/Icon.astro';
+import { CATEGORIES } from '../lib/categories';
+interface Props { entry: CollectionEntry<'work'>; level?: 'h2' | 'h3' }
+const { entry: { id, data }, level: H = 'h3' } = Astro.props;
+---
+<article class="project" data-topics={data.topics.join(' ')} data-kind={data.category} data-text={`${data.name} ${data.summary} ${data.stack.join(' ')}`.toLowerCase()}>
+  <div>
+    <p class:list={['badge', data.category]}>{CATEGORIES[data.category]}</p>
+    <H><a href={`/work/${id}/`}>{data.name}</a></H>
+    <p>{data.summary}</p>
+  </div>
+  <div class="p-side">
+    <p class="p-outcome"><Icon name="lu:circle-check" size={18} /><span>{data.outcome}</span></p>
+    <ul class="chips" aria-label="Technologies">{data.stack.slice(0, 7).map((s) => <li>{s}</li>)}</ul>
+  </div>
+</article>

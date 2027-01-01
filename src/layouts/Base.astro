@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
-import fontUrl from '../assets/fonts/archivo-latin.woff2?url';
+import '../styles/visuals.css';
+import fontUrl from '../assets/fonts/geist-latin-wght-normal.woff2?url';
+import Icon from '../components/ui/Icon.astro';
 import { SITE } from '../site.config.mjs';
 import { abs, breadcrumbs, person, website } from '../lib/schema';
 import { whatsapp } from '../lib/links';
@@ -22,20 +24,27 @@ const graph = {
   '@context': 'https://schema.org',
   '@graph': [website, person, ...schema, ...(crumbs.length ? [breadcrumbs([{ name: 'Home', path: '/' }, ...crumbs])] : [])],
 };
+// `spy` is the homepage section that lights the link up while you scroll.
 const nav = [
-  ['Services', '/services/'], ['Work', '/work/'], ['Blog', '/blog/'], ['About', '/about/'],
+  { label: 'About', href: '/about/', spy: 'about' },
+  { label: 'Experience', href: '/#experience', spy: 'experience' },
+  { label: 'Skills', href: '/#skills', spy: 'skills' },
+  { label: 'Projects', href: '/work/', spy: 'work' },
+  { label: 'Services', href: '/services/', spy: 'services' },
+  { label: 'Certifications', href: '/#certifications', spy: 'certifications' },
+  { label: 'Contact', href: '/contact/', spy: 'contact' },
 ];
+const current = (href: string) => (path === href ? 'page' : !href.includes('#') && path.startsWith(href) ? 'true' : undefined);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta name="theme-color" content="#1a1210" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#050810" />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
@@ -50,6 +59,7 @@ const nav = [
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <script is:inline src="/theme.js"></script>
     {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />}
     {SITE.cloudflareAnalyticsToken && (
       <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: SITE.cloudflareAnalyticsToken })} />
@@ -59,19 +69,29 @@ const nav = [
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap bar">
-        <a class="brand" href="/">{SITE.name}</a>
+        <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
+          <svg viewBox="0 0 56 40" width="45" height="32" aria-hidden="true">
+            <path d="M4 34 16 6l12 28M9 24h14" /><path class="b" d="M28 34h9a7.500 7.500 0 0 0 0-15h-6" /><circle cx="16" cy="6" r="3.500" /><circle class="b" cx="46" cy="26.500" r="3.200" />
+          </svg>
+          <span>{SITE.name}</span>
+        </a>
         <nav class="nav-wide" aria-label="Main">
-          {nav.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : path.startsWith(href) ? 'true' : undefined}>{label}</a>)}
+          {nav.map((n) => <a href={n.href} data-spy={n.spy} aria-current={current(n.href)}>{n.label}</a>)}
         </nav>
-        <a class="btn btn-small" href="/contact/">Contact</a>
+        <button type="button" class="icon-btn" data-palette aria-label="Search the site" title="Search (Ctrl K)" hidden><Icon name="lu:search" /></button>
+        <button type="button" class="icon-btn" data-theme-toggle aria-label="Switch between dark and light" hidden><Icon name="lu:sun" class="i-sun" /><Icon name="lu:moon" class="i-moon" /></button>
+        <a class="btn btn-small cv" href={SITE.resume} download>Download CV</a>
         <details class="nav-small">
-          <summary>Menu</summary>
+          <summary aria-label="Menu"><Icon name="lu:menu" size={22} class="i-open" /><Icon name="lu:x" size={22} class="i-close" /></summary>
           <nav aria-label="Mobile">
-            {nav.map(([label, href]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
-            <a href="/contact/" aria-current={path === '/contact/' ? 'page' : undefined}>Contact</a>
+            <a href="/" aria-current={current('/') === 'page' ? 'page' : undefined}>Home</a>
+            {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+            <a href="/blog/" aria-current={current('/blog/')}>Blog</a>
+            <a class="btn" href={SITE.resume} download>Download CV</a>
           </nav>
         </details>
       </div>
+      <div class="progress" aria-hidden="true"><span></span></div>
     </header>
     {crumbs.length > 0 && (
       <nav class="wrap crumbs" aria-label="Breadcrumb">
@@ -86,34 +106,42 @@ const nav = [
       <div class="wrap foot">
         <div>
           <p class="foot-name">{SITE.name}</p>
-          <p>{SITE.role} in Lahore, Pakistan (UTC+5), working with clients worldwide.</p>
+          <p>{SITE.role} in Lahore, Pakistan (UTC+5). Open to remote roles and freelance projects.</p>
+          <p class="foot-links"><a href={`mailto:${SITE.email}`}>Email</a><a href={SITE.linkedin}>LinkedIn</a><a href={SITE.github}>GitHub</a><a href={SITE.youtube}>YouTube</a><a href={whatsapp}>WhatsApp</a></p>
         </div>
-        <nav aria-label="Services">
-          <a href="/services/ci-cd-docker/">CI/CD and Docker</a>
-          <a href="/services/linux-vps-nginx/">Linux, VPS and Nginx</a>
-          <a href="/services/aws-infrastructure/">AWS infrastructure</a>
-          <a href="/services/aws-cost-optimization/">AWS cost review</a>
-          <a href="/services/monitoring-care-plan/">Monitoring and care plan</a>
-          <a href="/services/devops-training/">DevOps training</a>
+        <nav aria-label="Projects">
+          <a href="/work/contractor-directory/">Contractor directory</a>
+          <a href="/work/ecommerce-uae/">E-commerce platform</a>
+          <a href="/work/erp-platform/">ERP platform</a>
+          <a href="/work/central-monitoring/">Central monitoring</a>
+          <a href="/work/">All projects</a>
         </nav>
-        <nav aria-label="Profiles and legal">
-          <a href={SITE.github}>GitHub</a>
-          <a href={SITE.linkedin}>LinkedIn</a>
-          <a href={SITE.youtube}>YouTube</a>
-          <a href={whatsapp}>WhatsApp</a>
+        <nav aria-label="Services">
+          <a href="/services/ci-cd-docker/">CI/CD pipelines</a>
+          <a href="/services/aws-infrastructure/">AWS infrastructure</a>
+          <a href="/services/linux-vps-nginx/">Linux servers</a>
+          <a href="/services/monitoring-care-plan/">Monitoring</a>
+          <a href="/services/">All services</a>
+        </nav>
+        <nav aria-label="More">
+          <a href="/about/">About</a>
+          <a href="/blog/">Blog</a>
+          <a href="/contact/">Contact</a>
           <a href="/privacy/">Privacy</a>
         </nav>
       </div>
     </footer>
+    <dialog class="palette" aria-label="Search the site" data-email={SITE.email} data-resume={SITE.resume}>
+      <div class="palette-top">
+        <Icon name="lu:search" />
+        <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list" aria-label="Search pages, projects and actions" placeholder="Search pages, projects and actions…" autocomplete="off" spellcheck="false" />
+        <button type="button" class="icon-btn" data-close aria-label="Close search"><Icon name="lu:x" /></button>
+      </div>
+      <ul id="palette-list" role="listbox" aria-label="Results"></ul>
+      <p class="palette-empty" role="status" hidden>Nothing matches. Try “monitoring”, “AWS” or “contact”.</p>
+    </dialog>
     <script>
-      // Close the mobile menu with Escape or a click elsewhere.
-      const menu = document.querySelector<HTMLDetailsElement>('.nav-small');
-      if (menu) {
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
-        });
-        document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) menu.open = false; });
-      }
+      import '../scripts/site';
     </script>
   </body>
 </html>

@@ -15,15 +15,15 @@ import email from '../assets/work/lab/term-email.png';
 export type Shot = { src: ImageMetadata; alt: string; caption: string };
 export type Shots = { lab: boolean; items: Shot[] };
 
-// Lab screenshots come from a personal VM that recreates each setup (~/devops-portfolio-lab).
-// They are real output from that lab, never from an employer's systems.
+// 'lab: true' screenshots come from a personal VM that rebuilds each setup (~/devops-portfolio-lab).
+// They are real output from that VM, never from an employer's systems; the page says so under "Rebuilt on my own server".
 export const SCREENSHOTS: Record<string, Shots> = {
   'mail-dashboard': { lab: false, items: [
     { src: dashboard, alt: 'Dashboard showing totals for sent, delivered, bounced and deferred email, with separate counts for Gmail, Yahoo and Outlook.', caption: 'The overview page. All figures are demo data.' },
     { src: blocked, alt: 'Blocklist manager with a form to block a domain or address and a list of two blocked targets.', caption: 'Blocking a bad address without editing Postfix files.' },
   ] },
   'aws-production': { lab: true, items: [
-    { src: grafana, alt: 'Grafana dashboard with CPU, memory and disk gauges, two firing alerts, a list of five websites with one marked down, response times against a 3 second line, certificate expiry and container logs.', caption: 'One screen for servers, websites, certificates and logs. In the lab I stopped one site and slowed another, so two alerts are firing.' },
+    { src: grafana, alt: 'Grafana dashboard with CPU, memory and disk gauges, two firing alerts, a list of five websites with one marked down, response times against a 3 second line, certificate expiry and container logs.', caption: 'One screen for servers, websites, certificates and logs. Here one site was stopped and another slowed on purpose, so two alerts are firing.' },
     { src: alertEmail, alt: 'Inbox with three alert emails: a website down alert, a slow website warning, and a resolved message for the site that was down. The down alert is open.', caption: 'The alert email for the stopped site, and the resolved message once it came back.' },
   ] },
   'private-database': { lab: true, items: [
@@ -32,7 +32,7 @@ export const SCREENSHOTS: Record<string, Shots> = {
   ] },
   'self-hosted-ci': { lab: true, items: [
     { src: ciSteps, alt: 'A successful deploy run with steps: checkout, copy the code to the app folder, build and recreate containers, restart the gateway, check through the gateway.', caption: 'A deploy run on a runner installed on the target server, including the gateway restart.' },
-    { src: ciRuns, alt: 'Three successful deploy runs, one for each push to the main branch of a private repository.', caption: 'Every push to main deploys. The lab uses Gitea, which runs the same workflow format as GitHub Actions.' },
+    { src: ciRuns, alt: 'Three successful deploy runs, one for each push to the main branch of a private repository.', caption: 'Every push to main deploys. This setup uses Gitea, which runs the same workflow format as GitHub Actions.' },
   ] },
   'shared-server': { lab: true, items: [
     { src: ssPm2, alt: 'Terminal: a Node app runs as root; started as its own user it fails with EACCES on port 81; after lowering the unprivileged port start it runs as the site user.', caption: 'Moving an app off root, including the port error that followed and the fix.' },

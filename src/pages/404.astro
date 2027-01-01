@@ -2,9 +2,18 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found | Abdullah bin Amin" description="This page does not exist." noindex>
-  <div class="wrap page-head">
-    <h1>This page doesn’t exist</h1>
-    <p class="lead">The address may be mistyped, or the page may have moved when the site was rebuilt.</p>
-    <div class="actions"><a class="btn" href="/">Go to the home page</a><a class="btn btn-quiet" href="/services/">See my services</a></div>
+  <div class="wrap page-head lost">
+    <div>
+      <h1>Service unavailable: route not found</h1>
+      <p class="lead">The request reached this site, but no page answers at this address. It may be mistyped, or the page may have moved.</p>
+      <div class="actions"><a class="btn" href="/">Return home</a><a class="btn btn-quiet" href="/work/">See the projects</a></div>
+    </div>
+    <svg viewBox="0 0 420 220" role="img" aria-label="Your request reaches the proxy, but the line to the page is broken.">
+      <rect class="bx" x="8" y="84" width="96" height="50" rx="8" /><text x="56" y="114">You</text>
+      <path class="ln hot" d="M104 109H160" />
+      <rect class="bx goodb" x="162" y="84" width="96" height="50" rx="8" /><text x="210" y="114">Proxy</text>
+      <path class="ln badl" d="M258 109H284" /><path class="shut" d="M288 96l14 26M302 96l-14 26" />
+      <rect class="bx ghost" x="314" y="84" width="96" height="50" rx="8" /><text x="362" y="114">404</text>
+    </svg>
   </div>
 </Base>

@@ -1,0 +1,98 @@
+---
+import { architectures, FLOWS, type ArchEdge, type ArchNode, type Flow } from '../../data/architectures';
+import Icon from '../ui/Icon.astro';
+interface Props { name: string }
+const { name } = Astro.props;
+const a = architectures[name];
+if (!a) throw new Error(`Unknown architecture: ${name}`);
+
+const W = 1040, NW = 134, NH = 56;
+const by = new Map(a.nodes.map((n) => [n.id, n]));
+const get = (id: string) => { const n = by.get(id); if (!n) throw new Error(`${name}: unknown node ${id}`); return n; };
+type P = [number, number];
+/** Where the line from the centre of n towards p leaves the box. */
+const border = (n: ArchNode, p: P, gap = 0): P => {
+  const dx = p[0] - n.x, dy = p[1] - n.y;
+  return Math.abs(dx) * NH > Math.abs(dy) * NW ? [n.x + Math.sign(dx) * (NW / 2 + gap), n.y] : [n.x, n.y + Math.sign(dy) * (NH / 2 + gap)];
+};
+const route = (e: ArchEdge) => {
+  const f = get(e.from), t = get(e.to), via = e.via ?? [];
+  const first: P = via[0] ?? e.end ?? [t.x, t.y], last: P = via.at(-1) ?? e.start ?? [f.x, f.y];
+  const list: P[] = [e.start ?? border(f, first), ...via, e.end ?? border(t, last, 3)];
+  let d = `M${list[0].join(' ')}`, len = 0;
+  for (let i = 1; i < list.length; i++) {
+    const [px, py] = list[i - 1], [x, y] = list[i], next = list[i + 1];
+    len += Math.hypot(x - px, y - py);
+    if (!next) { d += `L${x} ${y}`; break; }
+    const r = 8, back = Math.hypot(x - px, y - py) || 1, fwd = Math.hypot(next[0] - x, next[1] - y) || 1;
+    d += `L${x - ((x - px) / back) * r} ${y - ((y - py) / back) * r}Q${x} ${y} ${x + ((next[0] - x) / fwd) * r} ${y + ((next[1] - y) / fwd) * r}`;
+  }
+  return { d, pace: len < 140 ? 1 : len < 280 ? 2 : len < 480 ? 3 : 4 };
+};
+const edges = a.edges.map((e) => ({ ...e, ...route(e) }));
+const used = (Object.keys(FLOWS) as Flow[]).filter((k) => a.edges.some((e) => e.flow === k));
+// The monitoring diagram reuses the storage colour for logs.
+const flowName = (k: Flow) => (name === 'central-monitoring' ? { ...FLOWS, backup: 'Logs', request: 'Website checks', admin: 'Dashboards' }[k] : FLOWS[k]);
+const uid = `arch-${name}`;
+---
+<div class="arch" data-arch data-views={JSON.stringify(a.views)}>
+  <div class="arch-bar" hidden>
+    <div class="seg" role="group" aria-label="Diagram view">
+      {a.views.map((v, i) => <button type="button" data-view={v.id} aria-pressed={i === 0 ? 'true' : 'false'}>{v.label}</button>)}
+    </div>
+    <div class="arch-tools" role="group" aria-label="Diagram controls">
+      <button type="button" class="icon-btn" data-tool="play" aria-label="Pause the animation"><Icon name="lu:pause" class="i-pause" /><Icon name="lu:play" class="i-play" /></button>
+      <button type="button" class="icon-btn" data-tool="replay" aria-label="Replay the animation"><Icon name="lu:rotate-ccw" /></button>
+      <button type="button" class="icon-btn" data-tool="out" aria-label="Zoom out"><Icon name="lu:zoom-out" /></button>
+      <button type="button" class="icon-btn" data-tool="in" aria-label="Zoom in"><Icon name="lu:zoom-in" /></button>
+      <button type="button" class="icon-btn" data-tool="full" aria-label="Full screen"><Icon name="lu:maximize" /></button>
+    </div>
+  </div>
+  <div class="arch-view" tabindex="0" role="region" aria-label={`${a.alt}: diagram. Scroll or drag to move around.`}>
+    <svg viewBox={`0 0 ${W} ${a.height}`} role="group" aria-label={a.alt}>
+      <defs>
+        {used.map((k) => <marker id={`${uid}-${k}`} class={`m-${k}`} viewBox="0 0 8 8" refX="6" refY="4" markerWidth="8" markerHeight="8" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L8 4L0 8Z" /></marker>)}
+      </defs>
+      {a.zones.map((z) => (
+        <g class:list={['zone', z.kind]}>
+          <rect x={z.x} y={z.y} width={z.w} height={z.h} rx="10" />
+          <text x={z.x + 14} y={z.y + 23}>{z.label}</text>
+        </g>
+      ))}
+      {edges.map((e) => (
+        <g class:list={['flow', e.flow]} data-flow={e.flow} data-ends={`${e.from} ${e.to}`}>
+          <path class="track" d={e.d} marker-end={`url(#${uid}-${e.flow})`} />
+          <path class:list={['packet', `pace-${e.pace}`]} d={e.d} pathLength="100" />
+        </g>
+      ))}
+      {a.nodes.map((n) => (
+        <g class:list={['part', n.tone]} data-part={n.id} data-name={`${n.label}, ${n.sub}`} data-info={n.info} transform={`translate(${n.x} ${n.y})`} role="button" tabindex="0" aria-label={`${n.label} ${n.sub}`}>
+          <rect x={-NW / 2} y={-NH / 2} width={NW} height={NH} rx="8" />
+          <g transform={`translate(${-NW / 2 + 7} -9)`}><Icon name={n.icon} size={18} /></g>
+          <text x={-NW / 2 + 30} y="-3" class="p-label">{`${n.label} `}</text>
+          <text x={-NW / 2 + 30} y="13" class="p-sub">{n.sub}</text>
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="arch-foot">
+    <div class="arch-info" aria-live="polite">
+      <p class="arch-title" data-title>{a.views[0].label}</p>
+      <p data-text>{a.views[0].text}</p>
+      <p class="muted arch-hint" hidden>Choose any box to read what it does.</p>
+    </div>
+    <ul class="legend" aria-label="Legend">
+      {used.map((k) => <li class={k}><span aria-hidden="true" />{flowName(k)}</li>)}
+    </ul>
+  </div>
+  <details class="as-text">
+    <summary>Read this diagram as text</summary>
+    <ul>{a.nodes.map((n) => {
+      const out = a.edges.filter((e) => e.from === n.id).map((e) => get(e.to).label);
+      return <li><strong>{n.label}</strong> ({n.sub}). {n.info}{out.length > 0 && ` Connects to ${out.join(', ')}.`}</li>;
+    })}</ul>
+  </details>
+</div>
+<script>
+  import '../../scripts/architecture';
+</script>

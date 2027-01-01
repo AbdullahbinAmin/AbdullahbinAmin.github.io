@@ -1,6 +1,6 @@
 ---
 order: 1
-name: CI/CD pipelines and Docker
+name: CI/CD pipeline automation
 title: CI/CD Pipeline and Docker Deployment Services
 description: Push your code and it is tested, built and deployed automatically. GitHub Actions or Jenkins pipelines, Docker setup and rollback for small teams.
 heading: Push your code and it goes live by itself
@@ -12,6 +12,19 @@ includes:
   - Staging and production environments
   - Rollback to the last working release
   - Written notes on how to deploy and roll back
+icon: "lu:git-merge"
+problem: "Releases depend on one person, a checklist and a quiet evening. When one goes wrong, nobody is sure how to go back."
+solution: "A pipeline that treats every push the same way: test it, scan it, build an image, deploy it, and keep the last version ready."
+steps:
+  - name: "Watch a release"
+    text: "I follow one real release and note every manual step and risk."
+  - name: "Package the app"
+    text: "The app goes into a Docker image, so the tested version is the shipped version."
+  - name: "Build the pipeline"
+    text: "Tests, a security scan, the image build and the deployment run in order and stop at the first failure."
+  - name: "Rehearse a rollback"
+    text: "We break a release on purpose and go back, before customers depend on it."
+stack: ["GitHub Actions", "Jenkins", "Docker", "Amazon ECR", "Trivy", "Nginx"]
 work: [self-hosted-ci, private-database, ecommerce-uae]
 useCases:
   - title: A startup that deploys over SSH

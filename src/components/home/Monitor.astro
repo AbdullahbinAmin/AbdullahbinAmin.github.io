@@ -1,0 +1,48 @@
+---
+import '../../styles/demos.css';
+// Demo dashboard. Every number is generated in the browser; see scripts/monitor.ts.
+import Icon from '../ui/Icon.astro';
+const panels = [
+  { id: 'latency', name: 'Response time, p95' }, { id: 'errors', name: 'Error rate' }, { id: 'requests', name: 'Requests' },
+  { id: 'cpu', name: 'CPU' }, { id: 'memory', name: 'Memory' }, { id: 'disk', name: 'Disk' }, { id: 'network', name: 'Network out' },
+];
+const steps = ['Response time climbs', 'Prometheus notices', 'An alert is sent', 'The logs point to the cause', 'The fix is applied', 'The service recovers'];
+---
+<div class="mon" data-mon data-health="healthy">
+  <div class="mon-bar" hidden>
+    <label class="inline-field">Service
+      <select data-mon-service><option value="api">Backend API</option><option value="web">Web app</option><option value="db">Database</option></select>
+    </label>
+    <div class="seg" role="group" aria-label="Time range">
+      {[['15', '15 min'], ['60', '1 hour'], ['360', '6 hours']].map(([v, t], i) => <button type="button" data-range={v} aria-pressed={i === 0 ? 'true' : 'false'}>{t}</button>)}
+    </div>
+    <button type="button" class="icon-btn" data-mon-play aria-label="Pause the live data"><Icon name="lu:pause" class="i-pause" /><Icon name="lu:play" class="i-play" /></button>
+    <button type="button" class="btn btn-small" data-mon-incident><Icon name="lu:triangle-alert" size={16} /><span data-label>Simulate an incident</span></button>
+  </div>
+  <p class="mon-note">Demonstration with simulated metrics. These are not figures from any real system.</p>
+  <div class="mon-grid">
+    <div class="mon-status">
+      <p class="health"><i aria-hidden="true" /><span data-mon-health>Healthy</span></p>
+      <ul class="boxes" aria-label="Containers">
+        {['api-1', 'api-2', 'worker', 'nginx'].map((c) => <li data-box={c}><i aria-hidden="true" /><span>{c}</span><em>up</em></li>)}
+      </ul>
+    </div>
+    {panels.map((p) => (
+      <figure class:list={['panel', p.id]} data-panel={p.id}>
+        <figcaption><span>{p.name}</span><strong data-now>–</strong></figcaption>
+        <div class="plot"><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true"><path class="grid" d="M0 22.500H300M0 45H300M0 67.500H300" /><path class="limit" /><path class="area" /><path class="line" /><path class="event" /></svg><div class="tip" hidden></div></div>
+        <p class="axis" aria-hidden="true"><span data-from>15 min ago</span><span data-max></span><span>now</span></p>
+      </figure>
+    ))}
+    <div class="mon-incident">
+      <h3>Incident walkthrough</h3>
+      <ol data-mon-steps>{steps.map((s) => <li>{s}</li>)}</ol>
+      <p class="mon-say" role="status" data-mon-say>Start the incident to watch a slow database query get found and fixed.</p>
+    </div>
+    <div class="console mon-logs" tabindex="0" role="region" aria-label="Simulated application log"><pre data-mon-log></pre></div>
+  </div>
+  <div class="toast" role="alert" data-mon-toast hidden><Icon name="lu:mail" /><div><strong></strong><p></p></div></div>
+</div>
+<script>
+  import '../../scripts/monitor';
+</script>
