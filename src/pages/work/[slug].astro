@@ -27,6 +27,7 @@ const services = await Promise.all(data.services.map(async (id) => {
   if (!s) throw new Error(`${entry.id}: unknown service "${id}"`);
   return s;
 }));
+const articles = (await getCollection('blog')).filter((b) => b.data.work.includes(entry.id));
 const shots = SCREENSHOTS[entry.id];
 const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me what you run and what is going wrong. In 15 minutes I will tell you where I would start.' };
 ---
@@ -72,6 +73,7 @@ const cta = data.cta ?? { heading: 'Need something similar?', text: 'Tell me wha
         {data.repo && <p><a href={data.repo}>View the code on GitHub</a></p>}
         <h2>Related services</h2>
         <ul class="plain-list">{services.map((s) => <li><a href={`/services/${s.id}/`}>{s.data.name}</a></li>)}</ul>
+        {articles.length > 0 && <><h2>Articles</h2><ul class="plain-list">{articles.map((b) => <li><a href={`/blog/${b.id}/`}>{b.data.heading}</a></li>)}</ul></>}
       </aside>
     </div>
   </section>

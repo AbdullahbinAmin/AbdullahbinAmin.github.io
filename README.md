@@ -49,6 +49,10 @@ This repository is public. Leave out employer and client names, domains, address
 
 A push to `main` runs `.github/workflows/`, which checks, tests, builds and publishes to GitHub Pages. A pull request runs the same checks without publishing. To roll back, revert the commit on `main`.
 
+After a release, changed pages are sent to Bing and other search engines through IndexNow (`scripts/indexnow.mjs`).
+
+`.github/workflows/site-check.yml` checks the live site every morning: pages, canonicals, robots, sitemap and internal links. It opens an issue when something is wrong and closes it when it is fixed. Run it yourself with `node scripts/site-check.mjs`.
+
 ## Documents
 
 - [Architecture, launch and rollback](docs/ARCHITECTURE.md)

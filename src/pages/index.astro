@@ -25,7 +25,7 @@ const services = (await getCollection('services')).sort(byOrder);
 const work = (await getCollection('work')).sort(byOrder);
 const [first, ...featured] = work.filter((w) => w.data.featured);
 const title = 'Abdullah bin Amin | DevOps and Cloud Engineer, Lahore';
-const description = 'DevOps and cloud engineer in Lahore, Pakistan. AWS infrastructure, CI/CD, Docker, Linux and monitoring for 14 production projects. Open to remote roles.';
+const description = 'Freelance DevOps and cloud engineer in Lahore, Pakistan. AWS, CI/CD, Docker, Linux and monitoring for 14 production projects. Open to remote work.';
 const faq = [
   { q: 'Are you open to full-time remote roles?', a: 'Yes. I already work for a US-based company from Lahore (UTC+5). Write to me by email or LinkedIn with the role and the time zone you need.' },
   { q: 'Do you take freelance projects?', a: 'Yes, for clients anywhere. It starts with a free 15-minute health check: you tell me what you run, and I point out the biggest risks I can see.' },
@@ -45,7 +45,7 @@ const faq = [
           <a class="btn btn-quiet" href={SITE.resume} download><Icon name="lu:download" size={18} />Download resume</a>
         </div>
         <p class="hero-links">
-          <a href="/contact/">Let’s work together</a>
+          <a href="/contact/">Book a free 15-minute health check</a>
           <a href={SITE.github}><Icon name="si:github" size={18} />GitHub</a>
           <a href={SITE.linkedin}><Icon name="lu:briefcase" size={18} />LinkedIn</a>
           <a href={`mailto:${SITE.email}`}><Icon name="lu:mail" size={18} />Email</a>

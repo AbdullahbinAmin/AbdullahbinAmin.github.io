@@ -13,6 +13,13 @@ const { Content } = await render(entry);
 const path = `/blog/${entry.id}/`;
 const related = await getEntry('services', data.service);
 if (!related) throw new Error(`${entry.id}: unknown service "${data.service}"`);
+const work = await Promise.all(data.work.map(async (id) => {
+  const w = await getEntry('work', id);
+  if (!w) throw new Error(`${entry.id}: unknown case study "${id}"`);
+  return w;
+}));
+const more = (await getCollection('blog')).filter((b) => b.id !== entry.id).sort((a, b) => +b.data.published - +a.data.published).slice(0, 3);
+const day = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const iso = data.published.toISOString().slice(0, 10);
 ---
 <Base title={data.title} description={data.description} og={`blog-${entry.id}`} ogType="article"
@@ -21,9 +28,17 @@ const iso = data.published.toISOString().slice(0, 10);
   <article>
     <div class="wrap page-head">
       <h1>{data.heading}</h1>
-      <p class="lead muted">By <a href="/about/">Abdullah bin Amin</a>, <time datetime={iso}>{data.published.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
+      <p class="lead muted">By <a href="/about/">Abdullah bin Amin</a>, <time datetime={iso}>{day(data.published)}</time>{data.updated && <>, updated <time datetime={data.updated.toISOString().slice(0, 10)}>{day(data.updated)}</time></>}</p>
     </div>
-    <div class="wrap prose article-body"><Content /></div>
+    <div class="wrap prose article-body">
+      <Content />
+      <h2>Related</h2>
+      <ul>
+        <li>Service: <a href={`/services/${related.id}/`}>{related.data.name}</a></li>
+        {work.map((w) => <li>Case study: <a href={`/work/${w.id}/`}>{w.data.name}</a></li>)}
+        {more.map((b) => <li>Article: <a href={`/blog/${b.id}/`}>{b.data.heading}</a></li>)}
+      </ul>
+    </div>
   </article>
   <ContactBand heading="Stuck on something like this?" text={`Send me what you see and what you have tried. This is the kind of work I do under ${related.data.name}.`} />
 </Base>

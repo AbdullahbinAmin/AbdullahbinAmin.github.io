@@ -3,8 +3,8 @@ order: 12
 name: Mail log dashboard for four mail servers
 category: open-source
 kind: Production, internal tool, open source
-title: "Case Study: Postfix Mail Log Dashboard (Open Source)"
-description: A dashboard that reads Postfix mail logs and shows bounces, deferrals, blacklist status and blocked domains. Runs on four mail servers. Code is public.
+title: "Postfix Dashboard: Open Source Mail Log Monitoring"
+description: Open source Postfix dashboard. Reads mail.log and shows bounces, deferrals, message traces and blacklist status in the browser. Free, with a demo mode.
 summary: Shows sent, bounced and deferred email at a glance, instead of searching log files by hand. Runs on four production mail servers.
 stack: [Node.js, Express, SQLite, React, PM2, Nginx, Postfix, ISPConfig]
 diagram: mail-dashboard
@@ -29,7 +29,9 @@ cta:
 
 When email does not arrive, the answer is usually in `/var/log/mail.log`. But one message leaves several lines there, mixed with thousands of others. With four mail servers, simple questions took too long: who is rejecting our mail, which domain causes it, and are we on a blacklist?
 
-## What I built
+For one missing message, a few commands are enough. I wrote them down in [how to read Postfix logs](/blog/postfix-logs-bounced-deferred/). The dashboard is for when those questions come every day.
+
+## What the Postfix dashboard does
 
 A parser follows the mail log and stores one row for each delivery attempt in SQLite. An Express API answers questions from that table, and a React page shows the results for any period from the last hour to everything.
 

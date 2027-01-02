@@ -80,6 +80,8 @@ const blog = defineCollection({
     published: z.coerce.date(),
     updated: z.coerce.date().optional(),
     service: z.string(),
+    // Case studies the article draws on. The links go both ways.
+    work: z.array(z.string()).default([]),
   }),
 });
 
