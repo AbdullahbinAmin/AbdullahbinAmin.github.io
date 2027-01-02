@@ -1,6 +1,7 @@
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
+import { SITE } from '../src/site.config.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const files = readdirSync(dist, { recursive: true }).map(String).filter((f) => f.endsWith('index.html'));
@@ -112,8 +113,9 @@ test('contact routes are correct', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Write a health check email' })).toHaveAttribute('href', /^mailto:[^?]+@[^?]+\?subject=Free%2015-minute/);
   await expect(page.locator('main').getByRole('link', { name: /WhatsApp/ })).toHaveAttribute('href', /^https:\/\/wa\.me\/\d+\?text=/);
   await page.goto('/');
-  await page.getByRole('link', { name: 'Book a free 15-minute health check' }).first().click();
-  await expect(page).toHaveURL('/contact/');
+  const booking = page.getByRole('link', { name: 'Book a free 15-minute health check' });
+  for (const link of await booking.all()) await expect(link).toHaveAttribute('href', SITE.bookingUrl || '/contact/');
+  expect(await booking.count()).toBeGreaterThan(0);
 });
 
 test('mobile menu works with the keyboard', async ({ page }) => {
@@ -354,4 +356,43 @@ test('skip link is the first stop', async ({ page, browserName }) => {
   await page.keyboard.press('Tab');
   await expect(page.locator('.skip')).toBeFocused();
   await expect(page.locator('.skip')).toBeInViewport();
+});
+
+test('Google Analytics waits for a yes and can be switched off again', async ({ page, context }) => {
+  test.skip(!html('/').includes('data-ga4='), 'No Google Analytics ID is set');
+  const asked: string[] = [];
+  await page.route(/googletagmanager\.com|google-analytics\.com/, (route) => { asked.push(route.request().url()); return route.fulfill({ contentType: 'text/javascript', body: '' }); });
+  const sent = () => page.evaluate(() => ((window as unknown as { dataLayer: IArguments[] }).dataLayer ?? []).filter((a) => a[0] === 'event').map((a) => a[1]));
+  const box = page.getByRole('region', { name: 'Analytics choice' });
+  await page.route('https://api.web3forms.com/submit', (route) => route.fulfill({ json: { success: true } }));
+  const contact = async () => {
+    await page.getByLabel('Your name').fill('Test');
+    await page.getByLabel('Email', { exact: true }).fill('test@example.com');
+    await page.getByLabel('Your message').fill('A test message, long enough.');
+    await page.getByRole('button', { name: 'Send message' }).click();
+    await expect(page.getByText('Message sent.')).toBeVisible();
+  };
+
+  await page.goto('/contact/');
+  await box.getByRole('button', { name: 'No thanks' }).click();
+  await expect(box).toBeHidden();
+  await contact();
+  expect(await sent()).toEqual([]);
+  await page.reload();
+  await expect(box).toBeHidden();
+  expect(asked).toEqual([]);
+
+  await page.goto('/privacy/');
+  await page.getByRole('button', { name: 'Change my analytics choice' }).click();
+  await box.getByRole('button', { name: 'Allow' }).click();
+  await expect.poll(() => asked.length).toBe(1);
+  await page.goto('/contact/');
+  await contact();
+  expect(await sent()).toEqual(['generate_lead']);
+
+  await page.goto('/privacy/');
+  await context.addCookies([{ name: '_ga', value: 'x', domain: 'localhost', path: '/' }]);
+  await page.getByRole('button', { name: 'Change my analytics choice' }).click();
+  await box.getByRole('button', { name: 'No thanks' }).click();
+  expect((await context.cookies()).filter((c) => c.name.startsWith('_ga'))).toEqual([]);
 });

@@ -67,6 +67,12 @@ const current = (href: string) => (path === href ? 'page' : !href.includes('#') 
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
+    {SITE.ga4Id && (
+      <section class="consent" aria-label="Analytics choice" data-ga4={SITE.ga4Id} data-booking={SITE.bookingUrl || undefined} hidden>
+        <p>May I use Google Analytics cookies to see which pages are useful? <a href="/privacy/">Privacy</a></p>
+        <div class="consent-actions"><button type="button" class="btn btn-small btn-quiet" data-decline>No thanks</button><button type="button" class="btn btn-small btn-quiet" data-allow>Allow</button></div>
+      </section>
+    )}
     <header class="site-header">
       <div class="wrap bar">
         <a class="brand" href="/" aria-label={`${SITE.name}, home`}>
@@ -142,6 +148,7 @@ const current = (href: string) => (path === href ? 'page' : !href.includes('#') 
     </dialog>
     <script>
       import '../scripts/site';
+      import '../scripts/analytics';
     </script>
   </body>
 </html>

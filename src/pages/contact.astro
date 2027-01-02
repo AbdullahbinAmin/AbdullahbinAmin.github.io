@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { CTA, SITE } from '../site.config.mjs';
-import { healthCheckMail, mailto, whatsapp } from '../lib/links';
+import { bookingHref, healthCheckMail, mailto, whatsapp } from '../lib/links';
 import { webPage } from '../lib/schema';
 const title = 'Contact Abdullah bin Amin, DevOps Engineer';
 const description = 'Talk about a DevOps role, book a free 15-minute infrastructure health check or ask for a quote. Email, form, WhatsApp or LinkedIn. Reply in one business day.';
@@ -12,7 +12,8 @@ const form = Boolean(SITE.web3formsKey);
 <Base {title} {description} og="contact" schema={[webPage('/contact/', title, description, 'ContactPage')]} crumbs={[{ name: 'Contact', path: '/contact/' }]}>
   <div class="wrap page-head">
     <h1>Let’s build reliable infrastructure together</h1>
-    <p class="lead">Hiring, or need help with a server? Write a few lines about it. For a free 15-minute health check, add a few times that suit you. I reply within one business day.</p>
+    <p class="lead">Hiring, or need help with a server? Write a few lines about it. {SITE.bookingUrl ? 'For a free 15-minute health check, pick a time in my calendar. Check the time zone it shows: it may be Pakistan time (UTC+5).' : 'For a free 15-minute health check, add a few times that suit you.'} I reply within one business day.</p>
+    {SITE.bookingUrl && <div class="actions"><a class="btn" href={bookingHref}>{CTA}</a></div>}
   </div>
   {form && (
     <section class="tint">
@@ -122,6 +123,7 @@ const form = Boolean(SITE.web3formsKey);
         status.classList.add('good');
         status.textContent = 'Message sent. I will reply within one business day.';
         conn.dataset.conn = 'sent';
+        document.dispatchEvent(new Event('lead'));
       } catch {
         status.classList.add('bad');
         status.textContent = `Your message was not sent. Try again, or email ${email} instead. Your text is still here.`;

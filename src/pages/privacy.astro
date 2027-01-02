@@ -6,7 +6,7 @@ const title = 'Privacy | Abdullah bin Amin';
 const description = 'What this website collects, which services handle it and how to have your information removed.';
 ---
 <Base {title} {description} og="home" schema={[webPage('/privacy/', title, description)]} crumbs={[{ name: 'Privacy', path: '/privacy/' }]}>
-  <div class="wrap page-head"><h1>Privacy</h1><p class="lead">This site sets no cookies and shows no adverts.</p></div>
+  <div class="wrap page-head"><h1>Privacy</h1><p class="lead">{SITE.ga4Id ? 'This site sets cookies only if you allow analytics, and shows no adverts.' : 'This site sets no cookies and shows no adverts.'}</p></div>
   <section class="tint">
     <div class="wrap prose">
       <h2>When you visit</h2>
@@ -14,14 +14,22 @@ const description = 'What this website collects, which services handle it and ho
       {SITE.cloudflareAnalyticsToken
         ? <p>I use Cloudflare Web Analytics to see which pages are visited and how fast they load. It does not use cookies or follow you across other websites.</p>
         : <p>I don’t use any analytics at the moment.</p>}
+      {SITE.ga4Id && (
+        <>
+          <p>If you allow it, I also use <a href="https://support.google.com/analytics/answer/6004245">Google Analytics</a>. It sets cookies whose names start with <code>_ga</code> and tells Google which pages you open, roughly where you are, what device you use and whether you click a contact link or send the form. It never receives your name, email address or message. I don’t use it for adverts. If you say no, nothing is loaded from Google Analytics.</p>
+          <p>Your browser remembers your answer. You can change it at any time, and saying no also deletes the cookies.</p>
+          <p><button type="button" class="btn btn-small btn-quiet" data-analytics-choice hidden>Change my analytics choice</button></p>
+        </>
+      )}
       <p>If you switch between the dark and light theme, your browser remembers the choice. It stays on your device and is never sent anywhere.</p>
       <h2>When you contact me</h2>
       {SITE.web3formsKey && <p>The contact form sends your name, email address and message to me through <a href="https://web3forms.com/privacy">Web3Forms</a>.</p>}
+      {SITE.bookingUrl && <p>If you book a call, Google Calendar handles your name, email address and chosen time under the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</p>}
       <p>If you email me or write on WhatsApp or LinkedIn, those services handle your message under their own terms. I use what you send only to reply and to work with you. I don’t sell it or add you to a mailing list.</p>
       <p>Please don’t send passwords or private keys in a first message.</p>
       <h2>Removing your information</h2>
       <p>Email <a href={`mailto:${SITE.email}`}>{SITE.email}</a> and I will delete your messages, unless I need them for a contract or invoice.</p>
-      <p class="muted">Last updated 1 January 2027.</p>
+      <p class="muted">Last updated 2 January 2027.</p>
     </div>
   </section>
 </Base>

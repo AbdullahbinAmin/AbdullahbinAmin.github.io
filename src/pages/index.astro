@@ -16,7 +16,8 @@ import Faq from '../components/Faq.astro';
 import ContactBand from '../components/ContactBand.astro';
 import Icon from '../components/ui/Icon.astro';
 import portrait from '../assets/abdullah.jpg';
-import { SITE } from '../site.config.mjs';
+import { CTA, SITE } from '../site.config.mjs';
+import { bookingHref } from '../lib/links';
 import { HEADLINE, PATH, PITCH, SCALE } from '../data/profile';
 import { webPage } from '../lib/schema';
 
@@ -45,7 +46,7 @@ const faq = [
           <a class="btn btn-quiet" href={SITE.resume} download><Icon name="lu:download" size={18} />Download resume</a>
         </div>
         <p class="hero-links">
-          <a href="/contact/">Book a free 15-minute health check</a>
+          <a href={bookingHref}>{CTA}</a>
           <a href={SITE.github}><Icon name="si:github" size={18} />GitHub</a>
           <a href={SITE.linkedin}><Icon name="lu:briefcase" size={18} />LinkedIn</a>
           <a href={`mailto:${SITE.email}`}><Icon name="lu:mail" size={18} />Email</a>
