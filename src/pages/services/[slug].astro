@@ -24,6 +24,7 @@ const work = await Promise.all(data.work.map(async (id) => {
   if (!w) throw new Error(`${entry.id}: unknown case study "${id}"`);
   return w;
 }));
+const articles = (await getCollection('blog')).filter((b) => b.data.service === entry.id);
 const all = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const at = all.findIndex((s) => s.id === entry.id);
 const others = [1, 2, 3].map((n) => all[(at + n) % all.length]);
@@ -67,6 +68,7 @@ const others = [1, 2, 3].map((n) => all[(at + n) % all.length]);
         <h2>Technologies</h2>
         <ul class="chips">{data.stack.map((i) => <li>{i}</li>)}</ul>
         {data.experience && <><h2>My experience with this</h2><p>{data.experience}</p></>}
+        {articles.length > 0 && <><h2>Articles</h2><ul class="plain-list">{articles.map((b) => <li><a href={`/blog/${b.id}/`}>{b.data.heading}</a></li>)}</ul></>}
       </aside>
     </div>
   </section>

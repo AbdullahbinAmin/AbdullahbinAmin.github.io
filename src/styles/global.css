@@ -286,8 +286,9 @@ section.tint { background: var(--bg2); }
 .prose table { width: 100%; border-collapse: collapse; }
 .prose th, .prose td { text-align: left; padding: .65rem .8rem .65rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .prose th { font-weight: 600; }
+.prose td code { overflow-wrap: break-word; }
 .prose pre { margin: 0; background: var(--bg2) !important; border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.2rem; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem; line-height: 1.6; }
-.prose pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: normal; }
+.prose pre code { background: none; padding: 0; font-size: inherit; overflow-wrap: inherit; }
 .prose .code { position: relative; }
 .copy { position: absolute; top: .5rem; right: .5rem; min-height: 32px; padding: .2rem .7rem; font: 500 .88rem var(--sans); color: var(--text); background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-s); cursor: pointer; }
 .copy:hover { border-color: var(--accent); }

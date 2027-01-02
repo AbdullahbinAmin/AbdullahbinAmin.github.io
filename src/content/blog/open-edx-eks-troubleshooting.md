@@ -3,7 +3,8 @@ title: "Open edX on EKS: Fixing Pending Pods, MySQL 8 and 502s"
 heading: "Open edX on EKS: three faults and how to find them"
 description: Pending PVCs, MySQL 8 authentication errors and an ingress 502 stopped my Open edX deployment on Amazon EKS. How to recognise and fix each one.
 published: 2026-12-17
-service: aws-infrastructure
+service: kubernetes-deployment
+work: [openedx-eks]
 ---
 
 I deployed Open edX on Amazon EKS with Tutor for a technical assessment. Three faults stopped me: pods stuck waiting for storage, MySQL 8 refusing logins, and an ingress that returned 502. None of them is specific to Open edX, so you may meet them with any app on EKS.
