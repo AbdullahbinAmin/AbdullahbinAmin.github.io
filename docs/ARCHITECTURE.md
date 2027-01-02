@@ -46,6 +46,7 @@ All of them are in `src/site.config.mjs`. Each part, including its line in the s
 | `bookingUrl` | Booking buttons open this link instead of `/contact/` |
 | `web3formsKey` | Contact form appears. The key is public by design |
 | `cloudflareAnalyticsToken` | Cloudflare Web Analytics loads |
+| `ga4Id` | Asks visitors about Google Analytics and loads it only after a yes. Events are in `src/scripts/analytics.ts` |
 | `bingVerification` | Bing Webmaster Tools tag |
 | `email` | Change after Cloudflare Email Routing works |
 

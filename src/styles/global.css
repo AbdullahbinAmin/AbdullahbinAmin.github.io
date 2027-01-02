@@ -353,6 +353,13 @@ textarea { min-height: 9rem; resize: vertical; }
 .address { font-size: 1.1rem; overflow-wrap: anywhere; }
 
 /* Search dialog */
+.consent { position: fixed; z-index: 35; left: 1rem; right: 1rem; bottom: 1rem; max-width: 27rem; padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--edge); border-radius: var(--r); box-shadow: var(--lift); font-size: 1rem; }
+.consent[hidden] { display: none; }
+.consent p { margin: 0 0 .8rem; }
+.consent-actions { display: flex; gap: .6rem; }
+.consent-actions .btn { flex: 1; }
+@media print { .consent { display: none; } }
+
 .palette { width: min(640px, 100% - 2rem); max-height: min(560px, 80dvh); margin: 12dvh auto auto; padding: 0; border: 1px solid var(--edge); border-radius: var(--r); background: var(--surface); color: var(--text); box-shadow: var(--lift); overscroll-behavior: contain; }
 .palette[open] { display: flex; flex-direction: column; }
 .palette::backdrop { background: rgb(2 6 14 / .7); }
